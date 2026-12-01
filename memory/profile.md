@@ -14,29 +14,15 @@
 | status | 状态 | active / weakened / retired |
 
 ## 当前规则
+| rule | domain | first_seen | confirmations | evidence_refs | status |
+| --- | --- | --- | --- | --- | --- |
+| 设计设置页时先问「能不能不做」：能自动获取或跟随系统的（深浅色、语言、输入设备）不设；少数人才改的不设，把默认做好；任务内临时选择就地做；只有跨会话且无法自动获取的才成为设置项 | 组件 | journal.jsonl:75 | 2 | journal.jsonl:75,journal.jsonl:77 | active |
 
-**空。** 截至 2026-11-23，没有一条规则满足晋升条件。
-
-原因：`memory/journal.jsonl` 的 75 条记录里，真实信号 2 条——2026-11-23 的 `accept`（六类设计判断全部接受，第 74 行）与同日 `explicit_preference`（第 75 行）。前者按条件 1 不计入；后者是第 1 条合格证据，仍缺第 2 条且两条同在一天（条件 2 未满足）。因此仍不写规则，只登记候选。
-
-**候选（未入册，1/2 条证据）**
-
-| 字段 | 值 |
-| --- | --- |
-| rule | 设计设置页时先问「能不能不做」：能自动获取或跟随系统的（深浅色、语言、输入设备）不设；少数人才改的不设，把默认做好；任务内临时选择就地做；只有跨会话且无法自动获取的才成为设置项 |
-| domain | 组件（设置/偏好） |
-| first_seen | journal.jsonl:75 |
-| confirmations | 1（需 ≥2） |
-| evidence_refs | journal.jsonl:75 |
-| status | pending（不进检索，不参与作答） |
-
-晋升条件（三条同时满足才可写入）：
-
-1. 同一 domain 下同一决策出现 ≥2 条独立证据（signal_type 为 explicit_preference 或 correction）；
-2. 证据来自不同任务或日期，不是同一次会话里的重复记录；
-3. 用户在会话中明确确认过（复述、点头，或写进项目的 DESIGN.md）。
+> 2026-12-01 晋升：journal:75（2026-11-23 首见）+ journal:77（2026-12-01 跨日期复核，用户答「成立，继续用」），2 条独立证据、跨日期、明确确认。
 
 ## 如何晋升（5 步）
+
+**硬门槛（三条缺一不写）**：同一 domain 下同一决策出现 ≥2 条独立证据（`explicit_preference` 或 `correction`）；证据来自不同任务或日期，不是同一次会话里的重复记录；用户在会话中明确确认过（复述、点头，或写进项目的 DESIGN.md）。
 
 1. **记**：任务收尾时执行
    `python scripts/memory.py add --task "..." --signal explicit_preference --quote "用户原话" --decision "用户要什么"`

@@ -12,7 +12,7 @@
 - **一进一出**（口径：`SKILL.md` + `references/`，每文件净字符求和）：新增 2,302 / 删除 2,496，净 **−194**。删除来自重复与纯规范转录：`pricing-checkout.md` §7 改成 2 条结账增量、§8.3 五条压短、§16 自检 6 条并 1（−1,588）；`onboarding-first-run.md` §11.1 删 WCAG 3.3.7 条文逐字与五条落地（条文本在 §2 表，通用契约指新资产，−843）；`responsive-layout.md` 窄屏步骤条行删（−57）；`form-table.md`/`patterns.md` 指针化（各 −4）。`SKILL.md` 13,289→13,351 字符 / 284 行，仍在 A1 预算内。
 - **门禁**：`dp_search "多步骤 向导 步骤条 复核页"` 首条命中 `multi-step-forms.md §2`（111.3，`pricing-checkout.md §7` 57.4 次之）；`audit.py` **PASS 38 / WARN 0 / FAIL 0**；`build_readme.py` 重建 9,970 字符 + `--check` 新鲜；`mindmap.py` 重建（67 文件 / 2,497 章节）。
 - **取源**：GOV.UK Question pages、GOV.UK Service Manual Structuring forms、GOV.UK Check answers、GOV.UK Complete multiple tasks、USWDS Step indicator，五页 2026-12-01 核验 HTTP 200；四页新登记进 `Design-related websites.txt`（标注加入日期），五源登记进 `SOURCES.md`「多步骤表单」组。`pricing-checkout.md` §16 的「结账三型 ≤3 步」是设计值不是官方原文，保留并指向新资产。
-- **发布**：本地提交 `<本地 SHA>` → 远端 `main` **`<远端 SHA>`**（`scripts/publish_github.py`，REST Git Data API 单提交）；两处安装副本 `~/.agents/skills/design-partner`、`~/.workbuddy-ai/skills/design-partner` `/MIR` 同步，逐文件 SHA256 核对（缺失 0 / 多余 0 / 不一致 0）。
+- **发布**：本地提交 `c211afe` → 远端 `main` **`a55d943bef`**（`scripts/publish_github.py`，REST Git Data API 单提交）；两处安装副本 `~/.agents/skills/design-partner`、`~/.workbuddy-ai/skills/design-partner` `/MIR` 同步，逐文件 SHA256 核对（缺失 0 / 多余 0 / 不一致 0）。本条 SHA 的补记以紧随的补记提交同步。
 - **队列**：#5「画像从 0 到 1」仍 2/3——没有可用的第三条跨日期证据（75+77 喂规则 1，76+78 喂规则 2，74 按 v75.2 口径算 1 条），不拆条凑数；#13 `memory.py validate` 31 个历史问题仍待用户二选一。本轮按 v78 先例自选主题，已在 #5/#13 受阻处留痕。
 
 ## v78 · 2026-12-01（日期与时间输入独立成资产：五类请求判型、日历准入、时区三态与 DST 边界）

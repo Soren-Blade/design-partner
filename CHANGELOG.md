@@ -12,6 +12,7 @@
 - **一进一出**（口径：`SKILL.md` + `references/`）：新增 3,594 / 删除 4,446，净 **−852**。删除来自纯规范转录与重复：`i18n-localization.md` §22 来源清单（2,007→217，URL 迁入根 `SOURCES.md`「国际化」组）、§17.1 star 表（→ 4 行选型判据，star 不作质量证据）、§九 日期规则压缩并指向新资产；`overlays-modality.md` §16.4 star 表 → 1 段库选型。`SKILL.md` 13,181→13,289 字符 / 283 行，仍在 A1 预算内。
 - **门禁**：dp_search「日期 日历 时区 夏令时 三段式」命中新资产 98.3；audit PASS 38 / WARN 0 / FAIL 0；build_readme --check 新鲜；mindmap 重建（66 文件 / 2,490 章节）。
 - **取源**：GOV.UK Date input、GOV.UK Dates、W3C APG Date Picker Dialog（页注 2025-08-12）、MDN `input type=date`，四页 2026-12-01 核验 HTTP 200；四站已在 `Design-related websites.txt` 既有条目（L24 / L41 / L45 / L46），本轮不新增站点，四源登记进 `SOURCES.md`。
+- **发布**：本地提交 `e698307` → 远端 `main` **`9fdd998b38`**（`scripts/publish_github.py`，REST Git Data API 单提交）；两处安装副本 `~/.agents/skills/design-partner`、`~/.workbuddy-ai/skills/design-partner` `/MIR` 同步，299 文件逐文件 SHA256 核对（缺失 0 / 多余 0 / 不一致 0）；本条补记以紧随的补记提交同步。
 - **队列**：#5「画像从 0 到 1」仍 2/3——没有可用的第三条跨日期证据（75+77 已喂规则 1，76+78 喂规则 2，74 按 v75.2 口径算 1 条），不拆条凑数；#13 `memory.py validate` 31 个历史问题仍待用户二选一。
 
 ## v77 · 2026-12-01（补「个人中心 / 我的」判型：全库第一份，注销入口进硬要求）

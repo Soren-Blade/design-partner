@@ -5,6 +5,17 @@
 
 ---
 
+## v80 · 2026-12-01（队列清账：validate 历史债按方案③ legacy 豁免 + 两条流程纠正入库为画像候选）
+
+- **一句话**：清掉 #13——`scripts/memory.py` 加 `LEGACY_LAST_LINE = 69`，第 1–69 行豁免字段 / evidence 历史债、历史行一字未改，第 70 行起强校验，`memory.py validate` 从 31 问题 → **0**（豁免 31 处）；同时把用户今天的两条设计判断记成 journal:81「表格先问分页 / 筛选」、journal:82「改稿不得臆测偏好」，各 1 条 correction，暂作 #5 候选。
+- **本轮被推翻的旧判断**：「31 条历史债只能二选一——放宽 schema 接受资产行号，或批量回填 journal 行」——两者都不该做：①会让证据格式随资产改版漂移；②回填等于伪造出处。方案③把历史当历史（journal 只追加、不改写），只对新增行强校验，信息与诚信都保住。
+- **一进一出**（口径：`SKILL.md` + `references/`，每文件净字符求和）：本轮机件轮，无新增设计资产；`SKILL.md` 13,351 → **13,348 字符（−3）**，新增 0 / 删除 3（版本行改写并掉旧描述）；`references/` 一字未改。
+- **记忆**：journal 80 → **83** 行；真实信号 5 → **7**（correction 1 → 3）；`validate` 通过（journal 83 行、profile 规则 2 条、legacy 豁免 31 处）。profile **未**加第 3 条规则——两条候选各只有 1 条证据且同日，硬门槛要求「同一决策 ≥2 条、不同任务或日期」，不拆条凑数；已写进 `PROMPT-daily-upgrade.md` #5 与 journal:81/82 的 outcome。
+- **门禁**：`dp_search "记忆 校验 legacy 豁免 分页 筛选 偏好 候选"` 首条命中 `form-table.md §14`「表格规模化：分页、固定、批量、空态」（73.3，与「表格分页先问」语义一致）；`audit.py` **PASS 38 / WARN 0 / FAIL 0**；`build_readme.py` 重建 + `--check` 新鲜；资产无增删，按规则不跑 `mindmap.py`。
+- **取源**：本轮无新增来源、无链接改动，`SOURCES.md` 不动。
+- **发布**：本地提交 `@LOCAL@` → 远端 `main` `@REMOTE@`；两处安装副本 `/MIR` 同步 + 逐文件 SHA256 核对；本条 SHA 的补记以紧随的补记提交同步。
+- **队列**：#13 关闭（方案③）；#5 仍 2/3，候选见 journal:81/82，等下一次真实使用出现同一决策的跨日期证据再晋升。
+
 ## v79 · 2026-12-01（多步骤表单与向导独立成资产：四型判型、步骤条五条准入、状态契约与复核页）
 
 - **一句话**：全库只有 `pricing-checkout.md` §7 一行「步骤 ≤3」和 `responsive-layout.md` 一句窄屏改法，没有「什么时候该拆步、步骤条能不能上」的判据；新建 `references/multi-step-forms.md`（2,215 字符 / 61 行），按 GOV.UK 一页一问 + USWDS step indicator 准入 + 返回/草稿/复核页写成可判断规则，`SKILL.md` §4.4 补路由行，`scripts/build_readme.py` 的 GROUPS 补「界面与交互」组。

@@ -4,6 +4,8 @@
 
 只记录、不推断：没有真实反馈就记 none，绝不替用户编偏好。
 子命令：add / stats / promote / apply / validate，详见 `python scripts/memory.py -h`；add 示例：
+validate 对第 1–69 行（v72 及更早）的字段 / evidence 历史债按 v80 方案③豁免，历史行不改；
+第 70 行起的新增行一律强校验。
 退出码：0 成功；1 校验失败、参数错误或用户取消。
 """
 
@@ -20,6 +22,9 @@ SIGNALS = ("explicit_preference", "correction", "accept", "none", "process")
 REAL_SIGNALS = ("explicit_preference", "correction", "accept")
 JOURNAL_FIELDS = ("date", "task", "carrier", "user_quote", "signal_type",
                   "decision", "outcome", "closed_at", "evidence_ref")
+# v80 方案③：第 1–69 行是 v72 及更早的账本（evidence_ref 曾允许写资产行号、部分字段后补）。
+# 历史行原样保留，validate 只豁免这些行的字段/evidence 检查；第 70 行起（新增行）一律强校验。
+LEGACY_LAST_LINE = 69
 DOMAIN_KEYWORDS = {
     "布局": ("布局", "栅格", "网格", "版式", "响应式", "断点", "留白", "间距", "对齐", "层级", "首屏", "滚动", "页面结构"),
     "字体排印": ("字体", "字号", "行高", "排印", "字距", "中英混排", "标点", "可变字体", "字重", "行长"),
@@ -326,11 +331,16 @@ def command_validate(root, args):
     except ValueError as exc:
         return die(str(exc))
     seen_dates = []
+    legacy_skipped = 0
     for number, rec in rows:
         where = "journal 第 %d 行" % number
+        legacy = number <= LEGACY_LAST_LINE
         missing = [field for field in JOURNAL_FIELDS if field not in rec]
         if missing:
-            problems.append("%s 缺字段：%s" % (where, ",".join(missing)))
+            if legacy:
+                legacy_skipped += 1
+            else:
+                problems.append("%s 缺字段：%s" % (where, ",".join(missing)))
         if not str(rec.get("task") or "").strip():
             problems.append("%s task 为空" % where)
         if rec.get("signal_type") not in SIGNALS:
@@ -350,7 +360,10 @@ def command_validate(root, args):
             problems.append(err)
         err = resolve_range(root, rec.get("evidence_ref"))
         if err:
-            problems.append("%s %s" % (where, err))
+            if legacy:
+                legacy_skipped += 1
+            else:
+                problems.append("%s %s" % (where, err))
     profile = profile_path(root)
     if not profile.exists():
         problems.append("缺少 memory/profile.md")
@@ -384,9 +397,11 @@ def command_validate(root, args):
         for problem in problems:
             say("  - " + problem)
         return 1
-    say("validate: 通过（journal %d 行，日期 %s → %s，profile 规则 %d 条）"
+    say("validate: 通过（journal %d 行，日期 %s → %s，profile 规则 %d 条%s）"
         % (len(rows), min(seen_dates or ["-"]), max(seen_dates or ["-"]),
-           len(parse_rules(split_profile(profile.read_text(encoding="utf-8"))[1]))))
+           len(parse_rules(split_profile(profile.read_text(encoding="utf-8"))[1])),
+           "；legacy 豁免 %d 处（第 1–%d 行）" % (legacy_skipped, LEGACY_LAST_LINE)
+           if legacy_skipped else ""))
     return 0
 
 

@@ -814,3 +814,7 @@
 
 - https://github.com/carbon-design-system/carbon-website | 2026-11-20 加入 | 未取 star 数（不作为质量证据） | Carbon 设计系统官方文档站源码；`src/pages/patterns/empty-states-pattern/index.mdx` 是 v61 空状态判据的一手来源——渲染站点跨域重定向后 30s 超时，而仓库源码可取全文。
 - https://github.com/carbon-design-system/carbon | 2026-11-20 加入 | 未取 star 数（不作为质量证据） | Carbon 组件库源码（React/Vanilla 两套）；需要核对「文档说的规则在组件里怎么落地」时读源码，而不是读营销页。
+
+- https://developer.apple.com/design/human-interface-guidelines/managing-accounts | v77 一手源（2026-12-01 抓取）| 账户生命周期与注销：站内必须能删号（"not just deactivate"）、不能埋进隐私政策/服务条款、站内站外体验一致、可排期删除但必须同时给立即删除、告知完成时间并在完成时通知；内购订阅的计费不因删号停止。用法：`references/auth-account-ux.md` §1.3
+- https://developer.apple.com/design/human-interface-guidelines/settings | v77 一手源复核（2026-12-01）| 设置页归属：默认值面向最多人、最小化设置数量、任务内选项就地、不要索取可自动获取的信息；"both apps and games might offer options related to people's accounts"——账号配置本身归设置页，与个人中心（身份/资产）分工见 `references/auth-account-ux.md` §1.3
+- 取源限制（v77）：Apple HIG 的 HTML 页由 JS 渲染，直取正文为空；在 URL 后加 `.md` 端点可取得全文（HTTP 200）。Microsoft「Guidelines for app settings」本轮复核 HTTP 200（页脚 2026-04-15），未改动既有引用。

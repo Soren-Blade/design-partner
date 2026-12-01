@@ -16,14 +16,9 @@ WCAG 2.2 SC 3.3.8 的原文范围写死了：
 
 > "This success criterion is focused on authentication of existing users. It does not cover creation of a username or initiation of an account."
 
-这句话把认证体验切成两半：
+这句话把认证体验切成两半：登录 / 二次验证 / 重认证 / 恢复 → SC 3.3.8 AA + 3.3.9 AAA（不得要求认知功能测试，必须给密码管理器/粘贴/生物识别等机制）；注册 / 建账号 → **不被两者覆盖**，靠少字段、规则常驻、强度计、不重复字段降放弃率。
 
-| 阶段 | 规范覆盖 | 设计重点 |
-|---|---|---|
-| 登录 / 二次验证 / 重认证 / 恢复 | SC 3.3.8 AA + 3.3.9 AAA | 不得要求认知功能测试；必须有密码管理器/粘贴/生物识别等机制 |
-| 注册 / 建账号 | **不被 3.3.8 覆盖**（3.3.9 同样不覆盖） | 靠「少字段、规则常驻、强度计、不重复字段」降低放弃率 |
-
-把注册页的问题当成 3.3.8 问题去引条文，是这一行最常见的引用错误；反过来，注册页也不因此获得「可以随便加认知测试」的豁免——OWASP 与 NIST 的可用性条款照样管。
+把注册页的问题当 3.3.8 问题引条文，是这一行最常见的引用错误；反过来注册页也不因此获得「可以随便加认知测试」的豁免——OWASP 与 NIST 的可用性条款照样管。
 
 ### 裁决二：密码的现行共识已经整体反转，旧规则多半是伤害可用性且没有安全收益的仪式
 
@@ -53,7 +48,7 @@ web.dev 的注册指南把前置条件写得很直白：
 | Q5 | 这是**首次**还是**回归**（登录 / 重认证 / 换设备）？ | 换设备 → 跨设备 passkey（§5.6） | 回归 → 会话与记忆成本优化 |
 | Q6 | 后面有没有**不能失败的商业动作**（结账 / 提交订单）？ | 有 → 游客通道优先（§3.2） | 无 → 可要求账号 |
 
-### §1.1 十二场景判层表
+### §1.1 十场景判层表
 
 | 场景 | 判层 | 第一条动作 | 禁止 |
 |---|---|---|---|
@@ -63,11 +58,9 @@ web.dev 的注册指南把前置条件写得很直白：
 | 内容站评论前登录 | 证明身份（AAL1） | 第三方登录 + 邮箱 magic link | 要求建密码才能评论 |
 | 移动 App 首启 | 建立身份 | 延迟登录，先让用户看到价值（Apple） | 一进来就弹登录 |
 | 换手机后登录 | 证明身份 + 恢复 | 跨设备 passkey / 一次性恢复码 | 只留短信一条路 |
-| 忘记密码 | 恢复 | 邮箱链接，文案不暴露账号是否存在 | 「该邮箱未注册」 |
-| 二次验证 | 证明身份 | passkey > TOTP > 推送 > 短信 | 手抄 6 位验证码且不许粘贴 |
 | 支付前重认证 | 重认证 | 复用生物识别，不要求重输密码 | 把用户踢回登录页重走全流程 |
 | 企业 SSO 回调失败 | 证明身份 | 明确错误 + 回退本地登录入口 | 白屏 / 无限跳转 |
-| 账号注销 | 账户生命周期 | 二次确认 + 冷静期 + 可撤回 | 注销入口藏在三层设置里 |
+| 账号注销 | 账户生命周期 | 站内可发起 + 可撤回；四条硬要求与入口位置见 §1.3 | 注销入口藏在三层设置里、或写成「联系我们」 |
 | 未成年人模式 | 账户生命周期 | 监护人验证 + 最小化收集 | 用生日自证 |
 
 ### §1.2 与既有资产的边界
@@ -81,6 +74,48 @@ web.dev 的注册指南把前置条件写得很直白：
 | 「验证码输入框的无障碍」 | 本资产 §7 + `accessibility.md` | 焦点与播报 |
 | 「结账要不要登录」 | `pricing-checkout.md` §7 + 本资产 §3.2 | 结账三型 |
 | 「共享资源谁能看、谁能改，降级后谁被踢出」 | `realtime-collaboration.md` §9 | 角色矩阵与继承陷阱不属单人身份层 |
+| 「个人中心 / 我的 页怎么排、注销放哪」 | 本资产 §1.3 | 身份与资产判型，不属设置页的偏好层 |
+
+### §1.3 个人中心 / 我的：判型与内容归属
+
+**三问判型**（按顺序问，答完即停）：
+
+1. 这页回答的是「我是谁、我有什么」还是「产品怎么运行」？前者 = 个人中心，后者 = 设置页（路由见 `settings-preferences.md` §1）。
+2. 用户来这里是「看一眼状态」还是「改一个开关」？看一眼 → 个人中心；改开关 → 设置页。
+3. 没有账号、纯游客状态这页还成立吗？成立 → 它不是个人中心，是工作台（dashboard），按数据卡与任务入口判型。
+
+归属按三条线切：**身份**（我是谁）、**资产**（我有什么）、**守卫**（谁能改我）。
+
+| 条目 | 去处 | 判据 |
+|---|---|---|
+| 头像、昵称、账号标识、绑定方式 | 个人中心首屏身份块，只读为主；改动内联或进账户页 | 身份 |
+| 套餐、额度、订单、发票、订阅状态 | 个人中心「我有什么」组 | 资产视图，不是偏好 |
+| 改密、MFA、登录设备与会话、注销 | 个人中心「账户安全」组；产品没有个人中心时才进设置页顶层分组 | 守卫 |
+| 帮助、反馈、版本与法务 | 个人中心末组，与设置页 About 段不重复 | 兜底出口 |
+
+**五条硬纪律**：
+
+- **同一条目不得两处都能改**。账户安全由个人中心承接后，设置页只留只读状态 + 链接；两处都给编辑入口 = 双事实源，用户改完不知道以哪处为准（与 `settings-preferences.md` §1 第 1 条同源）。
+- **链路单向**：个人中心 → 设置（产品行为）。设置页不回链个人中心，只在顶部放一个只读账户块说明「改资料去个人中心」。
+- **首屏只放身份块 + ≤3 组清单，每组 ≤5 项**（设计值，非规范：依据是超过 5 项后扫读退化为逐行读，与 Microsoft 设置页「四或五条」同一注意力预算）。超了先合并，再下沉二级页。
+- **统计卡 ≥2 个或营销位 ≥1 个 → 这页是工作台**，改名并重排，别继续叫个人中心。
+- **顺序**：身份 → 资产 → 安全 → 服务。安全组可沉底，但不得沉到二级页之后（否则注销入口就变成「藏起来」）。
+
+**注销四条硬要求**（Apple HIG *Managing accounts*，2026-12-01 逐字）：
+
+- 必须是 delete，不是 deactivate："If you help people create an account within your app or game, you must also help them delete it, not just deactivate it."
+- 站内能发起；做不到就给直达链接，且 "Make the link easy to discover — for example, don't bury it in your Privacy Policy or Terms of Service pages."
+- 站内与站外一致："Provide a consistent account-deletion experience whether people perform it within your app or game or on the website."
+- 告知完成时间、完成时通知；若支持排期删除，必须同时给「立即删除」。
+- 订阅类追加一句：自动续订的计费继续到用户自行取消为止，删号不等于退订。原文只覆盖 App Store 内购，非内购订阅按同逻辑处理属**本资产推断（未验证）**。
+
+**代价与边界**：
+
+- 拆两页的代价是用户要学两个地方，只有在「资产 > 设置项」的产品里才值得拆。工具型产品（无账号、无资产）没有个人中心，全部归设置页。
+- B 端控制台的「我的」多为个人工作台（我的任务、我的待办），按 dashboard 判，别套本节。
+- 反例：改手机号埋在「设置 › 隐私 › 账号安全 › 更多 › 修改」；注销写成「联系我们」；首屏 4 张数据卡 + 3 个 banner 仍叫个人中心。
+
+**5 条自检**：① 首屏第一屏能回答「我是谁」吗？② 有没有一项在两处都能改？③ 注销能在产品内发起、且不经过条款页吗？④ 订阅产品在注销流程里写了「计费不会停止」吗？⑤ 首屏混入统计卡或 banner 了吗？（有 → 改叫工作台）
 
 ---
 
@@ -123,7 +158,7 @@ web.dev 的注册指南把前置条件写得很直白：
 
 NN/g 有一处代际差，必须原文对照着读：
 
-- 2009《Stop Password Masking》："Usability suffers when users type in passwords and the only feedback they get is a row of bullets."；"Users make more errors when they can't see what they're typing"。
+- 2009《Stop Password Masking》：遮挡让用户看不见输入，"Users make more errors when they can't see what they're typing"。
 - 2015《Password Creation》：桌面默认遮挡 + "Show password" 复选框；移动端默认明文 + "Hide password"。
 - 2017《Checklist》：登录页默认遮挡 + 显式 Show password。
 
@@ -159,7 +194,7 @@ OWASP Authentication Cheat Sheet 原文：
 
 - 提交后按钮进入 `disabled` + 文案变「正在登录…」，但**不要**把整个表单 `pointer-events:none`（读屏用户会失去焦点）。
 - 网络错误与服务端拒绝必须区分：前者「网络异常，请重试」，后者「用户名或密码不正确」。
-- 连续失败后**才**升 CAPTCHA（OWASP："It may be more user-friendly to only require a CAPTCHA be solved after a small number of failed login attempts"）。CAPTCHA 一旦出现，必须同时满足 §10 的认知测试规则。
+- 连续失败后**才**升 CAPTCHA（OWASP：失败若干次后再要求更友好）；CAPTCHA 的形态红线见 §10.2。
 
 ---
 
@@ -212,7 +247,7 @@ NN/g 2017 建议"不要用邮件确认注册"，改短信码（"If you must conf
 
 ### §3.7 第三方登录与账号合并
 
-- 社交按钮与邮箱登录**同尺寸、同视觉权重**（Google 原文："should be displayed at least as prominently as other third party sign-in options"）。
+- 社交按钮与邮箱登录同尺寸同视觉权重（原文与禁用项见 §12）。
 - 同一邮箱用密码注册过、又用 Google 登录：**不要**静默建两个账号，也不要自动合并；让用户在原账号上「绑定 Google」，并给一次确认。
 - 第三方登录失败的错误必须可读（「Google 登录未完成」而不是 `invalid_request`）。
 
@@ -267,12 +302,11 @@ passkey 是**存在认证器里的密钥对**：私钥不出设备，公钥存�
 | `user.id` | 1–64 字节，opaque（"is not meant to be displayed to the user"） | **不放邮箱/用户名**；账号创建时生成后永不变 |
 | `user.name` / `displayName` | 账号名 / 显示名 | 会在系统账号选择器里显示，别放敏感信息 |
 | `residentKey` | 缺省时：`requireResidentKey` 为 true 则 required，否则 **discouraged** | 要「无用户名登录」的 passkey，必须显式 `residentKey: "required"` |
-| `requireResidentKey` | 默认 `false`，仅为 L1 兼容保留 | 与 `residentKey` 同时给时要一致 |
-| `userVerification` | 默认 `"preferred"` | 平台认证器本来就要屏锁；写 `required` 会让无 UV 能力的设备直接失败 |
-| `attestation` | 默认 `"none"` | 不要为了「更安全」要 attestation：打断流程、暴露设备信息、还得维护证书链 |
 | `timeout` | 推荐范围 300000–600000 ms，推荐默认 **300000 ms（5 分钟）**（§15.1） | 这是提示不是硬上限；客户端可依 WCAG 2.2 调整 |
 
 `pubKeyCredParams` 至少给 `-7`（ES256）与 `-257`（RS256），顺序按服务端偏好。
+
+三个易错默认值：`userVerification` 保持 `"preferred"`，写 `required` 会让无 UV 能力的设备直接失败；`attestation` 保持 `"none"`，要 attestation 会打断流程、暴露设备信息、还得维护证书链；`requireResidentKey` 只为 L1 兼容保留，与 `residentKey` 同时给必须一致。
 
 ### §5.3 能力检测：三层，不要靠 UA 字符串
 
@@ -293,12 +327,7 @@ const hasPlatformUV = await PublicKeyCredential
 
 ### §5.4 创建时机：四个，且都要「账号已验证」
 
-web.dev 列出的四个时机：
-
-1. 注册过程中或注册后；
-2. 登录后；
-3. 用另一台设备的 passkey 登录后（cross-platform）；
-4. 专门的 passkey 管理页。
+web.dev 列的四个时机：注册中或注册后、登录后、用另一台设备的 passkey 登录后（cross-platform）、专门的 passkey 管理页。
 
 共同前置（同页原文）：账号在「meaningfully short window」内通过安全方式验证过（邮箱、手机号、身份联合），且**避免只靠密码验证**。
 
@@ -310,21 +339,7 @@ web.dev 列出的四个时机：
 
 ### §5.5 登录：条件式 UI（conditional mediation）
 
-这是 passkey 体验的分水岭：**passkey 出现在用户名输入框的自动填充里**，而不是一个独立按钮。
-
-```html
-<input type="text" name="username" autocomplete="username webauthn" ...>
-```
-
-```js
-const available = await PublicKeyCredential.isConditionalMediationAvailable?.();
-if (available) {
-  navigator.credentials.get({
-    mediation: "conditional",
-    publicKey: { challenge, rpId, allowCredentials: [], userVerification: "preferred" },
-  }).then(onSuccess).catch(onError);
-}
-```
+这是 passkey 体验的分水岭：**passkey 出现在用户名输入框的自动填充里**，而不是一个独立按钮。标记只需一个 token：`autocomplete="username webauthn"`；调用用 `mediation:"conditional"`（完整代码见 §16 附录）。
 
 四条规范性事实（L3 §5.1.4）：
 
@@ -527,32 +542,19 @@ ASVS 6.4.3 的要求：重置流程不得成为绕过 MFA 的后门。做法：�
 
 ### §10.3 范围与多步
 
-- 只覆盖已有用户认证，不覆盖建账号（§0 裁决一）。
-- 多步认证「all steps need to comply」。
-- 账户恢复也被覆盖："there needs to be a method that is not a cognitive function test."
+- 只覆盖已有用户认证，不覆盖建账号（§0 裁决一）；多步认证「all steps need to comply」；账户恢复也被覆盖："there needs to be a method that is not a cognitive function test."
 - 显示密码是加分项不是要求："Providing a feature to optionally show a password can improve the chance of success..."
+- 有效的 `autocomplete` token 同时满足 SC 1.3.5 Identify Input Purpose（AA），编造 token 同时违反两者——「一次做对、两条过」的少数例子。
 
 ### §10.4 SC 3.3.9（AAA）差异
 
 同一段要求，但只剩 Alternative 与 Mechanism 两个例外：不能再用「选图片」「选自己上传过的内容」过关。做政务/金融/医疗等可能被要求 AAA 的项目时，直接按 3.3.9 设计。
 
-### §10.5 与 1.3.5 的联动
+### §10.5 NIST §8 的可用性硬指标
 
-有效的 `autocomplete` token 同时满足 SC 1.3.5 Identify Input Purpose（AA）；编造 token 同时违反两者。这是「一次做对、两条过」的少数例子。
+**最小字号 12 points；至少允许 10 次尝试；失败时给剩余次数 + 等待时长；空闲超时前 2 分钟提示；固定超时前提示保存；允许 ≥64 字符密码；易错场景必须可显示。** 会话与提示时机见 §9.1，长度口径见 §4。
 
-### §10.6 NIST §8 的可用性硬指标
-
-| 项 | 值 |
-|---|---|
-| 最小字号 | 12 points |
-| 允许尝试次数 | 至少 10 次 |
-| 失败反馈 | 剩余次数 + 等待时长 |
-| 空闲超时 | 前 2 分钟提示 |
-| 固定超时 | 前提示保存 |
-| 密码长度 | 允许 ≥64 字符 |
-| 遮挡 | 易错场景必须可显示 |
-
-### §10.7 读屏与焦点
+### §10.6 读屏与焦点
 
 - 错误摘要用 `role="alert"`（或 `role="status"` + 手动聚焦），**提交后把焦点移到摘要**，不要只播报。
 - 每个错误用 `aria-describedby` 指回字段，字段加 `aria-invalid="true"`。
@@ -567,121 +569,86 @@ ASVS 6.4.3 的要求：重置流程不得成为绕过 MFA 的后门。做法：�
 |---|---|---|---|
 | 错误信息 | 明确指出哪里错，便于用户修正 | 泛化防枚举 | **泛化**，但给「忘记密码」与「联系支持」出口 |
 | 锁定 | 失败多次直接锁 | 用户会被误锁 | **限速 + 退避**优先于锁定；锁定时给自助解锁 |
-| CAPTCHA | 一进来就验证 | 增加认知负担 | **失败若干次后**才出现，且必须可粘贴/可替代 |
-| 验证码 | 必须手输，防自动化 | 手抄违反 3.3.8 | **允许粘贴与自动填充**，防自动化靠服务端限速 |
 | 会话 | 越短越安全 | 频繁重登很烦 | 按 AAL 定档（§9.1），到期前 2 分钟提示 |
 | 社交登录 | 减少密码泄露面 | 账号合并复杂 | 提供但不替代；同邮箱冲突时让用户显式绑定 |
-| 密码强度 | 强制复杂规则 | 用户会忘记 | **长度 + 黑名单 + 强度计**，不加强制规则 |
 | 生物识别 | 不可撤销 | 最快 | 必须同时提供非生物替代（NIST §3.2.3） |
 
 ---
 
-## §12 第三方登录的数值
+## §12 第三方登录按钮：只留判据，数值不转录
 
-### §12.1 Apple「Sign in with Apple」
+色值、描边、内边距、字体属于**纯规范转录**（无设计判断，且随品牌指南改版漂移），本资产不再抄录；取值以官方指南为准（Apple HIG `sign-in-with-apple`，Google 品牌指南见 §17 第 4 条）。
 
-| 项 | 值 |
-|---|---|
-| 最小尺寸 | 140pt × 30pt（@1x 140×30px，@2x 280×60px） |
-| 最小外边距 | 按钮高度的 **1/10** |
-| 外观 | white / white with outline / black；浅底用黑，深底用白；**不要放在纯黑背景上** |
-| 文案 | "Sign in with Apple" / "Sign up with Apple" / "Continue with Apple" |
+**Apple 必须守的四条**：
 
-规则原文："Prominently display a Sign in with Apple button."；"Make a Sign in with Apple button no smaller than other sign-in buttons, and avoid making people scroll to see the button."；"never use the Apple logo as a button."；"Don't crop the logo file."；"Don't add vertical padding."
+- 最小尺寸 140pt × 30pt（@1x 140×30px / @2x 280×60px），外边距 ≥ 按钮高度的 1/10。
+- 视觉权重："Make a Sign in with Apple button no smaller than other sign-in buttons, and avoid making people scroll to see the button."
+- 禁用项：不放纯黑底（黑版按钮会消失）；"never use the Apple logo as a button."；"Don't crop the logo file."；"Don't add vertical padding."
 
-时机（HIG）："Delay sign-in as long as possible."；"In a commerce app, wait until after people make a purchase before asking them to create an account."；"Don't ask people to supply a password."
+**Google 必须守的两条**：
 
-### §12.2 Google「Sign in with Google」
-
-| 主题 | 填充 | 描边 | 字色 |
-|---|---|---|---|
-| Light | `#FFFFFF` | `#747775` 1px inside | `#1F1F1F` |
-| Dark | `#131314` | `#8E918F` 1px inside | `#E3E3E3` |
-| Neutral | `#F2F2F2` | 无 | `#1F1F1F` |
-
-- 字体：Google Sans Medium，**14/20**。
-- 内边距：Android 与 Web（移动+桌面）**左 12px / logo 右 10px / 文字右 12px**；iOS **16 / 12 / 16**。
-- 文案："Sign in with Google" / "Sign up with Google" / "Continue with Google"。
-- Logo："Regardless of the text, you can't change the size or color of the Google 'G' logo. It must be the standard color version ... and appear on a white background."
-- 尺寸：当前版本只说保持宽高比、**未给最小宽高**——不要沿用流传的「200px 最小宽度」说法。
 - 权重："should be displayed at least as prominently as other third party sign-in options. For example, buttons should be approximately the same size and have similar visual weight."
+- "G"："you can't change the size or color ... It must be the standard color version ... and appear on a white background."；现行版本**未给最小宽高**——「200px 最小宽度」查不到出处，不要沿用。
+
+**时机**（与 §3.2 同向）："Delay sign-in as long as possible."；"Don't ask people to supply a password."
 
 ---
 
 ## §13 场景速查表
 
-| 场景 | 关键动作 | 关键数值/依据 |
+| 症状 | 关键动作 | 章节 |
 |---|---|---|
-| 登录页重做 | 两字段 + 标准 autocomplete + 显示密码 | §2.1 / §2.2 |
-| 注册页转化低 | 删字段、规则常驻、去确认密码 | NN/g 2017 八条 |
-| 加 passkey | 能力检测 → 登录后引导 → 条件式 UI | §5.3–§5.5 |
-| 用户老是忘密码 | 先上 passkey / magic link，再谈强度计 | §5 / §8.3 |
-| 二次验证烦 | 换 TOTP/passkey，推送加数字匹配 | §6.3–§6.4 |
-| 验证码输不对 | 改单框 + `one-time-code` + 允许粘贴 | §7.1 |
-| 被撞库 | 限速 + 黑名单 + 泄露库 + MFA | §4.1 / §6 |
-| 会话太短/太长 | 按 AAL 定档 + 到期前提示 | §9.1 |
-| 客服说用户被锁 | 加自助解锁与剩余次数提示 | §4.1 |
-| 审计说密码要 90 天换 | 引 NIST #6 反驳，改「妥协即换」 | §4 |
-| 出海合规 | 邮箱/短信/生物识别三件套都要有替代 | §10 |
-| 小程序/H5 登录 | 微信授权 + 手机号一键登录，密码作为兜底 | §12 类比 |
+| 登录/注册转化低 | 两字段 + 标准 autocomplete + 显示密码；注册删字段、规则常驻、去确认密码 | §2.1–§2.2 / §3 |
+| 忘密码、被撞库、用户被锁 | 先 passkey / magic link 再谈强度计；限速 + 黑名单 + 泄露库 + MFA；给自助解锁与剩余次数 | §5 / §8.3 / §4.1 |
+| 二次验证烦、验证码输不对 | passkey > TOTP > 推送（带数字匹配）；OTP 单框 + `one-time-code` + 允许粘贴 | §6 / §7.1 |
+| 会话太短/太长、审计要 90 天改密 | 按 AAL 定档 + 到期前 2 分钟提示；引 NIST #6 反驳，改「妥协即换」 | §9.1 / §4 |
+| 出海合规、小程序/H5 登录 | 邮箱/短信/生物识别都要有非生物替代；小程序走微信授权 + 手机号一键登录，密码兜底 | §10 / §12 |
 
 ---
 
-## §14 反模式 20 条
+## §14 反模式 15 条（SC 3.3.8 失败项见 §10.2，此处不重复）
 
 1. 注册第一步就弹「创建 passkey」。
 2. 登录页 `autocomplete="off"`。
 3. 确认密码框写 `current-password`。
-4. 禁止粘贴密码或验证码。
-5. 密码框 `oncopy/onpaste return false`。
-6. 失败提示区分「账号不存在 / 密码错误 / 已锁定」。
-7. 失败三次永久锁号且无自助解锁。
-8. 要求 90 天改密。
-9. 密码最多 16 位。
-10. 用「输入第 1、3、5 位」做二次验证。
-11. 6 个独立 OTP 输入框 + 自动跳格。
-12. 手抄验证码是唯一方式，且不许粘贴。
-13. 图形 CAPTCHA 出算术题。
-14. 用户拒绝推送后仍反复弹。
-15. 推送确认只有「批准/拒绝」。
-16. 恢复流程绕过 MFA 直接改密。
-17. 忘记密码提示「该邮箱未注册」。
-18. 「记住我」默认勾选且不说明时长。
-19. 改密后不撤销其他会话。
-20. 把 passkey 说成「生物识别登录」（它是密钥，不是指纹）。
+4. 失败提示区分「账号不存在 / 密码错误 / 已锁定」。
+5. 失败三次永久锁号且无自助解锁。
+6. 要求 90 天改密。
+7. 密码最多 16 位。
+8. 6 个独立 OTP 输入框 + 自动跳格。
+9. 用户拒绝推送后仍反复弹。
+10. 推送确认只有「批准/拒绝」。
+11. 恢复流程绕过 MFA 直接改密。
+12. 忘记密码提示「该邮箱未注册」。
+13. 「记住我」默认勾选且不说明时长。
+14. 改密后不撤销其他会话。
+15. 把 passkey 说成「生物识别登录」（它是密钥，不是指纹）。
 
 ---
 
-## §15 自检 20 条
+## §15 自检 15 条（能由 §10.2 表格直接判的，此处不再列）
 
 1. 登录页是否只有 identifier + password 两个字段？
 2. `autocomplete` 是否为 `username` / `current-password`（注册为 `new-password`）？
-3. 是否允许粘贴、允许密码管理器？
-4. 显示密码是否可聚焦、带 `aria-pressed`、文案切换？
-5. 失败文案是否不区分原因？
-6. 错误是否用 `aria-describedby` 关联并管理焦点？
-7. 是否有「忘记密码」入口？
-8. 注册是否去掉了重复字段（或两框都 `new-password`）？
-9. 密码规则是否常驻可见？
-10. 是否有强度计（基于猜测次数）？
-11. 最大长度是否 ≥64？
-12. 是否没有组合规则、没有周期改密？
-13. 是否提供了 passkey 入口，且能力检测失败时不渲染？
-14. 创建 passkey 是否在账号验证之后？
-15. 是否实现了条件式 UI（`autocomplete="username webauthn"` + `mediation:"conditional"`）？
-16. `NotAllowedError` 是否静默回退而不是弹错？
-17. OTP 是否单框 + `one-time-code` + 允许粘贴？
-18. 会话时长是否按 AAL 定档，到期前 2 分钟提示？
-19. 改密/恢复后是否撤销其他会话？
-20. 是否跑过「不许粘贴」与「读屏输验证码」两个场景？
+3. 显示密码是否可聚焦、带 `aria-pressed`、文案切换？
+4. 失败文案是否不区分原因？
+5. 是否有「忘记密码」入口？
+6. 注册是否去掉了重复字段（或两框都 `new-password`）？
+7. 密码规则是否常驻可见？
+8. 是否有强度计（基于猜测次数）？
+9. 最大长度是否 ≥64？
+10. 是否提供了 passkey 入口，且能力检测失败时不渲染？
+11. 创建 passkey 是否在账号验证之后？
+12. 是否实现了条件式 UI（`autocomplete="username webauthn"` + `mediation:"conditional"`）？
+13. OTP 是否单框 + `one-time-code` + 允许粘贴？
+14. 会话时长是否按 AAL 定档，到期前 2 分钟提示？
+15. 是否跑过「不许粘贴」与「读屏输验证码」两个场景？
 
 ---
 
 ## §16 可抄代码（附录）
 
-四段实现已迁入 `references/appendix/auth-account-ux-code.md`：登录表单骨架（`autocomplete` 与显示密码的标记）、条件式 passkey、OTP 单框、Python 静态校验器。
-
-**判定规则仍在正文**：字段与 token 见 §2.1–§2.2，显示密码见 §2.3，错误话术见 §2.5，OTP 单框见 §7.1–§7.2，恢复见 §8。2026-11-14 实跑全 PASS，输出记在附录末尾（本次迁移未重跑）。
+四段实现已迁入 `references/appendix/auth-account-ux-code.md`：登录表单骨架、条件式 passkey、OTP 单框、Python 静态校验器。判定规则仍在正文（字段 §2.1–§2.2、显示密码 §2.3、错误话术 §2.5、OTP §7.1–§7.2、恢复 §8）；2026-11-14 实跑全 PASS，输出在附录末尾（本次未重跑）。
 
 ---
 
@@ -702,5 +669,6 @@ ASVS 6.4.3 的要求：重置流程不得成为绕过 MFA 的后门。做法：�
 13. 推送确认的「数字匹配」为行业实践（Microsoft Authenticator 等），本资产不给具体超时数值。
 14. 「记住此设备 30 天」「验证链接 15–60 分钟」「重发 30–60 秒」均为工程约定，无规范出处，已在正文标注。
 15. GitHub star/许可为 2026-11-14 匿名 API 快照（60 次/小时配额），`NOASSERTION` 一律按红灯处理。
+16. v77 取源的两页（Apple「Managing accounts」「Settings」、Microsoft 设置指南）已知可通，详见 `SOURCES.md` v77 段。
 
 ---

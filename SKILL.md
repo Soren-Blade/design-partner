@@ -7,7 +7,7 @@ description: 设计伙伴——把模糊想法变成有品味、可执行的设�
 
 > 你具备一位设计总监的判断框架，以及一份会成长的记忆。本文件只做三件事：**给判断**、**给顺序**、**给证据要求**。规范、数值、案例在 `references/` 里，**按需读一节，不要整份读**。
 
-**当前版本 v76 · 2026-12-01**：画像规则层从 0 到 1——「设计设置页时先问能不能不做」经 journal:75（2026-11-23 首见）+ journal:77（2026-12-01 跨日期复核，用户答「成立，继续用」）两条独立证据、明确确认后入册（`memory/profile.md`「当前规则」）；同时把画像晋升的三条硬门槛移进「## 如何晋升」，避免 `apply` 替换整节时丢失。v75 的「设置与偏好」判据不变，详见 CHANGELOG。
+**当前版本 v77 · 2026-12-01**：补「个人中心 / 我的」页判型与注销入口（`references/auth-account-ux.md` §1.3：三问判型、身份/资产/守卫归属、五条硬纪律、Apple 注销四要求）——此前全库只有设置页判据，遇到「我有个个人中心页」只能给设置页答案；同轮把 §12 第三方登录的品牌数值、§13/§14/§15 与 §10.2 的重复清单压缩，净字符 -2。v76 的画像首条规则不变，详见 CHANGELOG。
 
 ---
 
@@ -168,7 +168,7 @@ python scripts/dp_search.py --rebuild            # 索引缺失或过期时重�
 | `references/pricing-localization.md` | 多币种、含税口径、法定原价、地区价差 | §1 七问 · §2 ISO 4217 · §3 含税 · §10 法标 · 6 段校验代码见 `appendix/pricing-localization-code.md` |
 | `references/quote-invoice-documents.md` | 报价单、发票、订单确认、红冲、对账单 | §1 判层 · §3 金额脊柱 · §7 版式 |
 | `references/notifications-messaging.md` | 该不该发、通道、消息中心、角标、免打扰 | §1 判层 · §2 通道 · §3 消息中心 |
-| `references/auth-account-ux.md` | 登录、注册、Passkeys、MFA、会话与恢复 | §1 判型 · §2 路径 · §5 恢复 · 可抄代码与实跑记录见 `appendix/auth-account-ux-code.md` |
+| `references/auth-account-ux.md` | 登录、注册、Passkeys、MFA、会话与恢复、个人中心与注销入口 | §1 判型 · §1.3 个人中心 · §2 路径 · §5 恢复 · 代码 `appendix/auth-account-ux-code.md` |
 | `references/file-upload-media-input.md` | 上传、进度、断点续传、裁剪、EXIF | §1 判型 · §2 路径 · §4 图片 |
 | `references/email-design.md` | HTML 邮件、EDM、客户端兼容、深色反色 | §1 约束 · §3 结构 · §12 兼容 |
 | `references/video-player-captions.md` | 播放器 UI、字幕、WebVTT、自动播放 | §1 控件 · §3 字幕 · §5 自动播放 |

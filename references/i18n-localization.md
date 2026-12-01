@@ -581,12 +581,9 @@ new Intl.NumberFormat(['zz-ZZ','fr-FR'], {localeMatcher:'lookup'}).resolvedOptio
 **规则**：
 
 - **永远不要硬编码 `MM/DD/YYYY`**。`03/09/2026` 在 `en-US` 是 3 月 9 日，在 `en-GB` 是 9 月 3 日——是**歧义**而不只是「不好看」。
-- 用 `Intl.DateTimeFormat` / `toLocaleDateString()`，或在服务端按 locale 格式化；**把时区显式传进去**（`timeZone`），不要依赖运行环境。
-- 日期选择器要按 locale 给**周起始日、周末、日历系统、firstDayOfWeek**（§8.2）；`ar-EG` 与 `he-IL` 虽都是 RTL，但数字系统不同（`arab` vs `latn`）、周起始日也不同。
-- 时间用 `hourCycle` 而不是假定 12/24 小时制；实测 `fr-FR` 是 `h23`。
-- 相对时间用 `Intl.RelativeTimeFormat`：实测 `numeric:'auto'` 下 `-1 day` → `en: "yesterday"` / `zh: "昨天"`。`numeric:'always'` 会得到 `-1 day` 对应的数字形式，适合紧凑表格。
-- 时长用 `Intl.DurationFormat`（**先做能力检测**，见 §8.1）；降级时用 `Intl.NumberFormat` + `Intl.ListFormat` 组合或产品自定义模板。
-- 骨架优先（§7.5）：ICU 场景用 `::dMMMM` 之类，别在译文里放 pattern。
+- 用 `Intl.DateTimeFormat` / `toLocaleDateString()`，**显式传 `timeZone` 与 `hourCycle`**；不要假定 12/24 小时制（实测 `fr-FR → h23`）。
+- **日期 / 时间的输入控件**（三段式文本、日历、区间、DST 边界）见 `date-time-input.md`；日历的周起始日、周末与日历系统仍按 §8.2 由 locale 决定（`ar-EG` 与 `he-IL` 同为 RTL，但数字系统 `arab` vs `latn`、周起始日都不同）。
+- 相对时间用 `Intl.RelativeTimeFormat`：实测 `numeric:'auto'` 下 `-1 day` → `en: "yesterday"` / `zh: "昨天"`；`numeric:'always'` 适合紧凑表格。时长用 `Intl.DurationFormat`（**先做能力检测**，§8.1），降级用 `NumberFormat` + `ListFormat` 组合。骨架优先（§7.5）：ICU 用 `::dMMMM` 之类，别在译文里放 pattern。
 
 ---
 
@@ -787,22 +784,12 @@ Microsoft 给的历史教训很值得记：早期用 **`tk-TM`**（土库曼语�
 
 ## 十七、框架与工程落地：React / Vue / Next / MUI RTL、字体、能力检测
 
-### 17.1 生态仓库（GitHub API 实测 2026-11-05，star / license / 最近推送）
+### 17.1 生态选型（不按 ★ 选库：流行度不是质量证据）
 
-| 仓库 | ★ | 许可 | pushed | 定位 |
-|---|---|---|---|---|
-| `vercel/next.js` | 143343 | MIT | 2026-11-05 | 框架级 i18n 路由 / locale 分发 |
-| `mui/material-ui` | 99303 | MIT | 2026-11-05 | 组件级 RTL 支持（需 `direction: 'rtl'` + stylis 插件） |
-| `formatjs/formatjs` | 14753 | NOASSERTION | 2026-11-05 | ICU MessageFormat + CLDR + ECMA-402（react-intl） |
-| `i18next/i18next` | 8663 | MIT | 2026-11-04 | 通用 i18n 框架，生态最广 |
-| `lingui/js-lingui` | 5934 | MIT | 2026-11-03 | ICU 消息目录 + 编译时提取 |
-| `globalizejs/globalize` | 4835 | MIT | 2025-09-29 | CLDR 驱动格式化（**维护趋缓**，慎选新项目） |
-| `unicode-org/icu` | 3637 | NOASSERTION | 2026-11-03 | ICU 本体，规则源头 |
-| `intlify/vue-i18n` | 2711 | MIT | 2026-11-05 | Vue 生态消息与复数 |
-| `projectfluent/fluent` | 1689 | Apache-2.0 | 2026-03-21 | Mozilla Fluent，非 ICU 的另一套消息模型 |
-| `unicode-org/cldr` | 1170 | NOASSERTION | 2026-11-05 | CLDR 数据仓库（复数/日历/数字规则） |
-
-> `NOASSERTION` 表示 GitHub API 的 `license.spdx_id` 未给出标准 SPDX 值（多为自定义/多许可/未标注），**不是「无许可」**；采用前须查仓库 LICENSE 原文。本表只记实测结果，不臆测。
+- **ICU 体系**：`formatjs/formatjs`（MessageFormat + CLDR + ECMA-402，react-intl 底层）、`i18next/i18next`（生态最广）、`lingui/js-lingui`（编译时提取）；`unicode-org/icu` 与 `unicode-org/cldr` 是规则源头而非运行时依赖。
+- **另一套消息模型**：`projectfluent/fluent`（Mozilla，非 ICU）；组件级 RTL 看 `mui/material-ui`（需 `direction: 'rtl'` + stylis 插件）。
+- **慎选**：`globalizejs/globalize`（CLDR 驱动格式化，维护趋缓）。
+- **许可**：`NOASSERTION` 是 API 未给标准 SPDX 值，**不是「无许可」**；采用前查仓库 LICENSE 原文。判断「是否活跃」看最近 release 与 issue 响应，不看 star。
 
 ### 17.2 落地纪律
 
@@ -1021,38 +1008,6 @@ process.exit(bad ? 1 : 0);
 
 ---
 
-## 二十二、数据来源（官方原文 + API 实测）
+## 二十二、数据来源
 
-**W3C / WAI**
-
-- W3C · Text size in translation（IBM 膨胀表 / Flickr 比例表 / 复合词·字宽·字高·缩写四因素）：https://www.w3.org/International/articles/article-text-size.en
-- W3C · Declaring language in HTML（`html lang` / BCP 47 / IANA / meta 禁令 / CSS 不能声明语言 / `xml:lang`）：https://www.w3.org/International/questions/qa-html-language-declarations.en.html
-- W3C · Structural markup and right-to-left text in HTML（`dir` 8 效果 / Never use CSS to apply the base direction / `dir=auto` / `dirname` / logical properties）：https://www.w3.org/International/questions/qa-html-dir.en.html
-- W3C · Inline markup and bidirectional text in HTML（紧包裹 / `bdi` / `&rlm;`&`&lrm;` / U+2067·2066·2069·2068 / `bdo`）：https://www.w3.org/International/articles/inline-bidi-markup/
-- W3C · Personal names around the world（单 Full name / 各文化姓名 / 长度与 UTF-8 / 排序与称呼）：https://www.w3.org/International/questions/qa-personal-names.en.html
-- WAI · Understanding SC 3.1.1 Language of Page（Level A / H57 / 默认语言取最多）：https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html
-- WAI · Understanding SC 3.1.2 Language of Parts（Level AA / H58 / passage 定义与例外）：https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts.html
-- WAI · H57 Using the language attribute on the HTML element：https://www.w3.org/WAI/WCAG22/Techniques/html/H57
-- W3C · Language tags in HTML and XML（BCP 47 语法入门）：https://www.w3.org/International/articles/language-tags/
-
-**Unicode / ICU / ECMA-402**
-
-- Unicode CLDR · Plural Rules（六类别 / `one`≠1 / `other` required / Welsh 全 6 类 / 命名例外）：https://cldr.unicode.org/index/cldr-spec/plural-rules.html
-- Unicode CLDR · Language Plural Rules chart（逐语言 cardinal 类别）：https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html
-- ICU User Guide · Formatting Messages（禁拼接 / complex arguments 外层 / select 外层 plural 内层 / `offset` 与 `#` / 撇号转义 / skeleton vs pattern / MF2）：https://unicode-org.github.io/icu/userguide/format_parse/messages/
-- MDN · `Intl`（非构造器 / 10 构造器 + 2 静态方法 / `localeMatcher` lookup·best fit / `navigator.languages`）：https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl
-- MDN · CSS logical properties and values（block/inline 轴 / start-end / 物理→逻辑映射 / 竖排）：https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values
-- CSS Logical Properties and Values Level 1 规范：https://drafts.csswg.org/css-logical/
-
-**设计体系与工程方法**
-
-- Material Design 2 · Bidirectionality（镜像白/黑名单 / 线性 vs 圆周时间 / 媒体播放不镜像 / 数字字形 / 48·72·20·12·16·56dp / 四平台支持）：https://m2.material.io/design/usability/bidirectionality.html
-- Microsoft Learn · Pseudolocalization（伪翻译五变换 / +40% 启发式与 200%·400% 极端 / `^` 定界符 / `qps-ploc`·`qps-plocm`·`qps-ploca` / `en-XA`·`en-XB` / RFC 4646 qaa–qtz / `tk-TM` 撞车教训）：https://learn.microsoft.com/en-us/globalization/methodology/pseudolocalization
-- FormatJS · ICU MessageFormat / CLDR / ECMA-402 集成（首页示例 `Intl.PluralRules('en').select(42)`）：https://formatjs.io/
-
-**本机实测环境**
-
-- Node.js **v22.22.2**：`Intl.PluralRules` 10 locale × 8 数值表、分数与 ordinal、`Intl.NumberFormat`（6 locale 数字 + EUR/JPY/unit）、`Intl.DateTimeFormat`（6 locale + 和历/伊斯兰历 + hourCycle）、`Intl.ListFormat`、`Intl.RelativeTimeFormat`、`Intl.DisplayNames`、`Intl.Segmenter`、`Intl.Collator`（de/sv + numeric）、`Intl.Locale`（textInfo/calendars/numberingSystems/weekInfo）、`Intl.supportedValuesOf`、`Intl.getCanonicalLocales`、localeMatcher 回退，以及 `Intl.DurationFormat` 未实现的 TypeError。
-- GitHub REST API 实测 10 个仓库 star / license / pushed_at，日期 **2026-11-05**（见 §17.1）。
-
-> 所有数值要么逐字来自上述官方页面，要么是本机 `node` 输出；没有引用二手博客的统计数字。W3C 膨胀表 51–70 档的非单调值按原文照录，未做平滑。
+本资产的官方来源（W3C i18n 六篇、WAI 三篇、CLDR/ICU 三篇、MDN 两篇、Material 2 双向性、Microsoft 伪本地化、FormatJS）已按「来源只登记一次」的纪律并入仓库根 \SOURCES.md\ 的「国际化」分组。数值要么逐字来自上述官方页面，要么是本机 ode\ 输出（Node.js v22.22.2），不引二手统计；膨胀表 51–70 档非单调值按原文照录。

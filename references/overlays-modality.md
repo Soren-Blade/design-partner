@@ -444,22 +444,9 @@ Accessibility 页逐字：*"Adheres to the Dialog WAI-ARIA design pattern."*；�
 
 M3 `components/dialogs/overview` 与 `components/bottom-sheets/overview` 本轮均返回 200，但内容为 JS 动态渲染，未取得可逐字核验的尺寸 / 时长 / 行为数值，**因此本文件不引用任何 M3 精确数值**（见 §22 取源限制）。Open UI 是 Popover API 提案来源（`openui/open-ui` API 实测 4,540★ / NOASSERTION / 2026-11-10），但规范条文一律以 WHATWG HTML + MDN 为准，不以提案文档为准。
 
-### 16.4 GitHub API 实测 10 库（2026-11-11）
+### 16.4 库选型（不按 ★ 选库）
 
-| 仓库 | ★ | SPDX | pushed_at | archived |
-|---|---|---|---|---|
-| `radix-ui/primitives` | 19,493 | MIT | 2026-10-14 | False |
-| `floating-ui/floating-ui` | 32,800 | MIT | 2026-11-04 | False |
-| `adobe/react-spectrum` | 16,025 | Apache-2.0 | 2026-11-11 | False |
-| `ariakit/ariakit` | 8,632 | 未检出 SPDX | 2026-11-11 | False |
-| `tailwindlabs/headlessui` | 28,823 | MIT | 2026-04-13 | False |
-| `openui/open-ui` | 4,540 | NOASSERTION | 2026-11-10 | False |
-| `w3c/aria-practices` | 1,362 | NOASSERTION | 2026-11-11 | False |
-| `KittyGiraudel/a11y-dialog` | 2,492 | MIT | 2026-11-09 | False |
-| `focus-trap/focus-trap` | 1,564 | MIT | 2026-11-11 | False |
-| `reactjs/react-modal` | 7,405 | MIT | 2026-03-02 | False |
-
-> 口径纪律：`NOASSERTION` ≠ 无许可、未检出 SPDX ≠ 未授权；`ariakit/ariakit` 与 `openui/open-ui` 的具体许可须到仓库 LICENSE 文件逐字核验，本表只记录 API 返回的字段，**不做推断**。★ 与 pushed_at 为 2026-11-11 快照，不可当长期事实。
+候选：`radix-ui/primitives`（MIT）、`adobe/react-spectrum`（Apache-2.0）、`tailwindlabs/headlessui`、`ariakit/ariakit`、`KittyGiraudel/a11y-dialog`、`focus-trap/focus-trap`、`floating-ui/floating-ui`（定位）、`reactjs/react-modal`。选型看：是否原生 `dialog`/popover 语义、焦点陷阱是否可组合、是否 archived、LICENSE 原文。`NOASSERTION`/未检出 SPDX ≠ 无许可，采用前逐字核验。★ 与 pushed_at 是快照，不作长期事实，也不作质量证据。
 
 ---
 

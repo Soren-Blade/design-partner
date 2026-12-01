@@ -148,6 +148,7 @@ python scripts/dp_search.py --rebuild            # 索引缺失或过期时重�
 | 资产 | 何时用 | 入口 |
 |---|---|---|
 | `references/form-table.md` | 表单、输入、校验、表格、列表、筛选 | §2 表单 · §6 表格 · §10 校验 |
+| `references/date-time-input.md` | 日期/时间输入、日历选择器、时区、夏令时、相对时间、日期区间 | §1 五类判型 · §2 三段式 · §3 日历准入 · §5 时间三态 |
 | `references/settings-preferences.md` | 设置页、偏好面板、开关矩阵、条目预算、即时生效/Apply | §1 判层 · §2 预算 · §4 控件 · §5 生效 |
 | `references/feedback-states.md` | toast、加载、骨架、错误、危险操作、保存态 | §1 判型 · §3 加载 · §4 错误 |
 | `references/empty-states.md` | 空状态、零数据、starter content、插画 | §2 判型与状态判定 · §3 结构 |

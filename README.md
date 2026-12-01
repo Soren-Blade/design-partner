@@ -40,7 +40,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
     自检：5 秒内能否说出「这是监控」？缩小到 320px 后主按钮还在首屏？暗色下状态色对比度过 4.5:1？
 ```
 
-## 资产一览（63 份，按需读）
+## 资产一览（64 份，按需读）
 
 | 组 | 资产 | 行 | 节 |
 |---|---|---:|---:|
@@ -71,7 +71,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 界面与交互 | [`feedback-states.md`](references/feedback-states.md) · 反馈与状态设计 — Feedback & States（深度蒸馏） | 553 | 15 |
 | 界面与交互 | [`empty-states.md`](references/empty-states.md) · 空状态与零数据位（Empty States & Zero-Data） | 254 | 16 |
 | 界面与交互 | [`navigation-ia.md`](references/navigation-ia.md) · 导航与信息架构 · Navigation & Information Architecture | 279 | 15 |
-| 界面与交互 | [`overlays-modality.md`](references/overlays-modality.md) · 叠加层与模态性：判型、焦点契约、顶层栈与非模态消隐 | 927 | 25 |
+| 界面与交互 | [`overlays-modality.md`](references/overlays-modality.md) · 叠加层与模态性：判型、焦点契约、顶层栈与非模态消隐 | 914 | 25 |
 | 界面与交互 | [`content-findability.md`](references/content-findability.md) · 内容可发现性与可扫读性（Content Findability / Search UX / Scannability） | 957 | 27 |
 | 界面与交互 | [`direct-manipulation.md`](references/direct-manipulation.md) · 直接操纵与指针交互（Direct Manipulation / Pointer, Gesture & Drag-and-Drop） | 895 | 26 |
 | 界面与交互 | [`keyboard-shortcuts-command-palette.md`](references/keyboard-shortcuts-command-palette.md) · 键盘快捷键与命令面板（Keyboard Shortcuts & Command Palette）：把「记不住的按键」做成可发现、可关闭、可重 | 919 | 17 |
@@ -92,7 +92,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 领域与商业 | [`design-measurement-research.md`](references/design-measurement-research.md) · 设计度量与用户研究：可用性指标、研究方法与统计验收 | 510 | 24 |
 | 领域与商业 | [`ux-writing.md`](references/ux-writing.md) · 内容设计与 UX 文案 — UX Writing & Content Design（深度蒸馏） | 816 | 19 |
 | 合规与工具链 | [`accessibility.md`](references/accessibility.md) · 可访问性实操 / 无障碍（Accessibility in Practice） | 691 | 20 |
-| 合规与工具链 | [`i18n-localization.md`](references/i18n-localization.md) · 国际化与本地化设计（i18n / L10n / RTL / 多语言） | 1059 | 22 |
+| 合规与工具链 | [`i18n-localization.md`](references/i18n-localization.md) · 国际化与本地化设计（i18n / L10n / RTL / 多语言） | 1014 | 22 |
 | 合规与工具链 | [`design-ethics-inclusion.md`](references/design-ethics-inclusion.md) · 设计伦理与包容性：欺骗性设计、隐私同意 UI、成瘾机制与认知无障碍 | 800 | 24 |
 | 合规与工具链 | [`ai-design-toolchain.md`](references/ai-design-toolchain.md) · AI / 生成式设计工具链：工作流、提示词、质量验收与合规边界 | 791 | 32 |
 | 合规与工具链 | [`design-system-docs.md`](references/design-system-docs.md) · 设计系统文档写作：组件文档页 / 信息架构 / 版本化 / 治理 | 950 | 37 |
@@ -104,13 +104,14 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 索引与资源 | [`tools.md`](references/tools.md) · 制作工具 — Tools | 31 | 5 |
 | 索引与资源 | [`inspiration.md`](references/inspiration.md) · 灵感与阅读 — Inspiration | 21 | 3 |
 | 索引与资源 | [`design-md-format.md`](references/design-md-format.md) · DESIGN.md 规范与品牌 DNA — Design Spec | 191 | 7 |
+| 未归组（请补 GROUPS） | [`date-time-input.md`](references/date-time-input.md) · 日期与时间输入：先判请求类型，再定控件、格式与时区 | 87 | 9 |
 | 未归组（请补 GROUPS） | [`motion-orchestration.md`](references/motion-orchestration.md) · 动效进阶 — 编排、状态机与共享元素转场（深度蒸馏） | 1046 | 20 |
 | 未归组（请补 GROUPS） | [`print-export.md`](references/print-export.md) · 打印与导出（Print & PDF Export）：纸张、分页、去色可读、页眉页脚 | 195 | 10 |
 | 未归组（请补 GROUPS） | [`settings-preferences.md`](references/settings-preferences.md) · 设置与偏好 — Settings & Preferences | 89 | 8 |
 
 ## 记忆与成长
 
-- 反馈日志：`memory/journal.jsonl`，78 条记录，其中 5 条带真实用户反馈
+- 反馈日志：`memory/journal.jsonl`，79 条记录，其中 5 条带真实用户反馈
 - 用户画像：`memory/profile.md`（48 行）；规则只在同一偏好出现 ≥2 次后晋升
 - 历史：`CHANGELOG.md`（每轮一行摘要）；取源口径：`SOURCES.md`
 - 成长协议：一进一出（新增 N 字符必须删掉 N 字符）、`SKILL.md` ≤ 500 行、单份资产 ≤ 1,200 行、

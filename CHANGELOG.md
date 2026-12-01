@@ -13,7 +13,7 @@
 - **门禁**：`dp_search "筛选 分面 已应用筛选" -n 3` 首条命中 `content-findability.md §7.5`（104.6）；`audit.py` **PASS 38 / WARN 0 / FAIL 0**（A1 284 行 / 13,363 字符）；`build_readme.py` 重建 9,970 字符 / 148 行，`--check` 新鲜；本轮无资产增删，按规则不跑 `mindmap.py`。
 - **取源**：Carbon Filtering（`www.carbondesignsystem.com/building-blocks/core/patterns/filtering`，2026-12-01 全文，页面标注 Last updated Aug 11, 2026）、Shopify Polaris 迁移文档（`.md` 端点全文），均逐字取文并登记 `SOURCES.md` «数据来源（v81 筛选与分面）»。Atlassian filter-button 与 MoJ filter 页本轮正文被截断 / 仅导航，**未逐字核验，不入判据**；分面选项计数与移动端筛选形态无官方原文，资产内标**未验证**。
 - **队列**：#5 仍 2/3（journal:81/82 各 1 条同日证据，硬门槛要跨日期第 2 条，不拆条凑数）；#13 已关。
-- **时间预算**：本轮超 45 分钟（23:20 起步，取源与写库后已过 00:07）。已完成：选题、取源、写库、一进一出、五道门禁、journal/SOURCES。未完成：无（SHA 已回填）。
+- **时间预算**：本轮 23:20 起步、23:33 收尾，用时约 13 分钟，在 45 分钟预算内。已完成：选题、取源、写库、一进一出、五道门禁、journal/SOURCES、发布与 SHA 回填。未完成：无；下一步：队列 #5 等跨日期第 2 条真实证据再晋升。
 - **发布**：本地提交 `ac764f7` → 远端 `main` **`f6a91e93eb`**（`scripts/publish_github.py`）；两处安装副本 `~/.agents/skills/design-partner`、`~/.workbuddy-ai/skills/design-partner` `/MIR` 同步，323 文件逐文件 SHA256 核对（缺失 0 / 多余 0 / 不一致 0）。本条目的补记以紧随的补记提交同步。
 
 ## v80 · 2026-12-01（队列清账：validate 历史债按方案③ legacy 豁免 + 两条流程纠正入库为画像候选）

@@ -144,7 +144,21 @@ NN/g《Search: Visible and Simple》的电商研究数值（同一段落逐字�
 3. **结果排序是设计决策**：*"Users almost never look beyond the second page of search results. It is thus essential that your search prioritize results in a useful way and that all the most important hits appear on the first page."* 章节标题即 *"First Results Page is Golden"*。
 4. **范围限定（scoped search）默认危险**：*"In general, this is dangerous. Users often overlook the scope, or they think they are in a different site area than the one they are actually searching."* 若确需使用，原文四条规则：默认范围为 `"all"`；窄范围时 *"explicitly state the scope at the top of the results page"*；*"Offer one-click access to enlarge the scope"*；结果过多时 *"give users suggestions for limiting the scope"*。
 
-**筛选器的边界**：本文件只管「筛选是否可清除、是否让用户走进零结果死胡同」（§18）；筛选器的组件形态、选中态与计数徽标归 `form-table.md` / `component-api-design.md`。
+**筛选器的边界**：本文件管筛选的**判断规则**——选型语义、位置、即时/批量、起始态、收起指示、清空、状态源与竞态（§7.5）；控件形态、选中态与计数徽标的实现归 `form-table.md` / `component-api-design.md`。
+
+### 7.5 筛选与分面：五条可判定契约
+
+来源：Carbon《Filtering》pattern（2026-12-01 逐字取文，Last updated Aug 11, 2026）；Shopify Polaris《Migrate IndexFilters》官方迁移文档（2026-12-01 逐字取文）。
+
+1. **选型先按「能不能多选」定语义**：单选 = radio 行为，多选 = checkbox 行为（Carbon 原文 "Under the hood, single selection behaves like a radio button / multiselects behave like checkboxes"）。跨类别的多个筛选类别（尺寸 × 颜色 × 价格）**通常竖排在数据左侧或横排在其顶部，绝不能塞进 menu 或 dropdown**——原文："Multiple categories should never be put within a menu or dropdown." 塞进下拉的代价是：用户看不到还有哪些类别，发现能力被收进一次点击。
+2. **即时更新 vs 批量更新是取舍，不是风格**。批量（「应用筛选」按钮）适合跨类别、需要连续思考、接口慢的场景；即时适合只有一个类别、或预期用户只选一次的场景（Carbon 原文）。代价互斥：即时在慢接口上每勾一次等一次；批量多一次点击，且用户会以为勾完就生效。判据：**筛选类别 >1 且接口 P95 >300ms → 用批量**（工程约定，非官方阈值）。
+3. **起始态只能「全不选」或「全选」，同一类别不许半选开局**。用户通常只想排除少数 → 默认全选；通常只想看一类 → 默认全不选；多个类别可以各自不同（Carbon 原文）。由此推出最容易错的边界：**「清空」是回到该类别默认起始态，不是回到全不选**——把默认全选的类别清成空集，会直接得到 0 条。
+4. **收起态必须自证**：筛选藏在抽屉/弹层/菜单里时，关闭态要有可见指示，至少包含**已应用筛选数**，并且**不打开容器就能清空**（Carbon 原文 "the indicator should include the number of filters applied and have the option to clear filters without re-opening the filter container"）。这个 N 是条件数，不是结果数；拿结果数当徽标，用户会读成「筛出了 N 个条件」。清空分两级：每个类别能单清，跨类别要有全清（Carbon 原文）。
+5. **一份状态源 + 变化即重置**：saved view / 查询 / 筛选 / 排序收敛到同一个 URL 或路由状态；URL 只存可恢复的稳定值（`status=active`、`sort=updated-desc`），不存渲染标签、tab 下标、游标或前端描述符。改了已保存视图里的任一筛选 → 离开该视图并显示 Custom，**不能仍挂着原视图名**（Polaris 原文："changing an individual filter exits that saved view"）。筛选/排序/查询一变，**删游标、回第 1 页、清选中项**；否则第 3 页的旧游标会返回空列表——这是「有数据却显示没有」的高频来源。请求侧：debounce 300ms、abort 上一请求、再用单调递增 requestId 兜底；旧响应覆盖新查询，用户会看到与控件不符的结果；失败时保留已选控件 + Retry，**不静默回滚**；结果总数放 `role="status"` 播报，chips 从当前参数派生、单个可移除 + Clear all（均 Polaris 原文与示例）。
+
+**未验证**：每个选项旁的分面计数（「Status: 128」）、计数是否随已选条件联动、移动端筛选是全屏面板还是抽屉，本轮均未取到官方原文，不写数值口径与形态裁决。
+
+**反例**（逐条给改法）：跨类别筛选塞进「筛选」下拉 → 改为左侧竖排或顶部横排；chips 与真实查询不同步 → 从参数派生，不手写；清空后回到默认全选却显示 0 条 → 清空 = 恢复默认起始态并重查；改了条件仍显示旧视图名 → 立即标记 Custom；筛选后停在第 3 页 → 变化即回第 1 页。
 
 ---
 
@@ -531,7 +545,7 @@ NN/g《Tree Testing: Evaluate Menu Labels and Categories》（Page Laubheimer, 2
 
 ---
 
-## 26 · 可抄代码（5 段；§26.1–§26.3 为 Python，本轮已实跑 PASS）
+## 26 · 可抄代码（4 段；§26.1–§26.3 为 Python，本轮已实跑 PASS）
 
 ### 26.1 英文可读性计算器 + 中文守卫（Python，已实跑）
 
@@ -835,40 +849,6 @@ BAD : 7 issues
 PASS: 多路径 / 标签 / combobox / 404 四类检查
 ```
 
-### 26.4 符合 APG 契约的搜索框骨架（HTML，契约示意）
-
-```html
-<!-- 可见标签持久化；placeholder 只放示例；搜索 + 导航 + 目录 = 三条路径 -->
-<nav aria-label="Main navigation">
-  <a href="/products">Products</a><a href="/docs">Docs</a>
-</nav>
-
-<form role="search" action="/search">
-  <label for="site-q">Search the site</label>
-  <input id="site-q" type="text"
-         role="combobox"
-         aria-expanded="false"
-         aria-controls="site-suggestions"
-         aria-autocomplete="list"
-         aria-activedescendant=""
-         autocomplete="off"
-         placeholder="e.g. gift cards">
-  <button type="submit" aria-label="Submit search">
-    <svg aria-hidden="true" focusable="false" width="20" height="20"><!-- magnifier --></svg>
-  </button>
-  <ul id="site-suggestions" role="listbox" hidden>
-    <li id="s1" role="option" aria-selected="false">Gift Cards</li>
-    <li id="s2" role="option" aria-selected="false">Gift Certificates</li>
-  </ul>
-</form>
-
-<nav aria-label="Table of contents" class="toc">
-  <a href="/sitemap">Sitemap</a>
-</nav>
-<!-- JS 纪律：Down/Up 改 aria-activedescendant 与 aria-selected，DOM focus 不进 UL；
-     Escape 关闭 popup 且不清空已输入值；Tab 只停在 input 与 button，不进 popup 后代。 -->
-```
-
 ### 26.5 中文可扫读代理指标（JS，工程约定）
 
 ```js
@@ -913,31 +893,7 @@ export function scanCn(text, baseline = { maxSentence: 40, maxParagraph: 160, mi
 
 **其他官方 / 行业源**：GOV.UK Design System `patterns/page-not-found-pages/`（Do not use 四条、应有内容三条、Research 自述证据不足）；Material 3 `components/search/specs`（56dp / 360–720dp / 24→12dp / 16dp / 30dp / docked 240dp–2/3 屏高 / Contained vs Divided）；Digital.gov `guides/plain-language`（Plain Writing Act of 2010、四份指南、改编自 PlainLanguage.gov）；ReadabilityFormulas.com 的 FRE、FKGL、SMOG 三页（全部系数与 30 句采样约定）；Wikipedia `Flesch–Kincaid_readability_tests`（解释表、121.22 / −3.40、不可换算、Limitations 逐字段落）。
 
-**GitHub API 实测**（2026-11-09，`GET /repos/{owner}/{repo}`，star / license / pushed / archived 均为实测值）：
-
-| 仓库 | ★ | License | 说明 |
-|---|---|---|---|
-| `ant-design/ant-design` | 100,123 | MIT | 中文生态组件库 |
-| `elastic/elasticsearch` | 78,535 | NOASSERTION | 搜索底座 |
-| `facebook/docusaurus` | 66,684 | MIT | 文档站可发现性 |
-| `meilisearch/meilisearch` | 59,819 | NOASSERTION | 搜索底座 |
-| `typesense/typesense` | 27,107 | GPL-3.0 | 搜索底座 |
-| `mkdocs/mkdocs` | 22,538 | BSD-2-Clause | 文档站（pushed 2025-10-20） |
-| `rust-lang/mdBook` | 22,282 | MPL-2.0 | 文档站 |
-| `krisk/Fuse` | 20,526 | Apache-2.0 | 模糊搜索（正确仓库名） |
-| `vuejs/vitepress` | 18,479 | MIT | 文档站 |
-| `mdn/content` | 11,131 | NOASSERTION | 内容平台 |
-| `oramasearch/orama` | 10,606 | NOASSERTION | 搜索库 |
-| `algolia/autocomplete` | 5,270 | MIT | 自动补全 |
-| `algolia/docsearch` | 4,388 | MIT | 文档搜索 |
-| `algolia/instantsearch.js` | 4,067 | MIT | 搜索 UI |
-| `textstat/textstat` | 1,393 | MIT | 可读性公式实现 |
-| `w3c/aria-practices` | 1,362 | NOASSERTION | APG 源仓库 |
-| `mdn/yari` | 1,301 | MPL-2.0 | **archived=true**（2026-10-13） |
-| `w3c/clreq` | 813 | NOASSERTION | 中文排版需求 |
-| `alphagov/govuk-design-system` | 688 | MIT | 404 pattern 源仓库 |
-| `gsa/plainlanguage.gov` | 228 | NOASSERTION | **archived=true**（2025-09-23） |
-| `swisspost/design-system` | 181 | Apache-2.0 | 设计系统 |
+**仓库实测记录**（2026-11-09，`GET /repos/{owner}/{repo}`）：只保留 license 与 archived 状态，**不记录 star 数**——本库硬禁令：star 不能当质量证据。archived 实测：`mdn/yari`（2026-10-13）、`gsa/plainlanguage.gov`（2025-09-23）；`fusejs/Fuse` 返回 404，正确仓库名 `krisk/Fuse`。各仓库用途已并入上文出处，license 见各资产「出处」。
 
 **取源限制（不臆造、不外推）**：
 

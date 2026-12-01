@@ -156,7 +156,7 @@ python scripts/dp_search.py --rebuild            # 索引缺失或过期时重�
 | `references/navigation-ia.md` | 导航、菜单、信息架构、面包屑、Tabs、底部栏 | §1 判型 · §2 IA · §3 一级项 |
 | `references/onboarding-first-run.md` | 首启、引导、教程、权限时机、激活 | §0 立场 · §3 路径 · §7 权限 · §9 激活 |
 | `references/overlays-modality.md` | 模态、dialog、popover、浮层、焦点陷阱 | §1 判型 · §3 dialog · §4 popover |
-| `references/content-findability.md` | 搜不到、链接文案、扫读、404、combobox 契约 | §2 多路径 · §4 搜索 · §6 combobox · §19 清单 |
+| `references/content-findability.md` | 搜不到、链接文案、扫读、404、combobox、筛选/分面契约 | §2 多路径 · §4 搜索 · §6 combobox · §7.5 筛选 · §19 清单 |
 | `references/direct-manipulation.md` | 拖拽、排序、手势、指针事件、触控目标 | §2 四段 · §3 裁决 · §19 替代路径 |
 | `references/keyboard-shortcuts-command-palette.md` | 快捷键、命令面板、键位冲突、IME | §1 五问 · §3 三出口 · §8 面板 |
 | `references/conversational-generative-ui.md` | 聊天 UI、流式输出、生成式界面、纠错 | §2 五段 · §3 状态机 · §6 边界 |

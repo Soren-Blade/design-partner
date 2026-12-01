@@ -73,7 +73,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 界面与交互 | [`empty-states.md`](references/empty-states.md) · 空状态与零数据位（Empty States & Zero-Data） | 254 | 16 |
 | 界面与交互 | [`navigation-ia.md`](references/navigation-ia.md) · 导航与信息架构 · Navigation & Information Architecture | 279 | 15 |
 | 界面与交互 | [`overlays-modality.md`](references/overlays-modality.md) · 叠加层与模态性：判型、焦点契约、顶层栈与非模态消隐 | 914 | 25 |
-| 界面与交互 | [`content-findability.md`](references/content-findability.md) · 内容可发现性与可扫读性（Content Findability / Search UX / Scannability） | 957 | 27 |
+| 界面与交互 | [`content-findability.md`](references/content-findability.md) · 内容可发现性与可扫读性（Content Findability / Search UX / Scannability） | 913 | 27 |
 | 界面与交互 | [`direct-manipulation.md`](references/direct-manipulation.md) · 直接操纵与指针交互（Direct Manipulation / Pointer, Gesture & Drag-and-Drop） | 895 | 26 |
 | 界面与交互 | [`keyboard-shortcuts-command-palette.md`](references/keyboard-shortcuts-command-palette.md) · 键盘快捷键与命令面板（Keyboard Shortcuts & Command Palette）：把「记不住的按键」做成可发现、可关闭、可重 | 919 | 17 |
 | 界面与交互 | [`onboarding-first-run.md`](references/onboarding-first-run.md) · 首次体验与用户引导：从启动到 Aha Moment 的判型、时机与可访问性契约 | 893 | 25 |
@@ -112,7 +112,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 
 ## 记忆与成长
 
-- 反馈日志：`memory/journal.jsonl`，83 条记录，其中 7 条带真实用户反馈
+- 反馈日志：`memory/journal.jsonl`，84 条记录，其中 7 条带真实用户反馈
 - 用户画像：`memory/profile.md`（50 行）；规则只在同一偏好出现 ≥2 次后晋升
 - 历史：`CHANGELOG.md`（每轮一行摘要）；取源口径：`SOURCES.md`
 - 成长协议：一进一出（新增 N 字符必须删掉 N 字符）、`SKILL.md` ≤ 500 行、单份资产 ≤ 1,200 行、

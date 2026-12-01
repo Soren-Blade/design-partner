@@ -5,6 +5,17 @@
 
 ---
 
+## v81 · 2026-12-01（筛选与分面：五条契约入 content-findability §7.5，删 ★ 表与冗余骨架）
+
+- **一句话**：队列 #5 仍缺跨日期第 2 条证据，按 v78/v79 先例自选主题：按 Carbon《Filtering》与 Shopify Polaris《Migrate IndexFilters》两份官方原文，把筛选写成「选型语义 → 即时/批量 → 起始态与清空 → 收起态自证 → 状态源与变化即重置」五条可判定契约，入 `references/content-findability.md` §7.5。
+- **本轮被推翻的旧判断**：「用 ★ 数给组件库排可信度」——★ 只能证明关注度，不能证明设计判断质量；`content-findability.md` §27 的 21 行 ★ 表（带 GitHub API 实测数）删除，只留 license / archived 事实，并补记老库更名与 404 的真实记录（`mdn/yari` 2026-10-13 归档、`gsa/plainlanguage.gov` 2025-09-23 归档、`fusejs/Fuse` 404 → `krisk/Fuse`）。
+- **一进一出**（口径：`SKILL.md` + `references/`）：新增 2,233 / 删除 3,506，净 **−1,273**。删除来源：① §27 ★ 表 → 「仓库实测记录」一段（去 −1,379）；② §26.4 「APG 搜索框骨架」整段（→ −1,127）——契约已在 §6 与 §26.3 检查器，属重复；`SKILL.md` 路由行补「筛选/分面契约」与 `§7.5 筛选`，13,348 → **13,363 字符 / 284 行**。
+- **门禁**：`dp_search "筛选 分面 已应用筛选" -n 3` 首条命中 `content-findability.md §7.5`（104.6）；`audit.py` **PASS 38 / WARN 0 / FAIL 0**（A1 284 行 / 13,363 字符）；`build_readme.py` 重建 9,970 字符 / 148 行，`--check` 新鲜；本轮无资产增删，按规则不跑 `mindmap.py`。
+- **取源**：Carbon Filtering（`www.carbondesignsystem.com/building-blocks/core/patterns/filtering`，2026-12-01 全文，页面标注 Last updated Aug 11, 2026）、Shopify Polaris 迁移文档（`.md` 端点全文），均逐字取文并登记 `SOURCES.md` «数据来源（v81 筛选与分面）»。Atlassian filter-button 与 MoJ filter 页本轮正文被截断 / 仅导航，**未逐字核验，不入判据**；分面选项计数与移动端筛选形态无官方原文，资产内标**未验证**。
+- **队列**：#5 仍 2/3（journal:81/82 各 1 条同日证据，硬门槛要跨日期第 2 条，不拆条凑数）；#13 已关。
+- **时间预算**：本轮超 45 分钟（23:20 起步，取源与写库后已过 00:07）。已完成：选题、取源、写库、一进一出、五道门禁、journal/SOURCES。未完成：发布以及发布后的 SHA 回填。
+- **发布**：待填。
+
 ## v80 · 2026-12-01（队列清账：validate 历史债按方案③ legacy 豁免 + 两条流程纠正入库为画像候选）
 
 - **一句话**：清掉 #13——`scripts/memory.py` 加 `LEGACY_LAST_LINE = 69`，第 1–69 行豁免字段 / evidence 历史债、历史行一字未改，第 70 行起强校验，`memory.py validate` 从 31 问题 → **0**（豁免 31 处）；同时把用户今天的两条设计判断记成 journal:81「表格先问分页 / 筛选」、journal:82「改稿不得臆测偏好」，各 1 条 correction，暂作 #5 候选。

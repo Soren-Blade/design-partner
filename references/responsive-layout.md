@@ -451,7 +451,7 @@ h1   { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem); }      /* 28→48px，3r
 
 - **粘底提交栏**：`position: sticky; bottom: 0` + `padding-bottom: env(safe-area-inset-bottom)`。移动端长表单没有粘底按钮，用户会滚到顶部找"提交"。
 - **禁止 `user-scalable=no`**：`<meta name="viewport" content="width=device-width, initial-scale=1">` 就够。禁用缩放违反 WCAG 1.4.4，且 iOS 输入框聚焦时会自动放大页面（字号 <16px 时）——把输入框字号设 **≥16px** 才是正解。
-- 分步表单在窄屏把步骤条改为**纯文字"第 2 步，共 4 步"**，横向步骤条在 320px 上必然挤成一团。
+
 
 ---
 

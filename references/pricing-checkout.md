@@ -156,26 +156,10 @@ FTC《Rule on Unfair or Deceptive Fees》（16 CFR Part 464，Source 90 FR 2166,
 
 ## §7 结账骨架：单页 / 分段 / 多步
 
-| 型 | 判据 | 结构 | 何时不要用 |
-|---|---|---|---|
-| **单页** | 字段 ≤ 8，无地址拆分，单一收货方式 | 一个表单 + 内联错误 + 底部总额 | 字段一多就变成"滚动到底找按钮" |
-| **分段单页**（推荐默认） | 字段 9–20，需要地址/配送选择 | 同页分区（联系 → 配送 → 支付），锚点式进度 | 分区超过 4 段，用户会迷路 |
-| **多步** | 需要账号决策、多地址、发票/税号、预订类 | 每步一屏 + 步骤指示（≤ 3 步） | 步骤 ≥ 4 且每步只有 1–2 个字段，弃单率上升 |
+通用判型、步骤条准入、返回与草稿、复核页（Change / 预填）契约见 `multi-step-forms.md` §1、§2、§4；此处只留结账增量：
 
-**步骤数 ≤ 3** 是经验上限：信息、支付、（确认）。步骤指示器要如实——不要显示 4 步却在第 2 步收完所有信息。
-
-**必须有一个"复核页"（check answers）**，这是 §11 承诺闸门的载体。照 GOV.UK Design System 的规范做：
-
-- **位置**：小而中的交易放在确认屏**之前**一页；大交易可在每个 section 末尾各放一个。
-- **布局**：多数服务用 **two-thirds 布局**——不是为了好看，是**避免行长过长**，并让 Change 链接离内容更近（屏幕放大器用户放大后仍能同时看到值与 Change）。
-- **页面标题说明要做什么**，并明确 **"交易在用户确认信息正确之前不算完成"**（GOV.UK 原文要求 *"make it clear the transaction will not be complete until a user confirms their information is correct"*）。
-- **每个 section 一个 `Change` 链接**，并带视觉隐藏文本说明改什么（`<span class="govuk-visually-hidden">收货地址</span>`），否则读屏用户听到的是 5 个一模一样的"Change"。
-- **返回即预填**：*"The answers pages should look the same way they did when the user last used them."*；改完 Continue 直接回复核页，中间不再追问无关问题。
-- **未答的可选项显示 "Not provided"**，不要留空（留空读屏用户无法区分"没填"和"没读到"）。
-- **提交按钮写动作**："支付 ¥1,188" / "提交订单"，不写"继续"。
-- 参考实现：`dl` + `dt`/`dd` 三列（key / value / actions），`h1` 用大标题样式。
-
-GOV.UK 的两条收益可抄进 brief：复核页提高信心（用户看到各段已完成）并降低错误率（提交前有第二次纠错机会）。
+- **多步**仅用于账号决策、多地址、发票/税号、预订类；**步骤 ≤ 3**（信息、支付、确认）是经验上限，≥4 步且每步 1–2 字段时弃单率上升，先合并而不是拆更细。
+- 复核页同时是 §11 承诺闸门的载体。
 
 **游客结账**：默认允许。强制注册是弃单的头号自造原因，且与 SC 3.3.7 的精神相抵（同一进程内不该重复索要信息）。账号可以在**付款成功后**再邀请创建。
 
@@ -211,16 +195,13 @@ GOV.UK 的两条收益可抄进 brief：复核页提高信心（用户看到各�
 
 ### 8.3 SC 3.3.7 Redundant Entry（Level A）
 
-同一条交易进程内，**已经提供过的信息不得要求再填**，除非：①重填是必要的（如"确认新密码"）②安全原因（如重新验证）③此前信息已失效。
+同一交易进程内已提供的信息不得要求再填（例外：重填必要 / 安全 / 已失效）；通用判据见 `multi-step-forms.md` §3。结账增量：
 
-三条落地：
-
-- **地址复用**：勾选"账单地址与收货地址相同"（`available for the user to select` 的官方示例之一），勾选后**折叠**账单地址字段，不要求用户再选一遍。
-- **浏览器 autocomplete 不算数**。官方 Intent 逐字：*"The autocomplete feature of browsers is not considered sufficient because it is the content (the website) that needs to provide the stored information for a redundant entry, or avoid asking for the same information again."* 站点自己必须回填。
-- **范围可以跨域**：*"a process can run across different domains, so if a check-out process includes a 3rd party payment provider, that would be in scope."* 跳第三方支付再回来，也要保留订单上下文。
-- **PII 警告**：回填实现不当会泄露信息——*"it is also possible that a poor implementation (for meeting this criterion) could leak additional PII"*。共享设备场景下，回填要能一键清除。
-- **价格已填过就不该再问一次**：同一进程里"再次输入卡号"（官方失败例：*"A user submits a checkout form with an incorrect credit card number… Submitted information, such as credit card number, is not cleared from the form."* 反过来说，出错重填时**已填内容不得清空**）。
-- 技术参考：**G221**（提供自动填充或可选复用）。
+- **地址复用**：勾选「账单地址与收货地址相同」后**折叠**账单地址字段（官方 `available for the user to select`）。
+- **浏览器 autocomplete 不算数**。Intent 逐字：*"The autocomplete feature of browsers is not considered sufficient because it is the content (the website) that needs to provide the stored information…"* 站点自己回填；技术参考 **G221**。
+- **跨域**：*"if a check-out process includes a 3rd party payment provider, that would be in scope."* 跳第三方支付再回来仍要保留订单上下文。
+- **PII**：回填不当可能泄露额外 PII（原文 *"could leak additional PII"*），共享设备要能一键清除。
+- 出错重填时**不得清空已填内容**（官方失败例：提交错误卡号后卡号被清空）。
 
 ### 8.4 标签、错误与输入便利
 
@@ -332,12 +313,7 @@ SC 3.3.4 Error Prevention (Legal, Financial, Data) 管的就是结账。适用�
 - [ ] 价格用 `tabular-nums`，对比表金额右对齐。
 - [ ] 周期单位、小数位同页统一。
 - [ ] 月/年切换用 radio group，两个标签同时可见，状态进 URL。
-- [ ] 结账步骤 ≤ 3，有一个可复核的 review 页。
-- [ ] review 页每段有 Change + 视觉隐藏文本，返回预填。
-- [ ] 未答可选项显示 "Not provided"。
-- [ ] 每个收集用户信息的字段都有正确的 `autocomplete` token（含 billing/shipping 前缀）。
-- [ ] 账单地址可复用收货地址，勾选后不再要求重填。
-- [ ] 支付失败/校验失败时不清空已填。
+- [ ] 结账步骤 ≤ 3 且有一个可复核页；Change / 预填 /「未提供」契约见 `multi-step-forms.md` §4；支付失败不清空已填。
 - [ ] SC 3.3.4 三选一至少满足一条（推荐 G98 + G155 + 撤销窗口）。
 - [ ] 不可逆后果写在提交按钮上方，不藏折叠。
 - [ ] 金额变化有 `role="status" aria-live="polite" aria-atomic="true"` 播报，且防抖。

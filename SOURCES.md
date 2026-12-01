@@ -37,3 +37,7 @@
 
 - [GOV.UK · Date input](https://design-system.service.gov.uk/components/date-input/)、[GOV.UK · Dates 模式](https://design-system.service.gov.uk/patterns/dates/)、[W3C WAI-ARIA APG · Date Picker Dialog](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/)（页注 2025-08-12）、[MDN · `<input type="date">`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/date)。四页 2026-12-01 核验 HTTP 200。
 - 「日历 ±3 个月内」「≤24 小时用相对时间」是本库的**工程约定 / 设计值**，官方原文没有这两个阈值；DST 空档/重复与「今天」归属为用户时区判定属工程结论，均已在资产内标注，不冒充规范逐字。
+
+## 多步骤表单（multi-step-forms）
+- [GOV.UK · Question pages](https://design-system.service.gov.uk/patterns/question-pages/)、[GOV.UK Service Manual · Structuring forms](https://www.gov.uk/service-manual/design/form-structure)、[GOV.UK · Check answers](https://design-system.service.gov.uk/patterns/check-answers/)、[GOV.UK · Complete multiple tasks](https://design-system.service.gov.uk/patterns/complete-multiple-tasks/)、[USWDS · Step indicator](https://designsystem.digital.gov/components/step-indicator/)。五项 2026-12-01 核验 HTTP 200。
+- 「单页 ≤8 字段 / 分段 9–20 且 ≤4 段 / 步骤 ≥4 时弃单上升」是本库设计值（可调工程参数，非官方原文）；GOV.UK 只给「一页一问」与「先不加进度指示器」，USWDS 只给「≥3 个固定步骤」。

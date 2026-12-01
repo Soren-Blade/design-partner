@@ -271,17 +271,9 @@ Apple 给出的三行对照（逐字）：
 
 ## 11. WCAG 四条款矩阵：首次体验的合取验收
 
-### 11.1 重复输入与自动回填：autocomplete 不足够的 3.3.7 裁决（Level A）
+### 11.1 重复输入与自动回填：3.3.7（Level A）
 
-条文逐字：*"Information previously entered by or provided to the user that is required to be entered again in the same process is either: auto-populated, or available for the user to select."* 三例外：*"re-entering the information is essential"* / *"the information is required to ensure the security of the content"* / *"previously entered information is no longer valid"*。
-
-首次体验落地：
-
-- 注册向导多步之间**不得重复索要**同一信息；出错回显时 *"Submitted information, such as credit card number, is not cleared from the form."*（原文 Examples）。
-- *"Data which is 'available to select' would need to be on the same page. Ideally, it would be visible by default and closely associated with the input where the data is required."* ——「藏在上一页让用户回去抄」不合格。
-- *"The autocomplete feature of browsers is not considered sufficient"*（见 §2 裁决三）。
-- 充分技术：`G221 Provide data from a previous step in a process`。
-- 隐私提醒（原文）：*"authors should ensure data protection when storing information even temporarily during a process."*
+条文与三例外见 §2 表格（L72）。首次体验只记三条落地：多步之间不得重复索要同一信息，「藏在上一页让用户回去抄」不合格；出错回显不清空已填；站点自己回填，`autocomplete` 不算数（充分技术 `G221`）。通用状态契约见 `multi-step-forms.md` §3。
 
 ### 11.2 SC 3.3.8 Accessible Authentication (Minimum)（Level AA）
 

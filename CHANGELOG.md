@@ -13,8 +13,8 @@
 - **门禁**：`dp_search "离线 同步 写队列 缓存陈旧 clientMutationId" -n 3` 首条命中 `offline-sync-ux.md §3`（91.4）；`audit.py` **PASS 38 / WARN 0 / FAIL 0**（A1 285 行 / 13,488 字符）；`build_readme.py` 重建 10,075 字符 / 149 行，`--check` 新鲜；资产新增，`mindmap.py` 重建 68 文件 / 2,504 章节。修了两处编辑引入的 CRLF/LF 混行，并把 `offline-sync-ux` 补进 `build_readme.py` 的「界面与交互」组。
 - **取源**：web.dev Offline UX（Published 2016-11-10；直连 `TypeError: fetch failed`，仅 `web.developers.google.cn` 镜像可取，**原始域名未交叉核对**）、MDN Background Synchronization API（页面标 Limited availability / not Baseline）、MDN Storage quotas（best-effort、persist、localStorage≈5 MiB）。逐条登记 `SOURCES.md` «离线与同步»，未取到的驱逐率/配额上限未写入。
 - **队列**：#5 仍 2/3（journal:81/82 各 1 条同日证据，硬门槛要跨日期第 2 条，不拆条凑数）；其余项已清。
-- **时间预算**：22:23 起步、22:32 收尾，约 9 分钟，在 45 分钟内。已完成：选题、取源、写库、一进一出、五道门禁、journal/SOURCES。未完成：无。下一步：队列 #5 等跨日期第 2 条真实证据再晋升。
-- **发布**：待执行（见下方补记）。
+- **时间预算**：22:23 起步、22:37 收尾（含发布与副本核对），约 14 分钟，在 45 分钟内。已完成：选题、取源、写库、一进一出、五道门禁、journal/SOURCES。未完成：无。下一步：队列 #5 等跨日期第 2 条真实证据再晋升。
+- **发布**：本地提交 `57502e5` → 远端 `main` **`58f341c6dd`**（`scripts/publish_github.py`）；两处安装副本 `~/.agents/skills/design-partner`、`~/.workbuddy-ai/skills/design-partner` 以 `/MIR` 同步，320 文件逐文件 SHA256 核对（缺失 0 / 多余 0 / 不一致 0）。本条目的补记以紧随的补记提交同步。
 
 ## v81 · 2026-12-01（筛选与分面：五条契约入 content-findability §7.5，删 ★ 表与冗余骨架）
 

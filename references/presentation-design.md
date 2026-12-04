@@ -627,46 +627,11 @@
 
 ---
 
-## 14. 工具与框架
+## 14. 工具与框架（选型判据）
 
-### 14.1 桌面工具
-
-| 工具 | 平台 | 适用场景 | 备注 |
-|---|---|---|---|
-| **PowerPoint** | Win/Mac/Web | 通用、企业标准 | 母版/无障碍检查器最强 |
-| **Keynote** | Mac/iOS | Apple 生态、设计感强 | 动画流畅，Morph 先驱 |
-| **Google Slides** | Web | 协作、在线 | 免费、实时协作 |
-| **WPS 演示** | Win/Mac/Linux | 中文场景、免费 | 兼容 PowerPoint |
-
-### 14.2 代码驱动框架
-
-| 框架 | 语言 | Star | License | 特点 |
-|---|---|---|---|---|
-| **reveal.js** | HTML/JS | 67,000+ | MIT | 最流行的 HTML 演示框架，支持 Markdown |
-| **Slidev** | Vue/MD | 36,000+ | MIT | 开发者友好，Markdown 驱动 |
-| **Marp** | MD | 8,000+ | MIT | 纯 Markdown → PPT/PDF |
-| **spectacle** | React | 9,600+ | MIT | React 组件式幻灯片 |
-| **remark** | JS | 12,000+ | MIT | 轻量 Markdown 幻灯片 |
-
-### 14.3 设计辅助工具
-
-| 工具 | 用途 |
-|---|---|
-| **Figma** | 设计幻灯片模板，导出 SVG/PNG |
-| **Canva** | 非设计师快速出幻灯片 |
-| **Pitch** | 协作型演示工具 |
-| **Beautiful.AI** | AI 辅助版式自动调整 |
-
-### 14.4 检查工具
-
-| 工具 | 用途 | 位置 |
-|---|---|---|
-| **PowerPoint Accessibility Checker** | 无障碍检查 | 审阅 → 检查无障碍 |
-| **Color Contrast Analyzer** | 对比度验证 | WebAIM / accessibleweb.com |
-| **Coblis Color Blindness Simulator** | 色盲模拟 | color-blindness.com |
-| **PEAT** | 光敏性癫痫分析 | trace.umd.edu |
-
----
+- 企业交付优先 PowerPoint（母版与无障碍检查器最完整）；Apple 生态/动效优先 Keynote；协作优先 Google Slides；中文兼容优先 WPS。
+- 代码生成：要 Markdown 单一源 → Slidev/Marp；要 Web 原生 → reveal.js；要 React 组件化 → spectacle。选型只看「谁维护内容、谁导出、是否需要离线」，star 数不作依据。
+- 检查：交付前至少跑一次无障碍检查器与对比度工具；光敏性内容用 PEAT 预检。具体工具清单与取源见 `SOURCES.md`。
 
 ## 15. 12 场景速查
 

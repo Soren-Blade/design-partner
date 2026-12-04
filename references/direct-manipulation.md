@@ -485,26 +485,12 @@ NN/g 对触屏的判断是本主题最强的「别做」依据。逐字：
 
 ---
 
-## 20 · 库生态实测与选型
+## 20 · 库选型（判据）
 
-GitHub API 实测（2026-11-10，`GET /repos/{owner}/{repo}`，star / license / pushed_at / archived 均为实测值）：
-
-| 仓库 | ★ | License | pushed | 定位 |
-|---|---|---|---|---|
-| `clauderic/dnd-kit` | 17,787 | MIT | 2026-10-31 | 键盘 sensor / ARIA 默认值最完整，**本文件 §13 §14 的参照实现** |
-| `react-dnd/react-dnd` | 21,625 | MIT | 2025-07-06 | 抽象 DnD 后端分层，年久未推送 |
-| `SortableJS/Sortable` | 31,207 | MIT | 2026-03-24 | 框架无关列表排序 |
-| `atlassian/pragmatic-drag-and-drop` | 12,795 | NOASSERTION | 2026-11-10 | Atlassian 低层原语，活跃 |
-| `taye/interact.js` | 12,941 | MIT | 2026-08-01 | 拖拽 / 缩放 / 手势统一 |
-| `pmndrs/use-gesture` | 9,627 | MIT | 2024-07-15 | 手势状态层 |
-| `motiondivision/motion` | 35,046 | MIT | 2026-11-10 | 动画层（重排动画归 `motion-orchestration.md`） |
-| `FormidableLabs/react-swipeable` | 2,111 | MIT | 2024-12-23 | 滑动识别 |
-| `w3c/pointerevents` | 83 | NOASSERTION | 2026-10-08 | 规范源仓库 |
-| `reactjs/rfcs` | 5,820 | MIT | 2024-06-11 | 生态背景 |
-
-**选型三问**（工程约定）：① 需不需要开箱即用的键盘与读屏契约 → 需要就优先看 dnd-kit 的默认值并**照 §19 补齐无拖动控件**；② 是页内排序还是与 OS 交换数据 → 后者才考虑原生 HTML DnD；③ 是否有触屏/手写笔一致行为要求 → 有则必须核查库的 `touch-action` / `pointercancel` 处理，而不是只看 demo 里的鼠标效果。**库的 star 数不是合规证据**；`NOASSERTION` 表示 API 未给出可识别许可，商用前需自行核对 LICENSE 文件。
-
----
+- 需要开箱即用的键盘/读屏契约 → 优先 dnd-kit 的默认值，并按 §19 补齐无拖动替代。
+- 页内排序 vs 与 OS 交换数据 → 后者才考虑原生 HTML DnD。
+- 有触屏/手写笔要求 → 必须核查库的 `touch-action` / `pointercancel`，不能只看鼠标 demo。
+- star 数不是合规证据；`NOASSERTION` 商用前核对 LICENSE，具体实测见 `SOURCES.md`。
 
 ## 21 · 与既有资产的边界矩阵
 

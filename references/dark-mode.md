@@ -543,16 +543,5 @@ mq.addEventListener('change', () => {
 
 ## 15. 参考来源
 
-- **Material Design 3 · Color roles / 源码**：`material-color-utilities` 的 `dynamiccolor/color_spec_2021.ts`（surface 与容器 tone、ContrastCurve 四级）、`scheme/scheme.ts`（亮/暗角色 tone 全表）、`dynamiccolor/contrast_curve.ts`（-1.0/0.0/0.5/1.0 语义）
-- **Material Design 2 · Dark theme**：`m2.material.io/design/color/dark-theme.html`（`#121212`、elevation overlay 0–16% 全表、200 色阶规则、文字 87/60/38、`#CF6679`、纯黑仅限省电场景）
-- **Ant Design · 暗色算法源码**：`components/theme/themes/dark/colors.ts`（85/65/45/25 文本 alpha、18/12/8/4 填充、lighten 0/8/12/26）、`dark/index.ts`、`dark/colorAlgorithm.ts`（`getSolidColor=lighten`）、`default/colors.ts`（亮色 88/65/45/25 对照）、`util/alias.ts`（boxShadow 由 `colorShadow` 派生）
-- **Carbon Design System**：`packages/themes/src/v10/g100.ts`（layer 阶梯与 text01-03）、`@carbon/colors@11.61.0` 包内 `es/index.js`（gray10–gray100 全 hex）
-- **Apple HIG · Dark Mode**：base/elevated 两套背景、4.5:1 下限与 7:1 建议、非反相声明、白底图压暗、双套图标案例
-- **Radix Colors · Understanding the scale**：12 步语义、步骤 11/12 在步骤 2 背景上保证 Lc 60 / Lc 90（APCA）
-- **Nielsen Norman Group · Dark Mode**：正极性优势、Piepenbrock 2013 / *Human Factors*、Dobres 2017、Aleman 2018、低视力（Legge）与"不建议默认暗色"立场
-- **Android Developers · Implement dark theme**：DayNight、`MODE_NIGHT_*`、`forceDarkAllowed`、API 31 `UiModeManager`
-- **微信开放文档 · DarkMode 适配指南**：`darkmode`/`themeLocation`/`theme.json` 变量清单、`onThemeChange`、媒体查询不受开关影响、iOS 7.0.12 tabBar bug
-- **MDN · `color-scheme` / `light-dark()` / `prefers-color-scheme`**：影响范围、`only light` 关闭 Auto Dark Theme、FOUC 防法
-- **Tailwind CSS v4 · Dark mode**：`@custom-variant` 两种写法、class/data 策略、FOUC 内联脚本示例
-- **WCAG 2.2**：SC 1.4.3（4.5:1，不可四舍五入）、SC 1.4.11（非文本 3:1）——完整口径见 `accessibility.md`
-- 本文所有对比度数值由 WCAG 相对亮度公式与 CIELAB L*→Y 换算**实测计算**，非引用
+Material 3 的 tone/ContrastCurve、Ant Design 暗色算法、Carbon 主题包、Apple HIG、Radix 12 步语义、WCAG 2.2 对比度口径，以及微信 DarkMode 的 `theme.json` 变量与开关行为；完整 URL、版本与取源限制统一登记在 `SOURCES.md`。本文对比度数值由 WCAG 相对亮度公式实测计算，非引用。
+

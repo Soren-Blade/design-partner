@@ -586,28 +586,12 @@ clreq 要点：直排时**行由右向左**、**栏水平切割**、**书页由�
 
 ---
 
-## §16 工具链（star / 许可实测 2026-11-01）
+## §16 工具链（选型判据）
 
-| 工具 | 用途 | ★ | 许可 | 备注 |
-|---|---|---|---|---|
-| **Typst** | 现代排版语言，替代 LaTeX | 56925 | Apache-2.0 | 编译快，适合报告/论文/长文档 |
-| **Satori**（Vercel） | HTML/JSX → SVG，生成 OG 图 | 14150 | MPL-2.0 | 只支持 flex 子集，无 grid |
-| **Fabric.js** | Canvas 编辑器/图形操作 | 31534 | MIT | 海报编辑器首选 |
-| **Paper.js** | 矢量图形/贝塞尔 | 15177 | 自定义（MIT 系） | 图形运算强 |
-| **Konva** | Canvas 2D 场景图 | 14913 | 自定义（MIT 系） | 拖拽/变换/图层 |
-| **WeasyPrint** | HTML/CSS → PDF（支持分页媒体） | 9750 | BSD-3 | 服务端出 PDF 首选 |
-| **SILE** | 排版引擎（Lua） | 1791 | MIT | 复杂书籍排版 |
-| **Paged.js** | 浏览器内实现 CSS Paged Media | 1556 | MIT | 网页版"分页预览" |
-| **svg2pdf.js** | SVG → PDF 矢量 | 838 | MIT | 与 jsPDF 配合 |
-| **Vivliostyle** | CSS 排版出版 | 801 | **AGPL-3.0** | 商用注意许可证传染性 |
-
-**选型建议**：
-- 要**批量出图**（OG/社媒）→ Satori（快、无浏览器）；需要复杂 CSS → Puppeteer/Playwright 截图。
-- 要**出印刷 PDF** → WeasyPrint（服务端）或 Paged.js（浏览器预览）+ 手工出血。
-- 要**做编辑器** → Fabric.js / Konva。
-- 要**排长文档** → Typst（新项目）或 SILE（复杂书籍）。
-
----
+- 批量出图（OG/社媒）→ Satori；需要完整 CSS/字体渲染 → 无头浏览器截图。
+- 印刷 PDF → WeasyPrint（服务端）或 Paged.js（浏览器预览），出血与分页仍须手工验。
+- 海报编辑器 → Fabric.js / Konva；长文档排版 → Typst（新项目）或 SILE（复杂书籍）。
+- 许可先看：AGPL（如 Vivliostyle）有传染性，商用前必须法务确认。star 数不作依据，具体版本见 `SOURCES.md`。
 
 ## §17 反模式（20 条，逐条对照）
 

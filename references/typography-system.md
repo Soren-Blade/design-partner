@@ -279,27 +279,11 @@ M3 提供的是**角色结构 + 行高比率 + 命名约定**，不是一张可�
 
 ---
 
-## 19 · 工具链与 GitHub API 实测数据（2026-11-07）
+## 19 · 工具链（选型判据）
 
-凡涉及 star / 许可 / 更新时间一律用 GitHub REST API 实测，不凭记忆写数字；`NOASSERTION` 不等于「无许可」，只代表 API 未自动识别，需进仓库读许可文件。
-
-| 仓库 | ★ | license (API) | pushed_at | 用途 |
-|---|---|---|---|---|
-| `google/fonts` | 20,734 | `NOASSERTION`（混合，逐字体 OFL） | 2026-11-07 | Google Fonts 源、CJK 分片参考 |
-| `rsms/inter` | 20,043 | `OFL-1.1` | 2024-11-19 | UI 无衬线、可变字体、tabular 特性齐 |
-| `adobe-fonts/source-han-sans` | 17,450 | `NOASSERTION` | 2025-06-25 | 思源黑体 / 泛 CJK 子集 |
-| `notofonts/noto-cjk` | 4,142 | `NOASSERTION` | 2025-12-16 | Noto CJK 语言子集与字形差异 |
-| `opentypejs/opentype.js` | 5,043 | `MIT` | 2026-08-08 | 浏览器/Node 读字体表、检查轴与 glyph 覆盖 |
-| `fonttools/fonttools` | 5,311 | `MIT` | 2026-11-05 | `pyftsubset` 子集化、改名、度量检查 |
-| `system-fonts/modern-font-stacks` | 3,540 | `CC0-1.0` | 2026-03-10 | 系统字体回退链（度量接近的 fallback 首选） |
-| `googlefonts/fontations` | 854 | `Apache-2.0` | 2026-11-06 | Rust 字体解析（工具链活源） |
-| `unicode-org/icu` | 3,637 | `NOASSERTION` | 2026-11-07 | UAX #29 字素丛 / 断行 / 区域数据 |
-
-**选型三问（沿用本技能既有纪律）**：许可（是否允许 self-host / 商业分发 / 改名）→ 活源（`pushed_at` >12 个月不进生产依赖）→ 可验收（能否跑出覆盖率/体积/度量的可复现数字）。`rsms/inter` 推送停在 2024-11，属「成熟稳定但非活跃迭代」，用它可以，但要固定版本、自己盯上游，不把它当持续更新的活源。
-
-**工具用途对齐**：`pyftsubset` 出 `unicode-range` 分片 + WOFF2；`opentype.js` 验可变轴与 `tnum`/`lnum` 等 feature tag 是否真的存在于字体里（**字体没有 `tnum` 表时写 CSS 也不会生效**）；`Intl.Segmenter` 验字素丛；`PerformanceObserver` 验 CLS；`getBoundingClientRect()` 验度量对齐。
-
----
+- 许可 → 活源 → 可验收：能否 self-host/商业分发/改名；`pushed_at` 超 12 个月只算「成熟稳定」，固定版本并自盯上游；能否跑出覆盖率/体积/度量的可复现数字。
+- `pyftsubset` 做 `unicode-range` 分片 + WOFF2；`opentype.js` 验证可变轴与 `tnum`/`lnum` 是否真实存在（字体没有该表，CSS 写了也不生效）；`Intl.Segmenter` 验字素丛。
+- star 数不是质量证据；具体仓库与许可实测见 `SOURCES.md`。
 
 ## 20 · 场景速查（12）
 

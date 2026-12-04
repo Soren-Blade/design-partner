@@ -42,3 +42,30 @@
 ## 多步骤表单（multi-step-forms）
 - [GOV.UK · Question pages](https://design-system.service.gov.uk/patterns/question-pages/)、[GOV.UK Service Manual · Structuring forms](https://www.gov.uk/service-manual/design/form-structure)、[GOV.UK · Check answers](https://design-system.service.gov.uk/patterns/check-answers/)、[GOV.UK · Complete multiple tasks](https://design-system.service.gov.uk/patterns/complete-multiple-tasks/)、[USWDS · Step indicator](https://designsystem.digital.gov/components/step-indicator/)。五项 2026-12-01 核验 HTTP 200。
 - 「单页 ≤8 字段 / 分段 9–20 且 ≤4 段 / 步骤 ≥4 时弃单上升」是本库设计值（可调工程参数，非官方原文）；GOV.UK 只给「一页一问」与「先不加进度指示器」，USWDS 只给「≥3 个固定步骤」。
+
+
+## 离线与同步（offline-sync-ux，v82）
+
+- [web.dev · Offline UX design guidelines](https://web.dev/articles/offline-ux-design-guidelines)（经 `https://web.developers.google.cn/articles/offline-ux-design-guidelines.md?hl=en` 镜像读取，2026-12-04；原文 Published 2016-11-10。四问、连接态/数据态分述、恢复时按产品选择自动更新或 tap-to-update、语言+图标+颜色多通道、pin/download 显式离线保存、不以全屏 modal 阻塞、区分「你断网」与「服务挂了」）
+- [MDN · Background Synchronization API](https://developer.mozilla.org/en-US/docs/Web/API/Background_Synchronization_API)（2026-12-04 HTTP 200；页面标注 Limited availability / not Baseline；secure context + service worker；`registration.sync.register("sync-messages")` 与 SW `sync` 事件示例）
+- [MDN · Storage quotas and eviction criteria](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria)（2026-12-04 HTTP 200；best-effort 可被静默驱逐；`navigator.storage.persist()` 与浏览器自动批准/拒绝；localStorage≈5 MiB per origin；私密浏览结束通常清除）
+- 取源限制：`web.dev` 直连两次 `TypeError: fetch failed`，仅镜像可取，**原始域名未交叉核对**；`web.dev/articles/storage-for-the-web` 同轮失败，存储口径改引 MDN。未取到的数值（如具体驱逐率、各浏览器配额上限）一律未写入资产。
+
+## 暗色模式来源（v82 从 dark-mode.md 移入；仓库路径/包名，2026-12-04 未逐条重验）
+
+- Material 3：`material-color-utilities` 的 `dynamiccolor/color_spec_2021.ts`、`scheme/scheme.ts`、`dynamiccolor/contrast_curve.ts`
+- Material 2 Dark theme：`m2.material.io/design/color/dark-theme.html`（`#121212`、elevation overlay 0–16%、87/60/38 文字、`#CF6679`）
+- Ant Design：`components/theme/themes/dark/colors.ts`、`dark/index.ts`、`dark/colorAlgorithm.ts`、`default/colors.ts`、`util/alias.ts`
+- Carbon：`packages/themes/src/v10/g100.ts`、`@carbon/colors@11.61.0` 包内 `es/index.js`
+- Apple HIG Dark Mode；Radix Colors 12 步语义；NN/g Dark Mode；Android `DayNight`/`forceDarkAllowed`/API 31 `UiModeManager`；微信开放文档 DarkMode 适配指南；MDN `color-scheme`/`light-dark()`/`prefers-color-scheme`；Tailwind CSS v4 Dark mode；WCAG 2.2 SC 1.4.3 / 1.4.11
+
+## 无障碍来源（v82 从 accessibility.md 移入）
+
+- [WCAG 2.2 正式标准](https://www.w3.org/TR/WCAG22/) 与 [Understanding 文档](https://www.w3.org/WAI/WCAG22/Understanding/)（2.4.11 / 2.4.13 / 2.5.7 / 2.5.8 / 3.3.7 / 3.3.8 / 1.4.3 / 1.4.11）
+- [WCAG 2.2 新增条目清单](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
+- [WAI-ARIA APG · Dialog (Modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+- GOV.UK Design System：[Focus states](https://design-system.service.gov.uk/get-started/focus-states/)、[Colour](https://design-system.service.gov.uk/styles/colour/)
+- 工信部《移动互联网应用（APP）适老化通用设计规范》（2021）：[中国互联网协会适老化及无障碍](http://wza.isc.org.cn/bztx/bzjd/mobile/index.html)
+- 《中华人民共和国无障碍环境建设法》（2023-09-01 施行）：[gov.cn](https://www.gov.cn/yaowen/liebiao/202306/content_6888910.htm)
+- [GB/T 37668-2019](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=35ECC696805C1A67C93B74FB6D0D8EFB)
+- Okabe–Ito 色值：R `grDevices` 源码 `palette.colors`（原始出处 Okabe & Ito, Color Universal Design）

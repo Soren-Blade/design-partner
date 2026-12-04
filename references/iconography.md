@@ -176,26 +176,12 @@
 
 ---
 
-## 13. 库选型矩阵（Library Matrix · GitHub API 实测）
+## 13. 库选型（判据）
 
-| 库 | ★（本次实测） | License | 特点 | 末次 push |
-|---|---|---|---|---|
-| Lucide | **25,616** | NOASSERTION¹ | 1600+ 线性、tree-shaking、24 网格、stroke 2 | 2026-11-06 |
-| Tabler Icons | **22,572** | MIT | 5000+ 线性、stroke 2、技术感 | 2026-10-29 |
-| Fluent UI System Icons | **10,962** | MIT | 微软体系、16–48 多档、1px 光学描边 | 2026-11-06 |
-| Radix Icons | **2,707** | MIT | 极简、配 Radix Primitives | 2026-04-02 |
-| Material Symbols | — | Apache-2.0 | 2500+ 变量字体、四轴可调、子集化 | — |
-| Heroicons / Carbon / Phosphor / Feather / Ant Design Icons | 未本轮实测² | MIT / Apache-2.0 等 | 各体系标杆 | — |
-
-> ¹ Lucide 在 GitHub API 返回 `NOASSERTION`（GitHub 未自动归类标准 SPDX；社区实际以 ISC 发布）——商用前以仓库 LICENSE 文件为准。
-> ² 本轮 GitHub API 限频（未认证 60/min），未逐库重测；star/许可以各库公开页为准，凡未取得实时数值的一律不写入资产正文。
-
-**选型三问**（呼应 ai-design-toolchain.md 的「选型三问」）：
-1. 框架绑定？（React→Lucide/Heroicons；Vue→Lucide/Tabler；无框架→Sprite）
-2. 风格统一？（极简线性→Lucide；数据产品→Carbon；微软生态→Fluent）
-3. 体积敏感？（都要子集化；Material 必须 `icon_names`）
-
----
+- 框架绑定：React → Lucide/Heroicons；Vue → Lucide/Tabler；无框架 → Sprite。
+- 风格统一：极简线性 → Lucide；数据产品 → Carbon；微软生态 → Fluent。
+- 体积：一律子集化；Material Symbols 用 `icon_names` 限定，不整包引入。
+- 许可：`NOASSERTION` 不等于无许可，商用前读 LICENSE；star 不作依据，实测数据见 `SOURCES.md`。
 
 ## 14. 与既有参考的接线（Wiring）
 

@@ -679,12 +679,5 @@ WCAG 1.3.5 Identify Input Purpose（AA）要求表单字段能**程序化识别�
 
 ## 参考来源（本文件数值的出处）
 
-- WCAG 2.2 正式标准与 Understanding 文档：`https://www.w3.org/TR/WCAG22/`、`https://www.w3.org/WAI/WCAG22/Understanding/*`（2.4.11 / 2.4.13 / 2.5.7 / 2.5.8 / 3.3.7 / 3.3.8 / 1.4.3 / 1.4.11）
-- WCAG 2.2 新增条目清单：`https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/`
-- WAI-ARIA Authoring Practices · Dialog (Modal)：`https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/`
-- GOV.UK Design System · Focus states / Colour：`https://design-system.service.gov.uk/get-started/focus-states/`、`/styles/colour/`
-- 工信部《移动互联网应用（APP）适老化通用设计规范》（2021）：`http://wza.isc.org.cn/bztx/bzjd/mobile/index.html`
-- 《中华人民共和国无障碍环境建设法》（2023-09-01 施行）：`https://www.gov.cn/yaowen/liebiao/202306/content_6888910.htm`
-- GB/T 37668-2019：`https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=35ECC696805C1A67C93B74FB6D0D8EFB`
-- Okabe–Ito 色值：R `grDevices` 源码 `palette.colors`（原始出处 Okabe & Ito, Color Universal Design）
-- 工具数据：GitHub REST API 实测（axe-core / Lighthouse / pa11y / Accessibility Insights），2026-11-01
+WCAG 2.2 正式标准与 Understanding、WAI-ARIA APG、GOV.UK 焦点/色彩、工信部适老化规范、无障碍环境建设法、GB/T 37668-2019、Okabe–Ito 色值；URL 与取源日期统一登记在 `SOURCES.md`。
+

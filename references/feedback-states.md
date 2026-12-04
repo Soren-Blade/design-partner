@@ -535,18 +535,9 @@ btn.addEventListener('click', async () => {
 
 ---
 
-## §15 工具与库（2026-11-01 GitHub API 实测）
+## §15 工具与库（选型判据）
 
-| 库 | ★ | 许可 | 最近推送 | 用途 |
-|---|---|---|---|---|
-| [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | 127071 | MIT | 2026-10-31 | 组件源码可直接改，含 sonner/dialog/skeleton |
-| [TanStack/query](https://github.com/TanStack/query) | 50506 | MIT | 2026-11-01 | 五态模型 + 乐观更新 + 重试退避的工程基座 |
-| [rstacruz/nprogress](https://github.com/rstacruz/nprogress) | 26342 | MIT | 2022-06-04 | 顶部细进度条（**已 4 年未更新**，仅适合存量项目） |
-| [radix-ui/primitives](https://github.com/radix-ui/primitives) | 19459 | MIT | 2026-10-14 | Dialog/Toast 的无障碍底座（焦点与 aria 已处理） |
-| [emilkowalski/sonner](https://github.com/emilkowalski/sonner) | 13117 | MIT | 2026-08-10 | 默认 4000ms、右下、可堆叠；事实上的 React toast 标准 |
-| [timolins/react-hot-toast](https://github.com/timolins/react-hot-toast) | 10991 | MIT | 2026-09-16 | 轻量 toast，API 简单 |
-| [emilkowalski/vaul](https://github.com/emilkowalski/vaul) | 8670 | MIT | 2025-10-03 | 移动端抽屉（拖拽关闭的手感基准） |
-| [dvtng/react-loading-skeleton](https://github.com/dvtng/react-loading-skeleton) | 4212 | MIT | 2026-03-05 | 骨架屏原语 |
-| [iamhosseindhv/notistack](https://github.com/iamhosseindhv/notistack) | 4079 | NOASSERTION | 2026-03-31 | 可堆叠 snackbar（**许可需自行确认**） |
+- 默认：shadcn/ui 项目用内置 sonner（默认 4000ms、右下、可堆叠）；需要自控样式与严格 a11y → 用 Radix Toast 原语自己封装。
+- 数据层：五态用 TanStack Query；`isLoading` 只在首次无数据时为真，`isFetching` 才是「请求中」，两者不可混用。
+- 许可：`NOASSERTION` 不等于无许可，商用前读仓库 LICENSE；star 数不作质量证据，具体版本与来源见 `SOURCES.md`。
 
-**选型规则**：shadcn/ui 项目 → sonner（已内置）；需要严格 a11y 与自控样式 → Radix Toast 自己封装；数据层五态 → TanStack Query 的 `status/isFetching/isLoading` 三态不要混用（`isLoading` 只在首次无数据时为真，`isFetching` 才是"在请求"）。

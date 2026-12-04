@@ -5,6 +5,17 @@
 
 ---
 
+## v82 · 2026-12-04（离线与同步 UX：连接×数据两轴、陈旧阶梯、写队列与冲突裁决）
+
+- **一句话**：队列 #5 仍缺跨日期第 2 条证据，按 v78/v79/v81 先例自选主题：以 web.dev《Offline UX design guidelines》（镜像全文）与 MDN Background Sync / Storage quotas 两份官方原文，新建 `references/offline-sync-ux.md`，把「网络不可靠」写成连接 4 态×数据 5 态、60 秒/5 分钟/24 小时陈旧阶梯、写路径四选一（阻塞/乐观/队列/只读）、按字段冲突裁决与存储配额边界。
+- **本轮被推翻的旧判断**：「弱网体验 = 断网提示 + 重试按钮 + 全屏 loading」。旧速查把断网当提示态；本轮改为数据可信度问题——不先定义连接态/数据态、陈旧上限和写队列，缓存越多用户越不敢信；全屏阻塞被列为反模式，Background Sync 因非 Baseline 只能作渐进增强。
+- **一进一出**（口径：`SKILL.md` + `references/`）：references 新增 6,897 / 删除 8,135，净 **−1,238**；`SKILL.md` 13,363 → **13,488 字符 / 285 行**（+125），总账净 **−1,113**。删除来源：feedback §15、presentation §14、editorial §16、typography §19、iconography §13、direct-manipulation §20、dark-mode §15、accessibility 参考来源 八段工具★表/清单压成选型判据，performance-design 删过期 ★ 实测行；dark-mode/accessibility 的 URL 移入 `SOURCES.md` 对应小节。
+- **门禁**：`dp_search "离线 同步 写队列 缓存陈旧 clientMutationId" -n 3` 首条命中 `offline-sync-ux.md §3`（91.4）；`audit.py` **PASS 38 / WARN 0 / FAIL 0**（A1 285 行 / 13,488 字符）；`build_readme.py` 重建 10,075 字符 / 149 行，`--check` 新鲜；资产新增，`mindmap.py` 重建 68 文件 / 2,504 章节。修了两处编辑引入的 CRLF/LF 混行，并把 `offline-sync-ux` 补进 `build_readme.py` 的「界面与交互」组。
+- **取源**：web.dev Offline UX（Published 2016-11-10；直连 `TypeError: fetch failed`，仅 `web.developers.google.cn` 镜像可取，**原始域名未交叉核对**）、MDN Background Synchronization API（页面标 Limited availability / not Baseline）、MDN Storage quotas（best-effort、persist、localStorage≈5 MiB）。逐条登记 `SOURCES.md` «离线与同步»，未取到的驱逐率/配额上限未写入。
+- **队列**：#5 仍 2/3（journal:81/82 各 1 条同日证据，硬门槛要跨日期第 2 条，不拆条凑数）；其余项已清。
+- **时间预算**：22:23 起步、22:32 收尾，约 9 分钟，在 45 分钟内。已完成：选题、取源、写库、一进一出、五道门禁、journal/SOURCES。未完成：无。下一步：队列 #5 等跨日期第 2 条真实证据再晋升。
+- **发布**：待执行（见下方补记）。
+
 ## v81 · 2026-12-01（筛选与分面：五条契约入 content-findability §7.5，删 ★ 表与冗余骨架）
 
 - **一句话**：队列 #5 仍缺跨日期第 2 条证据，按 v78/v79 先例自选主题：按 Carbon《Filtering》与 Shopify Polaris《Migrate IndexFilters》两份官方原文，把筛选写成「选型语义 → 即时/批量 → 起始态与清空 → 收起态自证 → 状态源与变化即重置」五条可判定契约，入 `references/content-findability.md` §7.5。

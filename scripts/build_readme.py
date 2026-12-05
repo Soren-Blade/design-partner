@@ -36,7 +36,7 @@ GROUPS = [
                   "brand-identity", "imagery-art-direction"]),
     ("版式与系统", ["editorial-layout", "responsive-layout", "dark-mode", "motion-system", "dataviz",
                     "performance-design", "multi-brand-theming"]),
-    ("界面与交互", ["component-api-design", "form-table", "multi-step-forms", "feedback-states", "empty-states",
+    ("界面与交互", ["component-api-design", "form-table", "list-continuation", "multi-step-forms", "feedback-states", "empty-states",
                     "navigation-ia", "overlays-modality", "content-findability", "direct-manipulation",
                     "keyboard-shortcuts-command-palette", "onboarding-first-run", "sound-haptics-feedback",
                     "conversational-generative-ui", "realtime-collaboration", "offline-sync-ux", "map-location-ui",

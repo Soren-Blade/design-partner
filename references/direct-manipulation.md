@@ -861,20 +861,15 @@ const announcements = {
 
 **Material 2（注意是 M2）**：`m2.material.io/design/usability/accessibility.html`（48×48 dp / 9mm / 7–10mm / 44×44 pt iOS / 44×44 dp pointer / Android 48×48 dp / 8dp 间距 / 视觉 24dp + padding 48dp）；`m2.material.io/design/interaction/gestures.html`（手势分类）。
 
-**GitHub API 实测**（2026-11-10）：§20 的 10 个仓库 star / license / pushed_at / archived 均为 `GET /repos/{owner}/{repo}` 实测值。
+## 取源限制（不臆造、不外推）
 
-**取源限制（不臆造、不外推）**：
+- M3 `accessibility-basics` 404：本文 Material 数值全部来自 **Material 2**，不含 M3 触摸目标。
+- Apple HIG `accessibility` 仅骨架：`44pt` 未逐字核验，§8 的 iOS 数值标注为 Material 2 转述。
+- W3C ARIA 1.2 TR 两次返回反机器人页：`aria-grabbed` / `aria-dropeffect` 弃用原文未取，二手冲突说法不写入。
+- APG 无 `accesskey`、单字符快捷键、drag-and-drop 专段，且含 `To be written.`：只采用已明确出现的焦点 / 导航 / tabindex 原则。
+- 「HTML5 DnD 移动端不可用」只有中文二手：只按 MDN 写「定义里是 mouse」「三种用例」。
+- PE3 逐字只 supersedes PointerEvents2（不 supersedes Touch Events）；`touch-action` 段 `must` 为小写，不升格 MUST。
+- NN/g `a few milliseconds` 未量化、`1cm × 1cm` 不给 px 换算；§17 的 25px 是 dnd-kit 自述 arbitrary 的默认值。
+- §19 / §20 是工程裁决，非规范原文；仓库只记 license / archived / 维护方式，star 不作证据。
 
-- `https://m3.material.io/foundations/accessible-design/accessibility-basics` 返回 **404 This page cannot be found**；本文件所有 Material 数值均来自 **Material 2** 官方页，**不含任何 M3 触摸目标数值**。
-- `https://developer.apple.com/design/human-interface-guidelines/accessibility` 本轮抓取只得到站点骨架（颜色方案、Skip Navigation），**Apple HIG 的 `44pt` 未逐字核验**；§8 的 iOS 数值明确标注来自 Material 2 的转述句，下轮候选。
-- `https://www.w3.org/TR/wai-aria-1.2/` 两次返回 `"Just a moment..."`（疑似反机器人页），**`aria-grabbed` / `aria-dropeffect` 的官方弃用原文未取到**；WebSearch 得到的二手说法互相冲突，**一律不写入本文件**，下轮候选。
-- W3C APG 当前提供的键盘接口文本里**没有** `accesskey`、单字符快捷键、drag-and-drop 的专门段落，页面还含 `To be written.` / `... to be continued ...` 未完成标记；本文件只采用已明确出现的焦点、导航、tabindex、快捷键原则，**不推断完整 APG 站点没有这些内容**。
-- WebSearch「HTML5 原生 DnD 在 iOS/Android 不可用」的结果全为中文教程 / 博客 / 问答站，**不足以作为规范依据**；本文件只按 MDN 原文写「定义里是 mouse」「三种用例」，**不把移动端不可用写成官方结论**。
-- **PE3 不是「supersedes Touch Events」**：逐字只有 *"This revision of Pointer Events supersedes [PointerEvents2]"*，Touch Events 仅出现在非规范性 Note 且措辞是 *"does not provide any advice"*。
-- PE3 §4.1.3.1 的 `Authors must instead use touch-action` 中 `must` 为**小写**，按同规范 §2 的 RFC 2119 全大写规则不算规范性关键词；本文件照录并标注，未升格为 MUST。
-- NN/g 的 `a few milliseconds` **未量化**；本文件没有把它换算成 300/500ms 之类常数。`1cm × 1cm` 是物理尺寸，本文件不提供 CSS px 换算系数。
-- §17 的「键盘 `25 px`」是 dnd-kit **库默认且自述 arbitrary**，`roughly 100 ms` 是 NN/g 约值，`48dp / 8dp / 7–10mm` 是 Material 2 设计值；三者都不是 WCAG 要求。
-- §25 的三段 Python 只做**静态可检出项**；真实读屏与 AT 手势消费行为仍须按 `accessibility.md` 的读屏实测脚本与 G210 的 AT 支持警告复核。
-- §19 的「最低成本组合」与 §20 的「选型三问」是**本知识库工程裁决**，不是任何规范的原文要求。
-
-**下轮候选缺口**：① Apple HIG `Gestures` / `Drag and drop` / `Accessibility` 正文逐字核验（本轮 JS 渲染只得到骨架）；② WAI-ARIA 1.2 官方 TR 的 `aria-grabbed` / `aria-dropeffect` 弃用原文（本轮被拦截，改走 GitHub raw 或 ED 版）；③ Atlassian pragmatic-drag-and-drop 官方文档的 `touch-action` / 自动滚动 / drop indicator 精确实现；④ Material 3 现行 drag & drop / touch target 页面（本轮 M3 accessibility-basics 404，需找现行路径）；⑤ 自动滚动边缘速度、虚拟列表拖拽、跨容器嵌套 drop zone 的工程实证；⑥ 手写笔压感 / `pointerType=pen` / palm rejection 与倾斜的设计口径；⑦ 长按时序的权威量化来源（本轮 NN/g 只给 "a few milliseconds"）；⑧ 沿用 #28/#29/#30 未结项（Apple HIG `search-fields`、Baymard 站内搜索报告、分面搜索、中文可读性权威资料、`radix-ui/themes` shape token 源码定位）。
+下轮候选：① Apple HIG Gestures / DnD / Accessibility 正文；② `aria-grabbed` 弃用原文（GitHub raw / ED）；③ pragmatic-drag-and-drop 的 touch-action、自动滚动与 drop indicator；④ M3 现行 DnD / touch target；⑤ 自动滚动速度、虚拟列表拖拽、嵌套 drop zone 实证；⑥ 手写笔 / palm rejection；⑦ 长按时序权威量化；⑧ 沿用 #28–#30。

@@ -814,4 +814,4 @@ if __name__ == "__main__":
 6. `corner-shape` 为 Experimental，浏览器支持矩阵本轮未实测，只按 MDN 标记给出纪律。
 7. 本文件所有对比度数值基于 **sRGB / WCAG 2.x 相对亮度**；APCA Lc 口径见 `color-science.md §6`，两者不可混判。
 
-**下轮候选缺口**：① 格式塔 / 视觉层级 / 眼动与认知负荷（`格式塔=0`、`Gestalt=0`、`视觉层级=1`，全域空白）；② Radix / Primer / Chakra 的 shape·elevation token 源码精确定位；③ Fluent 2 depth 现行文档路径复核；④ W3C corner-overlap §4.5 逐字核验（换可访问镜像）。
+**下轮候选缺口**：① Radix / Primer / Chakra 的 shape·elevation token 源码精确定位；② Fluent 2 depth 现行文档路径复核；③ W3C corner-overlap §4.5 逐字核验（换可访问镜像）。（原「格式塔 / 视觉层级全域空白」一条已证伪：见 `visual-hierarchy-gestalt.md`。）

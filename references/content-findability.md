@@ -885,28 +885,20 @@ export function scanCn(text, baseline = { maxSentence: 40, maxParagraph: 160, mi
 
 ---
 
-## 27 · 取源与限制（公开记录）
+## 27 · 取源与限制
 
-**W3C / WAI（本轮逐页逐字核验）**：`Understanding WCAG 2.2` 的 `link-purpose-in-context.html`（SC 2.4.4 A，含 Key Terms、16 项 Sufficient、F63/F89 两个 Failures、Advisory H80）、`link-purpose-link-only.html`（SC 2.4.9 AAA 与 mechanism 段）、`multiple-ways.html`（SC 2.4.5 AA 与 G125/G64/G63/G161/G126/G185、process 例外两例）、`location.html`（SC 2.4.8 AAA 与 G65/G63/G128/ARIA26/G127）、`headings-and-labels.html`（SC 2.4.6 AA、放大镜图标「Search」例、与 1.3.1/3.3.2/4.1.2 的边界）、`consistent-identification.html`（SC 3.2.4 AA 三条 Intent Note）、`labels-or-instructions.html`（SC 3.3.2 A、persistently available、`requires` 的 Note）、`reading-level.html`（SC 3.1.5 AAA、UNESCO 分级、九年门槛、5% 多语言规则、Easy to Read Note、G86/G103/G79/G153/G160）、`ARIA/apg/patterns/combobox/`（角色/状态/DOM focus/selection follows focus/键盘/`aria-autocomplete` 三档/dialog 例外/ARIA 1.0 兼容注）。
+一手源：W3C WCAG 2.2 Understanding（2.4.4 / 2.4.5 / 2.4.6 / 2.4.8 / 2.4.9 / 3.1.5 / 3.2.4 / 3.3.2）与 APG Combobox；NN/g（1997 扫读、2009 前 11 字符、2015 Learn More、2001 搜索框、2020 信息气味、2023 tree testing）；GOV.UK 404 页；Material 3 search；Digital.gov plain language；ReadabilityFormulas 三页；Wikipedia Flesch–Kincaid。逐篇核验清单与 2026-11-09 仓库 license/archived 实测（不含 star）见 git 历史 v85 之前版本与 `SOURCES.md`。
 
-**NN/g（本轮逐篇逐字核验）**：`how-users-read-on-the-web/`（Jakob Nielsen, 1997-09-30，79%/16%、六手法、58/47/27/124% 五版本表）、`first-2-words-a-signal-for-scanning/`（2009-04-06，11 字符、80 人、20 站、35%、各案例百分比、三个 nasties）、`learn-more-links/`（Katie Sherwin, 2015-12-13，三种改法、links list 理由、1.4 billion 自带保留）、`search-visible-and-simple/`（2001-05-12，91%、43%、51/32/18%、2.0 词、scoped search 四条、First Results Page is Golden、48%）、`information-scent/`（Raluca Budiu, 2020-02-02，定义、相对性、两部分、小屏上下文警告、落地页首屏）、`tree-testing/`（Page Laubheimer, 2023-08-06 / Last reviewed 2026-08-19，findability、directness、样本量措辞、任务三例、between-subjects、leaf-only 限制）。
+取源限制（未核验即不写入）：
 
-**其他官方 / 行业源**：GOV.UK Design System `patterns/page-not-found-pages/`（Do not use 四条、应有内容三条、Research 自述证据不足）；Material 3 `components/search/specs`（56dp / 360–720dp / 24→12dp / 16dp / 30dp / docked 240dp–2/3 屏高 / Contained vs Divided）；Digital.gov `guides/plain-language`（Plain Writing Act of 2010、四份指南、改编自 PlainLanguage.gov）；ReadabilityFormulas.com 的 FRE、FKGL、SMOG 三页（全部系数与 30 句采样约定）；Wikipedia `Flesch–Kincaid_readability_tests`（解释表、121.22 / −3.40、不可换算、Limitations 逐字段落）。
+- `fusejs/Fuse` 404，正确名 `krisk/Fuse`；`mdn/yari`（2026-10-13）与 `gsa/plainlanguage.gov`（2025-09-23）已 archived。
+- Apple HIG `search-fields` 只返回 JS 骨架 → 本文无 Apple 数值。
+- Baymard autocomplete / 零结果只取到二手转述 → 不写任何百分比。
+- NN/g `empty-state-no-results/` 是自有 404 页 → 不作规范引用。
+- NN/g `information-scent/` 未出现 Pirolli / Card → 不写作者归属；`tree-testing/` 无样本人数 → 不写「5」。
+- 可读性公式系数取自 ReadabilityFormulas 逐字页，不凭记忆补写；中文可读性资料全为搜索结果级，§16 六个代理量是本库工程约定。
+- §11 的 58/47/27/124%、§4 的 91%、§7 的 51/32/18% 均为特定研究或单站点实测，不得外推为通用结论。
+- `aria-autocomplete` 契约与 §26.3 检查器只覆盖静态可检出项；真实读屏行为另按 `accessibility.md` 的实测脚本复核。
+- 发布通道：`~/.workbuddy-ai/secrets/github_token.txt` 的 PAT 已 401，改用 `git credential fill`（21 个仓库成功，唯一失败是仓库名写错）。
 
-**仓库实测记录**（2026-11-09，`GET /repos/{owner}/{repo}`）：只保留 license 与 archived 状态，**不记录 star 数**——本库硬禁令：star 不能当质量证据。archived 实测：`mdn/yari`（2026-10-13）、`gsa/plainlanguage.gov`（2025-09-23）；`fusejs/Fuse` 返回 404，正确仓库名 `krisk/Fuse`。各仓库用途已并入上文出处，license 见各资产「出处」。
-
-**取源限制（不臆造、不外推）**：
-
-- `fusejs/Fuse` 返回 **404**，正确名为 `krisk/Fuse`；不把猜测仓库写进清单。
-- `developer.apple.com/design/human-interface-guidelines/search-fields` 本轮抓取只得到导航骨架（JS 渲染），**未取到任何正文，故本文件不含 Apple HIG 数值**；下轮候选。
-- Baymard 的 autocomplete / 零结果结论本轮只拿到二手转述（「96% 大型电商提供自动补全」「80% 提供 autocomplete」等，来自第三方博客转引），**未逐字核验，故不写入任何数值**，只登记下轮候选。
-- `nngroup.com/articles/empty-state-no-results/` 返回 NN/g 自有 404 页；**该页文案未作为规范引用**（含「AI 幻觉链接」现象仅作记录）。
-- NN/g `information-scent/` 正文**未出现 Pirolli / Card 姓名或文献**，故本文件不写信息觅食理论的作者归属；理论页 `information-foraging/` 未逐页深取。
-- NN/g `tree-testing/` 正文**没有给出具体样本人数或任务数**；`5` 只出现在链接 URL 里，不是本页结论。
-- Wikipedia 的 FRE / FKGL 公式以数学渲染呈现，抓取文本中丢失；**系数取自 ReadabilityFormulas.com 逐字页并已标注来源**，不由记忆补写。
-- 中文可读性相关资料（百科「易读性测量」、中文年报可读性指标对比、文本可读性评估论坛文等）**全部仅搜索结果级、未逐字核验**；§16 的六个代理量与「前 6–8 汉字」均为**本知识库工程约定，非实验常数、非标准**。
-- §11 的 58/47/27/124% 是 1997 年单站点五版本对照实验的相对提升，**不是通用 ROI**；§4 的 91% 是单站点单次改版实测；§7 的 51/32/18% 是特定电商研究样本。三处均不得脱离语境外推。
-- §6 的 `aria-autocomplete` 契约、§26.3 的检查器只做**静态可检出项**；真实读屏行为仍须按 `accessibility.md` 的读屏实测脚本复核。
-- 发布通道备注：`~/.workbuddy-ai/secrets/github_token.txt` 首行 PAT 已失效（401）；本轮 GitHub API 改用 `git credential fill` 取出的凭据，实测 21 个仓库全部成功（仅 `fusejs/Fuse` 为名称错误）。
-
-**下轮候选缺口**：① Apple HIG `search-fields` 正文与 iOS/macOS 搜索规格逐字核验（本轮 JS 渲染未取到）；② Baymard 站内搜索 / autocomplete / 零结果报告逐页核验（本轮仅二手转述）；③ 分面搜索（faceted search）与筛选器计数的权威实证；④ 搜索结果排序、摘要高亮（snippet / query highlighting）与 SERP 眼动研究；⑤ 中文可读性权威资料逐字核验（本轮全为搜索结果级）与中文分词口径；⑥ 站点地图 / 目录 / 全页链接在小站与 SPA 里的工程实现差异；⑦ NN/g `information-foraging/` 理论页与 Pirolli–Card 原始文献归属；⑧ `radix-ui/themes` shape/elevation token 源码精确定位与 Fluent 2 depth 现行路径复核（沿用 #28/#29 未结项）。
+下轮候选：① Apple HIG `search-fields` 正文；② Baymard 站内搜索报告；③ 搜索结果排序与 snippet 高亮；④ 中文可读性权威资料与分词口径；⑤ SPA 站点地图实现；⑥ NN/g `information-foraging` 与 Pirolli–Card；⑦ `radix-ui/themes` shape token（沿用 #28/#29 未结项）。

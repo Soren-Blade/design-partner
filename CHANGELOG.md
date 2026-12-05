@@ -5,6 +5,20 @@
 
 ---
 
+## v85 · 2026-12-05（列表延续：分页、加载更多、无限滚动的判型与契约）
+
+**一句话**：新增 `references/list-continuation.md`（3,287 字符 / 31 行：§1 判型四问、§2 分页契约、§3 加载更多三态、§4 无限滚动四条准入与 ARIA feed 契约、§5 反例、§6 自检）。此前全库只有 `form-table.md §14.1` 一张三行小表和 `feedback-states.md §8.2` 三行加载序列，没有「什么时候允许无限滚动」的准入条件。
+
+**本轮被推翻的旧判断**：「无限滚动是移动端/信息流的现代默认，分页是老派后台做法」。NN/g 逐字 "Endless scrolling is not recommended for goal-oriented finding tasks"，Google 的对照表把「result size 与当前位置」列为分页专属优势、把 "scrolling fatigue" 与 "unclear result size" 列为无限滚动代价——分页才是默认，无限滚动要自证四条准入（流式扁平 / 无找第 N 条任务 / 有终点与出口 / 每批有持久 URL）。另推翻一条过期缺口记录：`shape-elevation.md` 写「格式塔/视觉层级全域空白（`格式塔=0`）」，实际 `visual-hierarchy-gestalt.md` 已存在 672 行，该记录过期至少 6 轮，本轮改为指针。
+
+**一进一出（UTF-8 字符实测）**：新增 `list-continuation.md` +3,287；`SKILL.md` +133（版本行、§4.4 路由行、触发词、资产数 68→69）；删除/合并 −3,927（`content-findability.md §27` 取源台账 −2,452、`direct-manipulation.md` 取源台账 −1,342、`form-table.md §14.1` −131、`component-libraries.md` ★126k −1、`shape-elevation.md` 过期缺口 −1）；references 合计 **−640**，加 SKILL 后 **−507**（净删）。被删的逐篇核验明细仍在 git 历史 v85 之前版本，台账里的「未核验即不写入」判断全部保留。
+
+**门禁**：`dp_search.py "分页 无限滚动 加载更多 列表延续" -n 3` 命中新资产 §3（134.9 分；首条是 `form-table.md §14.1` 的指针段 167.9 分，符合预期）；`audit.py` PASS 38 / WARN 0 / FAIL 0（首跑 A3 因 README 旧版失败，重建后通过）；`build_readme.py` 10,200 字符 / 152 行，`--check` 新鲜；`mindmap.py` 71 文件 / 2,529 章节。
+
+**取源**：Google Search Central《Pagination, incremental page loading, and their impact on Google Search》（Last updated 2025-12-10，经 `.cn` 镜像去标签取全正文）与《Fix lazy-loaded content》；NN/g Hoa Loranger《Infinite Scrolling Is Not for Every Website》（2014-02-02，HTTP 200）；W3C WAI-ARIA APG《Feed Pattern》（HTTP 200）。失败项：Shopify Polaris Pagination 跨域重定向到 shopify.dev，`app-home/latest/polaris-web-components/navigation/pagination` 404，**逐字规则未取到、未写入判据**；三源均已在 `Design-related websites.txt` 在册，未追加新站。
+
+**队列**：#1–#4、#6–#10、#13 已完成；#5「画像从 0 到 1」仍 2/3（缺跨日期第 2 条证据，不自造）；#11 CI 裁决 B、#12 裁决保留——无普通未完成项，故自选主题（同 v78–v84 先例）。下一轮候选：`auth-account-ux.md`、`notifications-messaging.md`、`realtime-collaboration.md` 里剩余的 star 表清理；「设备矩阵/多端一致性」判据。
+
 ## v84 · 2026-12-05（地图与位置：要不要上地图、定位权限、精度圆、聚合与署名）
 
 **一句话**：新增 `references/map-location-ui.md`（§1 交互地图三问、§2 定位权限先备替代路径、§3 精度画圆不画针、§4 maximumAge 与 timeout 分离、§5 谁拥有滚轮、§6 聚合与标记、§7 署名与许可、§8 三态兜底、§9 反例）；全库此前只有三处一行附注（`direct-manipulation.md` 的 touch-action、`onboarding-first-run.md` 的定位权限、`dataviz.md` 的分级统计地图），没有可判断的规则。

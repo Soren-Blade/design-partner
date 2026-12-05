@@ -24,7 +24,7 @@
 ## 组件库选型规则
 
 - **要"复制类名就用"**（无 JS 依赖）：HyperUI > TailGrids > daisyUI > Meraki UI
-- **React 项目要设计系统级完整性**：shadcn/ui（生态最大 ★126k）> HeroUI > Park UI
+- **React 项目要设计系统级完整性**：shadcn/ui（生态最大，源码可改）> HeroUI > Park UI
 - **动效/高级感**：Magic UI、Aceternity UI、Motion Primitives（三者常组合使用；克制原则下每页选 1–2 处）
 - **后台/仪表盘**：shadcn/ui blocks（sidebar/dashboard 模板）+ Preline
 - **RTL/多语言**：Meraki UI

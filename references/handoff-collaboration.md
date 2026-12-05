@@ -1,4 +1,4 @@
-# 设计交付与协作 / Design Handoff & Collaboration
+﻿# 设计交付与协作 / Design Handoff & Collaboration
 
 > 快照 2026-11-01 · 取源：Carbon Component Checklist（definition of done 全表）、Carbon 2x Grid 与 Spacing（13 档 token 精确值）、Figma Dev Mode / Variants / Naming 官方文档、W3C DTCG Design Tokens Format 2025.10、Style Dictionary 文档、Semantic Versioning 2.0.0 全 11 条、Cucumber Gherkin 参考、NN/g Design Critiques、优设《设计走查流程》；工具 star/许可经 GitHub API 实测（2026-11-01）。
 
@@ -590,16 +590,7 @@ Carbon 的测试要求可以直接当行业基线：
 
 ### 14.1 工具实测（2026-11-01 · GitHub API）
 
-| 工具 | star | 许可 | 最近推送 | 状态 |
-|---|---|---|---|---|
-| **Storybook** | **91420** | MIT | 2026-10-30 | 活跃 |
-| **Playwright** | **99007** | Apache-2.0 | 2026-10-31 | 活跃 |
-| **BackstopJS** | **7192** | MIT | 2026-10-10 | 活跃 |
-| **reg-suit** | **1305** | MIT | 2026-10-27 | 活跃 |
-| **addon-designs**（Storybook 里嵌 Figma） | **952** | MIT | 2026-10-22 | 活跃 |
-| **chromatic-cli** | **342** | MIT | 2026-10-30 | 活跃（商业服务客户端） |
-| **lost-pixel** | 1676 | MIT | 2026-04-22 | ⚠️ **已归档，勿新采用** |
-| **DTCG community-group** | **2160** | NOASSERTION | 2026-10-28 | 活跃（规范仓库） |
+事实（2026-11-01 GitHub API；只留许可与维护状态）：Storybook MIT、Playwright Apache-2.0、BackstopJS MIT、reg-suit MIT、addon-designs MIT（Storybook 内嵌 Figma）、chromatic-cli MIT（商业服务客户端）、DTCG community-group NOASSERTION（规范仓库），均在活跃维护；**lost-pixel 已于 2026-04-22 归档，勿新采用**。
 
 **选型建议**：
 

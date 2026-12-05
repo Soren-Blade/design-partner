@@ -1,4 +1,4 @@
-# 首次体验与用户引导：从启动到 Aha Moment 的判型、时机与可访问性契约
+﻿# 首次体验与用户引导：从启动到 Aha Moment 的判型、时机与可访问性契约
 
 > 快照 2026-11-12 · 每日升级 #34（v37→v38）· 主题：Onboarding / First-Run Experience / Activation / Progressive Disclosure
 > 取源：`Design-related websites.txt` 第二十三分区（本轮新增）+ Apple HIG 4 页 / NN/g 3 篇 / Material Design 1 onboarding / Ant Design Tour·Empty / Carbon Empty states / WCAG 2.2 Understanding 5 条 SC + GitHub API 实测 12 库。凡规范条文与数值均引官方原文，凡工程建议均标注「工程约定」；取源 URL 本轮全部 HTTP 200 复核（含定稿前补取的 NN/g 第 4 篇，该篇触发 §4 用词勘误）。
@@ -405,24 +405,16 @@ Ant Design `Empty` 组件提供 `description` / `image` / `imageStyle` / `childr
 
 ## 16. 组件库生态实测（GitHub REST API，2026-11-12 快照）
 
-| 仓库 | star | license (SPDX) | pushed_at | archived | 用途 |
-|---|---:|---|---|---|---|
-| `kamranahmedse/driver.js` | 27054 | MIT | 2026-11-12 | False | 轻量 product tour / 高亮遮罩 |
-| `usablica/intro.js` | 23454 | NOASSERTION | 2026-11-12 | False | 步骤式导览 |
-| `shipshapecode/shepherd` | 13829 | NOASSERTION | 2026-11-12 | False | 基于 floating-ui 的 tour |
-| `openreplay/openreplay` | 13138 | NOASSERTION | 2026-11-12 | False | 会话回放（用于定位首启流失，非引导组件） |
-| `gilbarbara/react-joyride` | 7896 | MIT | 2026-07-09 | False | React tour |
-| `elrumordelaluz/reactour` | 4097 | MIT | 2026-05-19 | False | React tour |
-| `focus-trap/focus-trap` | 1564 | MIT | 2026-11-11 | False | 焦点约束（配合 `overlays-modality.md`） |
-| `ant-design/ant-design` | 100173 | MIT | 2026-11-12 | False | `Tour` / `Empty` 组件（§12 / §13） |
-| `mui/material-ui` | 99333 | MIT | 2026-11-12 | False | 组件基线 |
-| `radix-ui/primitives` | 19493 | MIT | 2026-10-14 | False | 无样式可访问原语 |
-| `carbon-design-system/carbon` | 9616 | Apache-2.0 | 2026-11-12 | False | Empty states pattern（§13） |
-| `coryhouse/react-slingshot` | 9623 | MIT | 2023-09-26 | False | **仅供对照：3 年未推送，不推荐新项目** |
+事实只留能决定能否上生产的三件事——许可、是否活源、用途；star 数不登记（本库硬禁令：star 不能当质量证据）。
 
-**选型裁决**：库只解决「怎么画高亮与步骤」，不解决「该不该引导」。因此先过 §3 六问，再选库；选库时把 `mask` / `disabledInteraction` / `keyboard` / `closeIcon` / 焦点归位当作**冻结的验收面**（改动按 `component-api-design.md` 的 SemVer 判级）。`NOASSERTION` 不等于无许可，须读仓库 LICENSE（§22）。
+- **tour / 引导类**：`kamranahmedse/driver.js` MIT（轻量高亮遮罩）、`usablica/intro.js` NOASSERTION（步骤式导览，商用前读 LICENSE）、`shipshapecode/shepherd` NOASSERTION（基于 floating-ui）、`gilbarbara/react-joyride` MIT、`elrumordelaluz/reactour` MIT（两个 React tour 自 2026-05/07 后未推送，先看 issue 响应）；`focus-trap/focus-trap` MIT（焦点约束，配合 `overlays-modality.md`）。
+- **组件基线**：`ant-design/ant-design` MIT（`Tour` / `Empty`，§12/§13）、`mui/material-ui` MIT、`radix-ui/primitives` MIT（无样式可访问原语，2026-10-14 推送）、`carbon-design-system/carbon` Apache-2.0（Empty states pattern，§13）。
+- **不推荐**：`coryhouse/react-slingshot` MIT 但 2023-09 后停推，只作对照。
+- 定位首启流失可用 `openreplay/openreplay`（NOASSERTION，先核许可），它不是引导组件。
 
-**本轮 404 记录**：`tether/shepherd`（旧组织名，正确为 `shipshapecode/shepherd`）、`reactour/reactour`（正确为 `elrumordelaluz/reactour`）、`apple/swiftui-tipkit`（无此仓库，TipKit 文档走 Apple Developer Documentation）——按协议登记为取源限制，不作为「库不存在」的结论。
+**选型裁决**：库只解决「怎么画高亮与步骤」，不解决「该不该引导」。先过 §3 六问再选库；`mask` / `disabledInteraction` / `keyboard` / `closeIcon` / 焦点归位是**冻结的验收面**（改动按 `component-api-design.md` 的 SemVer 判级）。
+
+**本轮 404 记录**：`tether/shepherd`（旧组织名，正确 `shipshapecode/shepherd`）、`reactour/reactour`（正确 `elrumordelaluz/reactour`）、`apple/swiftui-tipkit`（无此仓库，TipKit 走 Apple Developer Documentation）。
 
 ---
 

@@ -804,8 +804,6 @@ if __name__ == "__main__":
 | `impeccable` `spatial-design.md` | semantic z-index scale 与 `sm→md→lg→xl`、*"if you can clearly see it, it's probably too strong"* |
 | `awesome-design-md` `SKILL.md` | 54 个真实产品 DESIGN.md 的 9 sections，第 6 节即 *Depth & Elevation — Shadow system, surface hierarchy* |
 
-**GitHub API 实测（12 仓库 star / license）**：`mui/material-ui` 99,301★ MIT · `ant-design/ant-design` 100,108★ MIT · `carbon-design-system/carbon` 9,609★ Apache-2.0 · `material-components/material-web` 11,417★ Apache-2.0 · `radix-ui/themes` 8,825★ MIT · `shadcn-ui/ui` 127,614★ MIT · `tailwindlabs/tailwindcss` 98,645★ MIT · `primer/primitives` 417★ MIT · `microsoft/fluentui` 20,391★ NOASSERTION · `chakra-ui/chakra-ui` 40,716★ MIT · `VoltAgent/awesome-design-md` 126,096★ MIT · `pbakaus/impeccable` 105,892★ Apache-2.0。（`NOASSERTION` ≠ 无许可，需逐目录读 LICENSE。）
-
 **明确未证实 / 已排除（不写入结论）**：
 
 1. W3C TR `css-backgrounds-3/#corner-overlap` 本轮被 Cloudflare 挑战页拦截，`drafts.csswg.org` 抓取片段也不含 §4.5 正文。`f = min(L_i/S_i)` 按随附规范说明记录，并**已用 §23.3 Python 实跑验证数值行为**，不声称逐字引自 TR。

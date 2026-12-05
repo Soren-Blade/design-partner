@@ -876,25 +876,14 @@ export const Default: Story = {};
 | Controls / argTypes / docgen | [Storybook · Controls](https://storybook.js.org/docs/essentials/controls)、[ArgTypes API](https://storybook.js.org/docs/api/arg-types) |
 | 设计价值观与模块化 | [Ant Design · 介绍](https://ant.design/docs/spec/introduce-cn) |
 
-### 21.2 GitHub REST API 实测（15 仓库，`GET /repos/{owner}/{repo}`，2026-11-07）
+### 21.2 仓库事实快照（15 仓库，2026-11-07）
 
-| 仓库 | ★ | License | pushed_at | archived |
-|---|---|---|---|---|
-| `facebook/react` | 252,127 | MIT | 2026-11-06T15:28:33Z | false |
-| `shadcn-ui/ui` | 127,504 | MIT | 2026-11-06T16:20:36Z | false |
-| `ant-design/ant-design` | 100,094 | MIT | 2026-11-06T02:21:38Z | false |
-| `mui/material-ui` | 99,294 | MIT | 2026-11-06T00:31:52Z | false |
-| `storybookjs/storybook` | 91,467 | MIT | 2026-11-06T16:19:19Z | false |
-| `vuejs/core` | 54,825 | MIT | 2026-11-06T14:53:32Z | false |
-| `chakra-ui/chakra-ui` | 40,713 | MIT | 2026-11-05T10:27:05Z | false |
-| `tailwindlabs/headlessui` | 28,810 | MIT | 2026-04-13T16:12:31Z | false |
-| `microsoft/fluentui` | 20,390 | NOASSERTION | 2026-11-06T16:02:07Z | false |
-| `radix-ui/primitives` | 19,475 | MIT | 2026-10-14T21:52:47Z | false |
-| `adobe/react-spectrum` | 16,017 | Apache-2.0 | 2026-11-06T02:27:49Z | false |
-| `reactjs/react.dev` | 11,833 | CC-BY-4.0 | 2026-11-05T01:36:35Z | false |
-| `ariakit/ariakit` | 8,630 | None | 2026-11-06T13:17:20Z | false |
-| `w3c/aria-practices` | 1,361 | NOASSERTION | 2026-11-04T16:57:53Z | false |
-| `salesforce/design-system-react` | 989 | BSD-3-Clause | 2026-11-06T08:03:12Z | false |
+> star 不登记（不作为质量证据）；只记许可与最近推送，用来判「能否商用、是否活源」。
+
+- **MIT**：`facebook/react`、`shadcn-ui/ui`、`ant-design/ant-design`、`mui/material-ui`、`storybookjs/storybook`、`vuejs/core`、`chakra-ui/chakra-ui`、`tailwindlabs/headlessui`、`radix-ui/primitives`。
+- **Apache-2.0**：`adobe/react-spectrum`；**NOASSERTION**：`microsoft/fluentui`、`w3c/aria-practices`；**None**：`ariakit/ariakit`——三者商用前人工复核。
+- **CC-BY-4.0**：`reactjs/react.dev`；**BSD-3-Clause**：`salesforce/design-system-react`。
+- **活源**：`tailwindlabs/headlessui` 的 `pushed_at` 距本轮快照已逾 6 个月，可读规范但别当活跃上游；其余仓库在 2026-11 前后均有推送，`archived` 全为 false。
 
 **选型三问（沿用 `ai-design-toolchain.md` 的口径，比 star 更重要）**：① 许可——`NOASSERTION` / `None` 需人工复核后再用于商业项目；② 活源——`tailwindlabs/headlessui` 的 `pushed_at` 距本轮快照已逾 6 个月，**可读其规范但别当活跃上游**；③ 组合模型——§5 的 5 种换元素 API 不通用，选型时先看它用的是哪一种，别照抄别库的写法。
 

@@ -663,21 +663,16 @@ export function renderGenerated(part: GenPart): React.ReactNode {
 
 ---
 
-## 21. GitHub API 实测仓库（2026-11-11 经 GitHub API）
+## 21. 仓库事实快照（2026-11-11 经 GitHub API）
 
-star / license / pushed_at / archived 均为本轮 `api.github.com/repos/...` 实测，不凭记忆写数字；`NOASSERTION` 表示 GitHub 未检出明确 SPDX，不代表「无许可」。
+> star 不登记（不作为质量证据）；只记许可、最近推送与用途，`NOASSERTION` 表示 GitHub 未检出明确 SPDX，不代表「无许可」。
 
-| 仓库 | ★ | License (SPDX) | pushed_at | archived | 官方 description（节选） |
-|---|---:|---|---|---|---|
-| `vercel/ai` | 27,865 | NOASSERTION | 2026-11-11 | false | The AI Toolkit for TypeScript ... free open-source library for building AI-powered applications and agents |
-| `ant-design/x` | 4,844 | 未检出 | 2026-10-29 | false | Craft AI-driven interface effortlessly |
-| `assistant-ui/assistant-ui` | 13,060 | MIT | 2026-11-11 | false | Typescript/React Library for AI Chat |
-| `CopilotKit/CopilotKit` | 38,631 | MIT | 2026-11-11 | false | The Frontend Stack for Agents & Generative UI ... Makers of the AG-UI Protocol |
-| `open-webui/open-webui` | 158,371 | NOASSERTION | 2026-11-11 | false | User-friendly AI Interface (Supports Ollama, OpenAI API, ...) |
-| `ag-ui-protocol/ag-ui` | 17,110 | MIT | 2026-11-11 | false | AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications. |
-| `vercel/streamdown` | 5,754 | NOASSERTION | 2026-11-10 | false | A drop-in replacement for react-markdown, designed for AI-powered streaming. |
-
-**选型读法（工程约定）**：要协议级事件流看 AG-UI；要 React 聊天零件看 assistant-ui / Ant Design X（中文生态友好）；要 agent 与生成式 UI 全栈看 CopilotKit；要流式 Markdown 渲染看 streamdown；要底层模型流看 vercel/ai。`NOASSERTION` 的库进商业项目前必须自行核对 LICENSE 文件。
+- **协议层**：`ag-ui-protocol/ag-ui`（MIT，协议级事件流）。
+- **React 聊天零件**：`assistant-ui/assistant-ui`（MIT）；`ant-design/x`（未检出许可，中文生态友好，商用前核对）。
+- **全栈**：`CopilotKit/CopilotKit`（MIT，agent 与生成式 UI）。
+- **底层模型流**：`vercel/ai`（NOASSERTION）；**流式 Markdown**：`vercel/streamdown`（NOASSERTION）。
+- **成品界面参考**：`open-webui/open-webui`（NOASSERTION）。
+- 以上仓库在 2026-11 前后均有推送；`NOASSERTION` 的库进商业项目前必须自行核对 LICENSE 文件。
 
 ---
 

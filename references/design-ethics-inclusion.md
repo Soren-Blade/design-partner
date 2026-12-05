@@ -750,20 +750,15 @@ gates:
 - Inclusive Design Principles 七原则（Henny Swan / Ian Pouncey / Heydon Pickering / Léonie Watson）：`https://inclusivedesignprinciples.info/`
 - Microsoft Inclusive Design（三原则 / Persona Spectrum / Solve for one, extend to many）：`https://www.microsoft.com/design/inclusive/`
 
-**GitHub REST API 实测（2026-11-06，逐条 `GET /repos/{owner}/{repo}`）**
+**仓库事实快照（2026-11-06，逐条 `GET /repos/{owner}/{repo}`）**
 
-| 仓库 | stars | license | pushed_at | archived | 用途 |
-|---|---|---|---|---|---|
-| `aruneshmathur/dark-patterns` | 141 | GPL-3.0 | 2019-08-06 | false | Princeton CSCW 2019《Dark Patterns at Scale: Findings from a Crawl of 11K Shopping Websites》代码与数据；**学术存档，非活源** |
-| `Heydon/inclusive-design-checklist` | 2759 | — | 2020-06-11 | false | 包容性设计 checklist，star 最高但已停更 6 年 |
-| `w3c/coga` | 83 | NOASSERTION | 2026-01-19 | false | COGA Task Force 交付物，**活跃**；许可需人工复核 |
-| `guardian/consent-management-platform` | 30 | Apache-2.0 | 2026-11-01 | false | 真实生产 CMP 实现，可作同意 UI 参考，**极活跃** |
-| `68publishers/consent-management-platform` | 65 | NOASSERTION | 2026-11-05 | false | cookie widget；许可 NOASSERTION 红灯 |
-| `ericwbailey/empathy-prompts` | 197 | MIT | 2021-07-18 | false | 包容性设计同理心提示词集 |
-| `swisspost/design-system` | 181 | Apache-2.0 | 2026-11-06 | false | 明确以 inclusive UX 为目标的设计系统，**当日活跃** |
-| `Owl-Listener/inclusive-design-skills` | 108 | MIT | 2026-06-09 | false | 面向 AI coding agent 的包容性设计技能包 |
-| `yamanalab/why-darkpattern` | 5 | Apache-2.0 | 2024-01-10 | false | IEEE BigData 2023 暗黑模式可解释自动检测 |
-| `Owl-Listener/designpowers` | 256 | MIT | 2026-06-23 | false | 多 agent 包容性设计流程 |
+> star 不登记；只记许可、最近推送与用途，用来判「能不能当生产依赖」。
+
+- **可读实现**：`guardian/consent-management-platform`（Apache-2.0，2026-11-01 推送，真实生产 CMP，极活跃）；`68publishers/consent-management-platform`（NOASSERTION，许可红灯）。
+- **标准与清单**：`w3c/coga`（NOASSERTION，2026-01 推送，COGA 交付物，活跃）；`Heydon/inclusive-design-checklist`（无 license，2020-06 停更，只当清单参考）。
+- **设计系统**：`swisspost/design-system`（Apache-2.0，当日活跃，明确以 inclusive UX 为目标）。
+- **AI / 流程**：`Owl-Listener/inclusive-design-skills`（MIT）、`Owl-Listener/designpowers`（MIT）、`ericwbailey/empathy-prompts`（MIT）。
+- **学术存档**：`aruneshmathur/dark-patterns`（GPL-3.0，2019 数据，非活源）；`yamanalab/why-darkpattern`（Apache-2.0，2024 检测研究）。
 
 > **选型立场**：本主题**不存在「装一个库就合规」的方案**。CMP 只能解决「记录同意」，解决不了「路径是否对称」。`guardian/consent-management-platform`（Apache-2.0 / 活跃）适合读实现，`w3c/coga` 适合读标准；`NOASSERTION` 两项不作生产依赖；`aruneshmathur/dark-patterns` 是 2019 年学术存档，**不可当活源**（沿用 `ai-design-toolchain.md` §13 选型三问：许可 / pushed_at / 可验收）。
 

@@ -404,30 +404,17 @@ DESIGN.md 里的色值/字号/间距必须与 `design-tokens.md` 的三层架构
 
 ---
 
-## 13. AI 设计工具链五层地图与选型（GitHub REST API 实测 2026-11-06）
+## 13. AI 设计工具链五层地图与选型（2026-11-06 快照）
 
-> 数据由 `api.github.com/repos/{owner}/{repo}` 实测（凭据经 `GET /user` 验证）；star 为快照值，许可取 `license.spdx_id`，`NOASSERTION` 表示非标准/自定义许可，**商用前必须自己读 LICENSE**。拿不到原文的线索一律不写入。
+> star 数不进入判断（本库硬禁令）；只登记能决定能否上生产的三件事：**许可、是否活源（pushed_at）、输出能否验收**。许可取 `license.spdx_id`；`NOASSERTION` 不代表无许可，商用前必须自己读 LICENSE。拿不到原文的线索一律不写入。
 
-| 层 | 仓库 | star | 许可 | 最近推送 | 选型备注 |
-|---|---|---|---|---|---|
-| L2 生成 | `comfyanonymous/ComfyUI` | 145350 | **GPL-3.0** | 2026-11-06 | 节点式工作流；**GPL-3.0 有传染性**，商业集成先评估 |
-| L2 生成 | `AUTOMATIC1111/stable-diffusion-webui` | 165264 | **AGPL-3.0** | 2026-03-02 | 推送已趋缓（约 8 个月） |
-| L3 编辑 | `lllyasviel/ControlNet` | 34151 | Apache-2.0 | 2024-02-25 | 结构控制；**已近 3 年未推送**，别当活源 |
-| L3 编辑 | `facebookresearch/segment-anything` | 55103 | Apache-2.0 | 2024-09-18 | 分割/抠图基础模型，同样趋缓 |
-| L3 编辑 | `xinntao/Real-ESRGAN` | 37387 | BSD-3-Clause | 2024-08-06 | 超分；BSD 友好 |
-| L3 编辑 | `upscayl/upscayl` | 51827 | **AGPL-3.0** | 2026-10-05 | 桌面超分应用 |
-| L4 代码化 | `abi/screenshot-to-code` | 81058 | MIT | 2026-11-05 | 截图→代码，最活跃；产出必须过 §21.4 验收 |
-| L4 代码化 | `GLips/Figma-Context-MCP` | 16173 | MIT | 2026-10-27 | Figma → MCP 上下文；与 `handoff-collaboration.md` §7.4 Code Connect 是不同层（这里给模型喂设计数据，Code Connect 给开发者看真实组件） |
-| L4 代码化 | `builderio/builder` | 8884 | MIT | 2026-11-06 | 可视化搭建 |
-| 画布/协作 | `tldraw/tldraw` | 51299 | **NOASSERTION** | 2026-11-06 | 无限画布 SDK；许可需单独确认 |
-| 规范/风格 | `VoltAgent/awesome-design-md` | 125854 | MIT | 2026-10-28 | 54 个真实产品 DESIGN.md（§7） |
-| 质量/反 AI 味 | `pbakaus/impeccable` | 104380 | Apache-2.0 | 2026-11-05 | §11 的判据来源 |
-| 提示词 | `f/awesome-chatgpt-prompts` | 175985 | **NOASSERTION** | 2026-11-06 | 提示词合集；**许可不明，别整段复制进商业代码** |
-| 提示词 | `openai/openai-cookbook` | 76977 | MIT | 2026-11-06 | §8 官方指南配套示例 |
-| 提示词 | `anthropics/prompt-eng-interactive-tutorial` | 39094 | 无 license 字段 | 2026-08-28 | 交互式教程；无明确许可声明 |
-| 提示词 | `google-gemini/cookbook` | 17907 | Apache-2.0 | 2026-11-05 | Gemini 官方示例 |
-| 编辑器 | `cursor/cursor` | 33324 | 无 license 字段 | 2026-05-12 | 该仓库为 issue 跟踪用途，非源码 |
-| — | `microsoft/TypeScript` | 111782 | Apache-2.0 | 2026-11-06 | 对照组：§21.4 类型化 prompt 的基础 |
+- **L2 生成**：ComfyUI（**GPL-3.0**，传染性，商业集成先评估）；stable-diffusion-webui（**AGPL-3.0**，推送已趋缓）。
+- **L3 编辑**：ControlNet（Apache-2.0，**已近 3 年未推送**，只当参考不当活源）；segment-anything（Apache-2.0，同样趋缓）；Real-ESRGAN（BSD-3-Clause，友好）；upscayl（**AGPL-3.0**，桌面超分）。
+- **L4 代码化**：screenshot-to-code（MIT，最活跃，产出必须过 §21.4 验收）；Figma-Context-MCP（MIT，与 `handoff-collaboration.md` §7.4 Code Connect 是不同层：这里给模型喂设计数据，Code Connect 给开发者看真实组件）；builder（MIT，可视化搭建）。
+- **画布/协作**：tldraw（**NOASSERTION**，许可需单独确认）。
+- **规范/风格**：awesome-design-md（MIT，54 个真实产品 DESIGN.md）；impeccable（Apache-2.0，§11 判据来源）。
+- **提示词**：awesome-chatgpt-prompts（**NOASSERTION**，别整段复制进商业代码）；openai-cookbook（MIT）；prompt-eng-interactive-tutorial（无 license 字段）；google-gemini/cookbook（Apache-2.0）。
+- **编辑器**：cursor（无 license 字段，仓库仅 issue 跟踪）；TypeScript（Apache-2.0，对照组）。
 
 **实测中 404 的线索（已剔除，不臆造）**：`soma-shah/Figma-Context-MCP`、`Motiff/motiff`。
 

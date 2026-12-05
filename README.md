@@ -3,7 +3,7 @@
 **把模糊的想法，变成有品味、可执行的设计决策。** 它不是一本规范手册，而是一条判断流程：
 先问清约束，再并置三个方向，然后带着代价选一个，最后用证据自检。
 
-`当前版本 v82` · 本页由 `scripts/build_readme.py` 生成于 2026-12-04 · 生成器与 `CHANGELOG.md` 同源
+`当前版本 v84` · 本页由 `scripts/build_readme.py` 生成于 2026-12-05 · 生成器与 `CHANGELOG.md` 同源
 
 ---
 
@@ -40,7 +40,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
     自检：5 秒内能否说出「这是监控」？缩小到 320px 后主按钮还在首屏？暗色下状态色对比度过 4.5:1？
 ```
 
-## 资产一览（66 份，按需读）
+## 资产一览（68 份，按需读）
 
 | 组 | 资产 | 行 | 节 |
 |---|---|---:|---:|
@@ -53,12 +53,13 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 视觉基础 | [`typography-system.md`](references/typography-system.md) · 字体排印系统（Typography System） | 574 | 24 |
 | 视觉基础 | [`color-science.md`](references/color-science.md) · 色彩科学（Color Science for Designers） | 400 | 16 |
 | 视觉基础 | [`visual-hierarchy-gestalt.md`](references/visual-hierarchy-gestalt.md) · 视觉层级与格式塔组织律（Visual Hierarchy & Gestalt / Attention & Cognitive Load） | 672 | 24 |
-| 视觉基础 | [`shape-elevation.md`](references/shape-elevation.md) · 形状与深度系统（Shape & Elevation） | 820 | 24 |
+| 视觉基础 | [`shape-elevation.md`](references/shape-elevation.md) · 形状与深度系统（Shape & Elevation） | 818 | 24 |
 | 视觉基础 | [`iconography.md`](references/iconography.md) · 图标设计系统 · Iconography | 325 | 20 |
 | 视觉基础 | [`visual-style-taxonomy.md`](references/visual-style-taxonomy.md) · 视觉风格谱系与设计运动（Visual Style Taxonomy） | 318 | 14 |
 | 视觉基础 | [`chinese-design.md`](references/chinese-design.md) · 中文设计场景 — Chinese Design（排版规范 + 生态地图） | 181 | 4 |
-| 视觉基础 | [`design-tokens.md`](references/design-tokens.md) · 设计 Token 体系 — Design Tokens（深度蒸馏） | 229 | 6 |
-| 视觉基础 | [`brand-identity.md`](references/brand-identity.md) · 品牌视觉与 Logo 逻辑（Brand Identity） | 695 | 21 |
+| 视觉基础 | [`design-tokens.md`](references/design-tokens.md) · 设计 Token 体系 — Design Tokens（深度蒸馏） | 217 | 6 |
+| 视觉基础 | [`brand-identity.md`](references/brand-identity.md) ·  | 695 | 21 |
+| 视觉基础 | [`imagery-art-direction.md`](references/imagery-art-direction.md) ·  | 137 | 9 |
 | 版式与系统 | [`editorial-layout.md`](references/editorial-layout.md) · 版式与网格（Editorial Layout） | 743 | 21 |
 | 版式与系统 | [`responsive-layout.md`](references/responsive-layout.md) · 响应式与断点体系 · Responsive Layout | 717 | 20 |
 | 版式与系统 | [`dark-mode.md`](references/dark-mode.md) · 暗色模式体系（Dark Mode System） | 548 | 15 |
@@ -66,7 +67,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 版式与系统 | [`dataviz.md`](references/dataviz.md) · 数据可视化规范 · Data Visualization | 361 | 14 |
 | 版式与系统 | [`performance-design.md`](references/performance-design.md) · 性能与设计的关系（Performance × Design） | 843 | 19 |
 | 版式与系统 | [`multi-brand-theming.md`](references/multi-brand-theming.md) · 多品牌与多主题 Token 架构 — Multi-brand & Multi-theme | 615 | 21 |
-| 界面与交互 | [`component-api-design.md`](references/component-api-design.md) · 组件 API 设计与组合模式：状态所有权、渲染所有权、契约可演进 | 918 | 23 |
+| 界面与交互 | [`component-api-design.md`](references/component-api-design.md) · 组件 API 设计与组合模式：状态所有权、渲染所有权、契约可演进 | 907 | 23 |
 | 界面与交互 | [`form-table.md`](references/form-table.md) · 表单与表格 — Forms & Tables（深度蒸馏） | 503 | 19 |
 | 界面与交互 | [`multi-step-forms.md`](references/multi-step-forms.md) · 多步骤表单与向导：判型、步骤条与状态契约 | 62 | 7 |
 | 界面与交互 | [`feedback-states.md`](references/feedback-states.md) · 反馈与状态设计 — Feedback & States（深度蒸馏） | 544 | 15 |
@@ -75,29 +76,30 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 界面与交互 | [`overlays-modality.md`](references/overlays-modality.md) · 叠加层与模态性：判型、焦点契约、顶层栈与非模态消隐 | 914 | 25 |
 | 界面与交互 | [`content-findability.md`](references/content-findability.md) · 内容可发现性与可扫读性（Content Findability / Search UX / Scannability） | 913 | 27 |
 | 界面与交互 | [`direct-manipulation.md`](references/direct-manipulation.md) · 直接操纵与指针交互（Direct Manipulation / Pointer, Gesture & Drag-and-Drop） | 881 | 26 |
-| 界面与交互 | [`keyboard-shortcuts-command-palette.md`](references/keyboard-shortcuts-command-palette.md) · 键盘快捷键与命令面板（Keyboard Shortcuts & Command Palette）：把「记不住的按键」做成可发现、可关闭、可重 | 919 | 17 |
-| 界面与交互 | [`onboarding-first-run.md`](references/onboarding-first-run.md) · 首次体验与用户引导：从启动到 Aha Moment 的判型、时机与可访问性契约 | 893 | 25 |
+| 界面与交互 | [`keyboard-shortcuts-command-palette.md`](references/keyboard-shortcuts-command-palette.md) · 键盘快捷键与命令面板（Keyboard Shortcuts & Command Palette）：把「记不住的按键」做成可发现、可关闭、可重 | 915 | 17 |
+| 界面与交互 | [`onboarding-first-run.md`](references/onboarding-first-run.md) · -*- coding: utf-8 -*- | 885 | 25 |
 | 界面与交互 | [`sound-haptics-feedback.md`](references/sound-haptics-feedback.md) · 声音与触觉反馈：把「要不要响一下 / 震一下」判成通道、时长与强度 | 788 | 16 |
-| 界面与交互 | [`conversational-generative-ui.md`](references/conversational-generative-ui.md) · 对话式与生成式界面：流式输出、混合界面与可纠错契约 | 748 | 26 |
+| 界面与交互 | [`conversational-generative-ui.md`](references/conversational-generative-ui.md) · 对话式与生成式界面：流式输出、混合界面与可纠错契约 | 743 | 26 |
 | 界面与交互 | [`realtime-collaboration.md`](references/realtime-collaboration.md) · 实时协作与多人编辑（Real-time Collaboration & Presence） | 770 | 22 |
 | 界面与交互 | [`offline-sync-ux.md`](references/offline-sync-ux.md) · 离线与同步 UX：把「网络不可靠」变成可判断的承诺 | 216 | 11 |
+| 界面与交互 | [`map-location-ui.md`](references/map-location-ui.md) · 地图与位置界面 | 62 | 9 |
 | 界面与交互 | [`video-player-captions.md`](references/video-player-captions.md) · 视频播放器与字幕（Video Player UX & Captions / Subtitles / WebVTT） | 586 | 14 |
 | 领域与商业 | [`presentation-design.md`](references/presentation-design.md) · 演示文稿与幻灯片版式（Presentation Design） | 1094 | 19 |
-| 领域与商业 | [`email-design.md`](references/email-design.md) · 邮件设计与 EDM 排版（HTML Email Design / EDM Layout） | 835 | 22 |
+| 领域与商业 | [`email-design.md`](references/email-design.md) · 邮件设计与 EDM 排版（HTML Email Design / EDM Layout） | 823 | 22 |
 | 领域与商业 | [`pricing-checkout.md`](references/pricing-checkout.md) · 定价页与结账流程（Pricing & Checkout） | 421 | 19 |
 | 领域与商业 | [`pricing-localization.md`](references/pricing-localization.md) · 定价本地化（Pricing Localization）：币种、含税口径、地区价差与法定原价 | 466 | 15 |
 | 领域与商业 | [`quote-invoice-documents.md`](references/quote-invoice-documents.md) · 报价与发票单据（Quote, Invoice & Order Documents）：报价单、发票、订单确认与对账的单据语法 | 1004 | 15 |
 | 领域与商业 | [`auth-account-ux.md`](references/auth-account-ux.md) · 认证与账户体验（Authentication & Account UX） | 675 | 18 |
 | 领域与商业 | [`notifications-messaging.md`](references/notifications-messaging.md) · 通知与消息触达（Notifications & Messaging） | 989 | 26 |
-| 领域与商业 | [`file-upload-media-input.md`](references/file-upload-media-input.md) · 文件上传与媒体输入（File Upload & Media Input）：把「选个文件传上去」做成可失败、可恢复、可验收的五段链路 | 713 | 15 |
-| 领域与商业 | [`handoff-collaboration.md`](references/handoff-collaboration.md) · 设计交付与协作 / Design Handoff & Collaboration | 852 | 24 |
+| 领域与商业 | [`file-upload-media-input.md`](references/file-upload-media-input.md) · 文件上传与媒体输入（File Upload & Media Input）：把「选个文件传上去」做成可失败、可恢复、可验收的五段链路 | 701 | 15 |
+| 领域与商业 | [`handoff-collaboration.md`](references/handoff-collaboration.md) ·  | 843 | 24 |
 | 领域与商业 | [`design-measurement-research.md`](references/design-measurement-research.md) · 设计度量与用户研究：可用性指标、研究方法与统计验收 | 510 | 24 |
 | 领域与商业 | [`ux-writing.md`](references/ux-writing.md) · 内容设计与 UX 文案 — UX Writing & Content Design（深度蒸馏） | 816 | 19 |
-| 合规与工具链 | [`accessibility.md`](references/accessibility.md) · 可访问性实操 / 无障碍（Accessibility in Practice） | 684 | 20 |
+| 合规与工具链 | [`accessibility.md`](references/accessibility.md) ·  | 684 | 20 |
 | 合规与工具链 | [`i18n-localization.md`](references/i18n-localization.md) · 国际化与本地化设计（i18n / L10n / RTL / 多语言） | 1014 | 22 |
-| 合规与工具链 | [`design-ethics-inclusion.md`](references/design-ethics-inclusion.md) · 设计伦理与包容性：欺骗性设计、隐私同意 UI、成瘾机制与认知无障碍 | 800 | 24 |
-| 合规与工具链 | [`ai-design-toolchain.md`](references/ai-design-toolchain.md) · AI / 生成式设计工具链：工作流、提示词、质量验收与合规边界 | 791 | 32 |
-| 合规与工具链 | [`design-system-docs.md`](references/design-system-docs.md) · 设计系统文档写作：组件文档页 / 信息架构 / 版本化 / 治理 | 950 | 37 |
+| 合规与工具链 | [`design-ethics-inclusion.md`](references/design-ethics-inclusion.md) · 设计伦理与包容性：欺骗性设计、隐私同意 UI、成瘾机制与认知无障碍 | 795 | 24 |
+| 合规与工具链 | [`ai-design-toolchain.md`](references/ai-design-toolchain.md) · AI / 生成式设计工具链：工作流、提示词、质量验收与合规边界 | 778 | 32 |
+| 合规与工具链 | [`design-system-docs.md`](references/design-system-docs.md) · Changelog | 933 | 37 |
 | 合规与工具链 | [`component-libraries.md`](references/component-libraries.md) · 组件库与设计 GitHub 地图 — Component Libraries | 38 | 3 |
 | 索引与资源 | [`knowledge-map.md`](references/knowledge-map.md) · 设计能力知识路线图 — Knowledge Map（L0→L4） | 820 | 9 |
 | 索引与资源 | [`patterns.md`](references/patterns.md) · 元素设计模式图鉴 — Patterns（深度蒸馏） | 134 | 14 |
@@ -113,7 +115,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 
 ## 记忆与成长
 
-- 反馈日志：`memory/journal.jsonl`，85 条记录，其中 7 条带真实用户反馈
+- 反馈日志：`memory/journal.jsonl`，87 条记录，其中 7 条带真实用户反馈
 - 用户画像：`memory/profile.md`（50 行）；规则只在同一偏好出现 ≥2 次后晋升
 - 历史：`CHANGELOG.md`（每轮一行摘要）；取源口径：`SOURCES.md`
 - 成长协议：一进一出（新增 N 字符必须删掉 N 字符）、`SKILL.md` ≤ 500 行、单份资产 ≤ 1,200 行、

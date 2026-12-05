@@ -378,7 +378,7 @@ token 表能直接翻译成 CSS 变量且无歧义；同一份表能同时生成
 - **尺寸阶梯 12/16/20/24/32/48 密度驱动**，图标-文字间距默认 8px（最小 4px）；可点图标命中区 ≥44px；用 `currentColor` 控色、暗色零改图。
 - **可访问性铁律**：装饰图标 `aria-hidden="true"` **且** `focusable="false"`；有意义/icon-only 必带可访问名；非文本对比度 ≥3:1；**永不只靠颜色**；图标字体整库 `aria-hidden`（否则读屏念乱码）。
 - **状态图标**：spinner `1–1.4s linear infinite`，`prefers-reduced-motion: reduce` 下停转；假加载 spinner 属欺骗性设计。
-- **库选型（GitHub API 实测）**：Lucide 25.6k★ / Tabler 22.6k★ / Fluent 11k★ / Radix 2.7k★ / Material Symbols Apache-2.0（字体 295KB→1.7KB 子集）+ 选型三问（框架绑定 / 风格统一 / 体积敏感）。
+- **库选型**：Lucide / Tabler / Fluent / Radix / Material Symbols 均 MIT（Material Symbols 为 Apache-2.0）；字体全量 295KB、按需子集约 1.7KB。选型三问仍是框架绑定 / 风格统一 / 体积敏感；许可标「见仓库」按未核处理，star 不作依据。
 - → **22 节 + 网格与 keyline + 描边 + 尺寸阶梯 + 间距 + 填充描边双色 + 光学对齐 + 状态图标 + 交付格式 + 可访问性 + 动画降级 + 命名清单 + 库选型矩阵 + 12 场景 + 20 反模式 + 20 自检 + 4 段可抄代码见 `iconography.md`**
 
 ### 支线 U · 导航与信息架构（结构先于装饰，用户只问两个问题：我在这、怎么去那）

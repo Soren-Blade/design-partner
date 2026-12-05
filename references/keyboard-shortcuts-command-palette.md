@@ -596,15 +596,11 @@ kbd {
 
 ### §10.1 实测表（数字全部来自 `GET /repos/{owner}/{repo}` 实时返回）
 
-| 仓库 | ★ | forks | 许可 | 最后 push | 分支 |
-|---|---|---|---|---|---|
-| `dip/cmdk`（原 `pacocoursey/cmdk`） | 13,147 | 383 | MIT | 2025-10-29 | main |
-| `ccampbell/mousetrap` | 11,770 | 948 | Apache-2.0 | 2023-03-15 | master |
-| `timc1/kbar` | 5,264 | 204 | MIT | 2026-08-10 | main |
-| `jamiebuilds/tinykeys` | 4,106 | 89 | MIT | 2026-09-25 | main |
-| `JohannesKlauss/react-hotkeys-hook` | 3,504 | 169 | MIT | 2026-11-12 | main |
-| `greena13/react-hotkeys` | 2,151 | 158 | ISC | 2023-01-04 | master |
-| `ssleptsov/ninja-keys` | 1,704 | 66 | MIT | 2024-07-14 | main |
+**仓库事实（2026-11-14 用 GitHub API 取，仅记许可与最后 push，star/forks 不列——不作证据）**：
+
+- `dip/cmdk`（原 `pacocoursey/cmdk`，仓库已改名）MIT，最后 push 2025-10-29
+- `timc1/kbar` MIT，2026-08-10；`jamiebuilds/tinykeys` MIT，2026-09-25；`JohannesKlauss/react-hotkeys-hook` MIT，2026-11-12
+- `ccampbell/mousetrap` Apache-2.0，2023-03-15 起停更；`greena13/react-hotkeys` ISC，2023-01-04 起停更；`ssleptsov/ninja-keys` MIT，2024-07-14 后仅零星提交
 
 **读表结论**：
 

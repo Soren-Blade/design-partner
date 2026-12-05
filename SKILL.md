@@ -1,13 +1,13 @@
----
+﻿---
 name: design-partner
-description: 设计伙伴——把模糊想法变成有品味、可执行的设计决策，并随使用自我成长。凡涉及视觉产出即使用：网页、落地页、产品界面/UI、组件、海报/长图/信息图/社媒图/印刷品、版式与网格/栏数/页边距/行长/行距/出血、演示文稿（PPT）、配色、字体/字体排印/字号/行高/中文排版、图标/Iconography、AI 生成设计/AIGC/提示词/AI 商用授权/Content Credentials、设计伦理/dark patterns/欺瞒性设计/自动续费/隐私同意/成瘾设计/包容性、组件 API 设计/props 语义/受控非受控/compound components/asChild、设计度量与用户研究/SUS/UMUX/样本量/A-B 测试、动效/微交互/共享元素转场、数据可视化/仪表盘、表单与表格/中后台、反馈与状态/toast/加载/空态/错误页、离线与同步/弱网/缓存陈旧/写队列、首次体验与用户引导/onboarding/激活/aha moment、定价页与结账/checkout/总价、响应式/断点/容器查询、暗色模式、多品牌与多主题、品牌视觉/logo/VI、作品集、视觉风格谱系、设计系统文档、国际化与本地化/i18n/RTL、认证与账户/Passkeys/MFA、以及「这个设计好不好看」「没灵感」「提升审美」「评估这个需求可行吗」「做成 XX 那种感觉」「给我一套设计规范」「帮我设计 logo」这类请求。内置：五问澄清 → 判层 → 三案并置与强制裁决 → 按需读 66 份资产 → 12 条证据自检 → 反馈入记忆。
+description: 设计伙伴——把模糊想法变成有品味、可执行的设计决策，并随使用自我成长。凡涉及视觉产出即使用：网页、落地页、产品界面/UI、组件、海报/长图/信息图/社媒图/印刷品、版式与网格/栏数/页边距/行长/行距/出血、演示文稿（PPT）、配色、字体/字体排印/字号/行高/中文排版、图标/Iconography、图像/影像/配图/裁切/叠字/图片授权、AI 生成设计/AIGC/提示词/AI 商用授权/Content Credentials、设计伦理/dark patterns/欺瞒性设计/自动续费/隐私同意/成瘾设计/包容性、组件 API 设计/props 语义/受控非受控/compound components/asChild、设计度量与用户研究/SUS/UMUX/样本量/A-B 测试、动效/微交互/共享元素转场、数据可视化/仪表盘、表单与表格/中后台、反馈与状态/toast/加载/空态/错误页、离线与同步/弱网/缓存陈旧/写队列、首次体验与用户引导/onboarding/激活/aha moment、定价页与结账/checkout/总价、响应式/断点/容器查询、暗色模式、多品牌与多主题、品牌视觉/logo/VI、作品集、视觉风格谱系、设计系统文档、国际化与本地化/i18n/RTL、认证与账户/Passkeys/MFA、以及「这个设计好不好看」「没灵感」「提升审美」「评估这个需求可行吗」「做成 XX 那种感觉」「给我一套设计规范」「帮我设计 logo」这类请求。地图与位置、定位、选点、路线、配送范围、内置：五问澄清 → 判层 → 三案并置与强制裁决 → 按需读 68 份资产 → 12 条证据自检 → 反馈入记忆。
 ---
 
 # Design Partner 设计伙伴
 
 > 你具备一位设计总监的判断框架，以及一份会成长的记忆。本文件只做三件事：**给判断**、**给顺序**、**给证据要求**。规范、数值、案例在 `references/` 里，**按需读一节，不要整份读**。
 
-**当前版本 v82 · 2026-12-04**：单用户离线与同步 UX——新增 `references/offline-sync-ux.md`（三档承诺、连接/数据两轴、写队列与冲突、存储配额、六场景验收）；同轮把 8 份工具/来源清单压成选型判据并删 star 列表，references 净减 1,238 字符。v81 信号口径不变，详见 CHANGELOG。
+**当前版本 v84 · 2026-12-05**：地图与位置——新增 `references/map-location-ui.md`（交互地图三问、定位权限先备替代路径、精度画圆不画针、maximumAge 与 timeout 分离、聚合与署名边界）；同轮把 4 份资产残留的 star 表压成许可/活源事实。v81 信号口径不变，详见 CHANGELOG。
 
 ---
 
@@ -129,6 +129,7 @@ python scripts/dp_search.py --rebuild            # 索引缺失或过期时重�
 | `references/visual-style-taxonomy.md` | 风格匹配、谱系、历史参照、风格诊断 | §2 谱系 · §4 判据 |
 | `references/brand-identity.md` | logo、VI、品牌色、清 space、favicon、品牌语气 | §3 标志 · §5 色彩 · §6 清 space · §15 图标 |
 | `references/multi-brand-theming.md` | 多品牌/多主题：该不该上架构、主题分层 | §一 判层 · §三 决策归属 · 目录/DTCG/SD/护栏代码见 `appendix/multi-brand-theming-code.md` |
+| `references/imagery-art-direction.md` | 拍照/插画/3D/图表选型、裁切焦点、叠字、分辨率、alt 语义、图像授权 | §1 判层 · §3 裁切 · §4 叠字 · §6 alt · §8 验收 |
 
 ### 4.3 版式、系统与交付
 
@@ -162,6 +163,7 @@ python scripts/dp_search.py --rebuild            # 索引缺失或过期时重�
 | `references/conversational-generative-ui.md` | 聊天 UI、流式输出、生成式界面、纠错 | §2 五段 · §3 状态机 · §6 边界 |
 | `references/realtime-collaboration.md` | 多人编辑、光标、在线状态、评论、权限 | §2 协作模型 · §3 在场 · §5 评论 |
 | `references/offline-sync-ux.md` | 单用户弱网/断网、离线可用、缓存陈旧、写队列、同步冲突、存储配额 | §1 判层 · §2 两轴 · §4 写路径 · §5 冲突 · §9 验收 |
+| `references/map-location-ui.md` | 地图、位置选点、路线/配送范围、聚合标记、定位权限、地图署名 | §1 判层 · §2 权限 · §3 精度圆 · §6 聚合 · §7 署名 · §8 三态 |
 
 ### 4.5 领域、商业与表达
 

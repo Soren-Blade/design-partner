@@ -1,4 +1,4 @@
-# 设计系统文档写作：组件文档页 / 信息架构 / 版本化 / 治理
+﻿# 设计系统文档写作：组件文档页 / 信息架构 / 版本化 / 治理
 
 > 快照 2026-11-05 · 每日升级 #17（v20 → v21）
 > 取源全部为官方原文、上游仓库源码或 GitHub REST API 实测：GOV.UK Design System 组件页源文件 `alphagov/govuk-design-system/src/components/button/index.md` 与 Contribution criteria、USWDS `uswds-site/_data/lifecycle-phases.yml` + `lifecycle-status.yml`、Carbon `docs/guides/versioning.md`、Diátaxis 四象限原文、Docusaurus 3.10.2 Versioning、Keep a Changelog 1.1.0、SemVer 2.0.0 全 11 条、Storybook Autodocs / MDX / Doc Blocks 官方文档、DTCG Design Tokens Format Module 2025.10（含 drafts 与 published 两条路径辨析）、Google developer documentation style guide（About / Highlights）、Figma Code Connect 帮助中心、NN/g Design Systems 101（2026-08-27 复审）。
@@ -926,24 +926,7 @@ for p in docs:
 - Storybook · MDX（`Meta of` full set of exports / 空行规则 / Canvas / Story / Markdown）：https://storybook.js.org/docs/writing-docs/mdx
 - Figma · Code Connect（UI vs CLI / template files / MCP / 计划与 active library 限制）：https://help.figma.com/hc/en-us/articles/23992898986135-code-connect 、https://www.figma.com/developers/code-connect
 
-**GitHub REST API 实测（2026-11-05，star / 许可 / 最近推送 / 归档状态）**：
+**GitHub REST API 实测（2026-11-05）**：只登记许可与归档状态，star 不登记（本库硬禁令：star 不能当质量证据）。
 
-| 仓库 | star | 许可 | pushed | 状态 |
-|---|---|---|---|---|
-| storybookjs/storybook | 91461 | MIT | 2026-11-05 | 活跃 |
-| facebook/docusaurus | 66657 | MIT | 2026-11-05 | 活跃 |
-| mdx-js/mdx | 19850 | MIT | 2026-11-04 | 活跃 |
-| vuejs/vitepress | 18463 | MIT | 2026-11-05 | 活跃 |
-| carbon-design-system/carbon | 9604 | Apache-2.0 | 2026-11-05 | 活跃 |
-| uswds/uswds | 7238 | NOASSERTION | 2026-11-04 | 活跃 |
-| olivierlacan/keep-a-changelog | 6750 | MIT | 2026-09-07 | 活跃 |
-| Shopify/polaris | 6148 | NOASSERTION | 2026-09-11 | **已归档（archived=true）** |
-| amzn/style-dictionary | 4877 | Apache-2.0 | 2026-11-03 | 活跃 |
-| histoire-dev/histoire | 3589 | MIT | 2026-11-03 | 活跃 |
-| tajo/ladle | 2998 | MIT | 2026-06-28 | 活跃（推送趋缓） |
-| design-tokens/community-group | 2163 | NOASSERTION | 2026-11-01 | 活跃 |
-| adobe/spectrum-css | 1293 | Apache-2.0 | 2026-10-13 | **已归档（archived=true）** |
-| storybookjs/addon-designs | 952 | MIT | 2026-10-22 | 活跃 |
-| alphagov/govuk-design-system | 685 | MIT | 2026-11-05 | 活跃（文档站仓库） |
-
-> ⚠️ **本轮实测发现**：`Shopify/polaris` 与 `adobe/spectrum-css` 均已 `archived=true`。引用它们的设计规范内容仍有效，但**不要把它们当作会持续更新的活源**；`handoff-collaboration.md` 的 Star 快照是 2026-11-01 的历史值，本表是 2026-11-05 新快照，两者不冲突。
+- **活跃活源**：storybookjs/storybook MIT、facebook/docusaurus MIT、mdx-js/mdx MIT、vuejs/vitepress MIT、carbon-design-system/carbon Apache-2.0、uswds/uswds NOASSERTION、olivierlacan/keep-a-changelog MIT、amzn/style-dictionary Apache-2.0、histoire-dev/histoire MIT、tajo/ladle MIT（推送趋缓）、design-tokens/community-group NOASSERTION、storybookjs/addon-designs MIT、alphagov/govuk-design-system MIT。
+- **已归档**：`Shopify/polaris`（最后推送 2026-09-11）与 `adobe/spectrum-css`（2026-10-13）均 `archived=true`。

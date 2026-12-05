@@ -423,7 +423,7 @@ body { font-family: "Brand Sans", "Brand Sans Fallback", system-ui, sans-serif; 
 ### 9.3 代码分割与第三方脚本
 
 - **路由级分割是默认动作**：只加载当前页需要的 JS。
-- **第三方脚本**（统计、客服、AB、广告）常是 Long Task 的主要来源：延后加载、`defer`/`async`、或用 **Partytown**（13.8k★ MIT，把第三方脚本挪到 Web Worker）。
+- **第三方脚本**（统计、客服、AB、广告）常是 Long Task 的主要来源：延后加载、`defer`/`async`、或用 **Partytown**（MIT，把第三方脚本挪到 Web Worker）。
 - **不要为了 A/B 测试下发所有变体**：那等于给每个用户加载 N 份 JS。
 
 ---
@@ -452,7 +452,7 @@ body { font-family: "Brand Sans", "Brand Sans Fallback", system-ui, sans-serif; 
 | 全站无缝页面转场 | ★★★☆☆ | 依赖 View Transitions（现代浏览器） | 有原生方案就用原生，别自己写一套 |
 | 滚动数字增长 / 打字机 | ★★★☆☆ | 逐帧改文本 → 重排 | 用 `tabular-nums` 固定宽度；或用 CSS `@property` 动画 |
 | 长列表无限滚动 + 复杂卡片 | ★★★★☆ | DOM 数量爆炸 + 图片并发 | 虚拟滚动 + 图片 `lazy` + 骨架占位 |
-| 图片走 CDN 自动裁切/转格式 | ★☆☆☆☆ | 反而**降低**成本 | 强烈推荐：imgproxy（11.2k★ Apache-2.0）等 |
+| 图片走 CDN 自动裁切/转格式 | ★☆☆☆☆ | 反而**降低**成本 | 强烈推荐：imgproxy（Apache-2.0）等 |
 
 **三条从价格表直接推出的结论**：
 
@@ -633,10 +633,10 @@ if (!slow) import("./hero-scene.js");   // 3D / 视频 / 粒子
 |---|---|---|---|
 | **CrUX / Search Console** | 现场 | 真实用户 p75，唯一"真相" | 有延迟（约 28 天滚动） |
 | **PageSpeed Insights** | 现场 + 实验室 | 两者对照看 | 现场数据来自 CrUX |
-| **Lighthouse**（31.0k★ Apache-2.0） | 实验室 | 开发期定位问题 | **测不了 INP**，用 TBT 代理 |
-| **Lighthouse CI**（7.1k★ Apache-2.0） | 实验室 | 卡预算、防回归 | 必须进 CI，否则预算形同虚设 |
-| **web-vitals**（8.7k★ Apache-2.0） | 现场 | 自建 RUM，含 LCP 四段归因 | 生产环境必装 |
-| **sitespeed.io**（5.0k★ MIT） | 实验室 | 多页面批量、趋势 | 适合定期巡检 |
+| **Lighthouse**（Apache-2.0） | 实验室 | 开发期定位问题 | **测不了 INP**，用 TBT 代理 |
+| **Lighthouse CI**（Apache-2.0） | 实验室 | 卡预算、防回归 | 必须进 CI，否则预算形同虚设 |
+| **web-vitals**（Apache-2.0） | 现场 | 自建 RUM，含 LCP 四段归因 | 生产环境必装 |
+| **sitespeed.io**（MIT） | 实验室 | 多页面批量、趋势 | 适合定期巡检 |
 | **DevTools Performance** | 实验室 | 长任务、强制同步布局定位 | 看灰色 Task 上的红三角 |
 
 ### 15.2 验收顺序（别搞反）
@@ -839,4 +839,4 @@ if (!slowNet && !lowMem && !matchMedia("(prefers-reduced-data: reduce)").matches
 - [微信开放文档 · 代码包体积优化](https://developers.weixin.qq.com/miniprogram/dev/framework/performance/tips/start_optimizeA)：**单个代码包上限 2M**、ZSTD、分包/独立分包/预下载/异步化、全局组件与插件的启动税、包内资源难以压缩
 - [微信开放文档 · 合理使用 setData](https://developers.weixin.qq.com/miniprogram/dev/framework/performance/tips/runtime_setData)：Shadow 树节点量是首要因素、只传 diff、`data` 只放渲染字段、滚动回调禁 setData
 - [MDN · prefers-reduced-data](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-data)、[MDN · size-adjust](https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/size-adjust)、[MDN · will-change](https://developer.mozilla.org/en-US/docs/Web/CSS/will-change)
-- **已归档，勿再推荐**：GoogleChromeLabs/critters（3425★，2024-10 归档）· GoogleChromeLabs/preload-webpack-plugin（2142★，2021-01 归档）
+- **已归档，勿再推荐**：GoogleChromeLabs/critters（2024-10 归档）· GoogleChromeLabs/preload-webpack-plugin（2021-01 归档）

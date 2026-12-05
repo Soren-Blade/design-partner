@@ -586,23 +586,11 @@ UTF-8 下 1 个汉字 = 3 字节：
 
 ## §12 工程选型：MJML / React Email / Maizzle / Foundation
 
-GitHub 实测（2026-11-17，经 `ungh.cc` 取 `stars` 与 `pushedAt`；license 以仓库 LICENSE 文件实读为准，未读到的标「未核」）：
+事实只留许可、维护状态与用途；star 不登记（硬禁令：star 不能当质量证据）。许可为 2026-11-17 读仓库 LICENSE 的结果，未读到标「未核」。
 
-| 方案 | star | 最后推送 | 定位 | 适合 | 风险 |
-|---|---|---|---|---|---|
-| **MJML**（`mjmlio/mjml`） | 18,296 | 2026-11-10 | 标记语言 → 编译出 table 布局 HTML | 团队无前端工程、要组件化、要自动处理 Outlook | 输出冗余（体积 ↑）；自定义组件要学 `mj-*` 扩展机制 |
-| **React Email**（`resend/react-email`） | 19,941 | 2026-11-14 | 用 React 组件写邮件 + 本地预览服务器 | 已有 React 技术栈、邮件要与产品组件共享 design token | 需要构建链；产物仍是 HTML，能力边界不变 |
-| **Maizzle**（`maizzle/maizzle`） | 2,861 | 2026-06-16 | Tailwind 风格 + PostHTML 后处理 | 想要现代 CSS 写法、愿意配构建 | 学习曲线；Tailwind 类名在邮件里需后处理成 inline |
-| **Foundation for Emails**（`zurb/foundation-emails`） | 7,787 | 2026-03-13 | SCSS + Inky 模板语言 | 企业级、已有 Foundation 体系 | 输出较重；生态活跃度低于 MJML |
-| **HEML**（`SparkPost/heml`） | 4,288 | **2020-02-09**（停更） | 类 JSX 标记 | 不推荐 | 6 年未更新，客户端行为已变 |
-| **Email-Boilerplate**（`seanpowell/Email-Boilerplate`） | 3,782 | **2021-04-28**（停更） | 手写模板起点 | 只当作骨架参考 | 停更，别作为长期依赖 |
-| **premailer**（`premailer/premailer`） | 2,418 | 2026-11-03 | CSS → inline 内联化 | 手写 HTML 的后处理 | 只做内联，不做布局 |
-| **react-email-editor**（`unlayer/react-email-editor`） | 5,259 | 2026-11-01 | 拖拽式邮件编辑器组件 | 要给运营做「自助改邮件」 | 产物需再过一遍兼容性校验 |
-| **caniemail**（`hteumeuleu/caniemail`） | 950 | 2026-09-16 | 特性支持度事实库 | **必装的知识源**，不是运行时依赖 | 只是数据，不是解决方案 |
-| **Mailpit**（`axllent/mailpit`） | 10,958 | 2026-11-17 | 本地 SMTP + Web 预览 + API | 开发期收信与截图 | 不能替代真机 |
-| **MailDev**（`maildev/maildev`） | 6,160 | 2026-09-24 | 同上，Node 生态 | 同上 | 同上 |
-| **ColorlibHQ/email-templates** | 1,253 | 2026-09-08 | 免费模板集 | 找起点 | 质量参差，需逐行审 |
-
+- **仍活跃**：`mjmlio/mjml`（MIT，标记语言→编译 table 布局 HTML；输出冗余，自定义组件要学 `mj-*`）、`resend/react-email`（MIT，React 组件写邮件 + 本地预览，需构建链）、`maizzle/maizzle`（MIT，Tailwind 风格 + PostHTML 后处理，类名须内联化）、`zurb/foundation-emails`（MIT，SCSS + Inky，输出较重、活跃度低于 MJML）、`premailer/premailer`（BSD，只做 CSS 内联）、`unlayer/react-email-editor`（未核，拖拽编辑器组件，产物需再校验兼容性）、`axllent/mailpit`（MIT，本地 SMTP + Web 预览 + API）、`maildev/maildev`（MIT，同类）、`hteumeuleu/caniemail`（未核，特性支持度事实库，必装知识源而非运行时依赖）。
+- **已停更**：`SparkPost/heml`（2020-02 后停更）、`seanpowell/Email-Boilerplate`（2021-04 后停更）——邮件客户端行为每年变，停更库的「已验证」是历史快照，不推荐新项目。
+- `ColorlibHQ/email-templates`（未核）是免费模板集，质量参差，需逐行审。
 **选型裁决（按团队形态）**：
 
 1. **没有前端工程能力 / 运营主导** → MJML（CLI + 少量自定义组件），配 Mailpit 预览。

@@ -5,6 +5,34 @@
 
 ---
 
+## v84 · 2026-12-05（地图与位置：要不要上地图、定位权限、精度圆、聚合与署名）
+
+**一句话**：新增 `references/map-location-ui.md`（§1 交互地图三问、§2 定位权限先备替代路径、§3 精度画圆不画针、§4 maximumAge 与 timeout 分离、§5 谁拥有滚轮、§6 聚合与标记、§7 署名与许可、§8 三态兜底、§9 反例）；全库此前只有三处一行附注（`direct-manipulation.md` 的 touch-action、`onboarding-first-run.md` 的定位权限、`dataviz.md` 的分级统计地图），没有可判断的规则。
+
+**本轮被推翻的旧判断**：「地图只要把位置显示出来就够了」。W3C 把 `coords.accuracy` 定义为半径，不画圆就等于用一根针宣称「你就在这里」——这是地图最常见的谎言，旧口径默认容忍。同样被推翻的还有「库选型以 star 表为实测证据」：本轮把 `design-tokens.md`、`file-upload-media-input.md`、`shape-elevation.md`、`performance-design.md`、`keyboard-shortcuts-command-palette.md`、`knowledge-map.md` 里残留的 6 处 star 表/star 数字压成许可与活源事实（新资产 §6 也明确「改档要说得出为什么」，而不是照抄官方示例值）。
+
+**一进一出（按 UTF-8 字符实测）**：新增 `map-location-ui.md` +2,146；`SKILL.md` +157（版本行 + §4.4 路由行 + 触发词 + 68 份资产）；删除/合并 −2,343（`design-tokens.md` −825、`file-upload-media-input.md` −747、`shape-elevation.md` −553、`keyboard-shortcuts-command-palette.md` −167、`performance-design.md` −51）；`knowledge-map.md` +13。合计 **−27 字符**（净删除），SKILL 288 行 / 13,766 字符，单份 reference 最大 `knowledge-map.md` 819 行。
+
+**门禁**：`dp_search.py "定位权限 accuracy 聚合 署名" -n 3` 命中新资产 §2（109.2 分）；`audit.py` PASS 38 / WARN 0 / FAIL 0；`build_readme.py` 10,101 字符 / 151 行，`--check` 新鲜；`mindmap.py` 70 文件 / 2,522 章节。
+
+**取源**：W3C《Geolocation》CRD 2026-11-18（HTTP 200）、MDN《Using the Geolocation API》、Mapbox GL JS cluster 示例 v3.36.0（`clusterRadius` 50 / `clusterMaxZoom` 14 / 圆半径 20·30·40）、OSMF《Attribution Guidelines》（2021-06-25 通过）。失败项：Apple HIG *Maps* 为 SPA 未取；Google Maps `documentation/javascript/interaction` 直连 `TypeError: fetch failed`；MapLibre `CooperativeGesturesHandler` 只取到类与属性名——因此 §5 不写具体键位，`gestureHandling` 逐字默认值未验证、未入库。来源已追加到 `Design-related websites.txt`（2026-12-05）与 `SOURCES.md`。
+
+**队列**：#1–#4、#6–#10、#13 已完成；#5「画像从 0 到 1」仍 2/3（缺跨日期第 2 条证据，不自造）；#11 CI 裁决 B、#12 裁决保留——队列无普通未完成项，故自选主题（同 v78/v79/v81/v82/v83 先例）。下一轮候选：`auth-account-ux.md`、`notifications-messaging.md` 里剩余的 star 表清理与「设备矩阵/多端一致性」判据。
+
+**发布**：本地 commit + `scripts/publish_github.py` 推到 `Soren-Blade/design-partner`；两处安装副本（`~/.agents/skills/design-partner`、`~/.workbuddy-ai/skills/design-partner`）以 `robocopy /MIR` 同步后核对文件数。
+
+**时间预算**：约 40 分钟，未超。
+
+## v83 · 2026-12-04（图像与影像：职责四分、六类图像语言、裁切与叠字最坏像素）
+
+**一句话**：新增 `references/imagery-art-direction.md`（5,271 字符；职责四分、六类图像语言、裁切与叠字按最坏像素测对比、alt 判据、授权四问），同轮把 6 份旧资产的 star 表压成许可/活源事实。
+
+**被推翻的旧判断**：「有图就比没图好」——图库图被当作证据、叠字按平均色测对比、图表只靠颜色、截图被当作现场证据，四种误判此前没有判据拦截。
+
+**一进一出**：新增 5,271；删除 5,491（`accessibility.md` −23、`ai-design-toolchain.md` −1,013、`brand-identity.md` −29、`component-api-design.md` −631、`conversational-generative-ui.md` −917、`design-ethics-inclusion.md` −557、`design-system-docs.md` −694、`email-design.md` −842、`handoff-collaboration.md` −307、`onboarding-first-run.md` −478）；SKILL 13,488 → 13,609 字符。合计 −220。
+
+**时间预算**：v83 当年未归档本节，本节由 v84 回合补记（事实来自 journal.jsonl:86 与 SKILL 版本行，未补造门禁数字）。
+
 ## v82 · 2026-12-04（离线与同步 UX：连接×数据两轴、陈旧阶梯、写队列与冲突裁决）
 
 - **一句话**：队列 #5 仍缺跨日期第 2 条证据，按 v78/v79/v81 先例自选主题：以 web.dev《Offline UX design guidelines》（镜像全文）与 MDN Background Sync / Storage quotas 两份官方原文，新建 `references/offline-sync-ux.md`，把「网络不可靠」写成连接 4 态×数据 5 态、60 秒/5 分钟/24 小时陈旧阶梯、写路径四选一（阻塞/乐观/队列/只读）、按字段冲突裁决与存储配额边界。

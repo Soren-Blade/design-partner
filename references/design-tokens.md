@@ -127,26 +127,14 @@ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
 
 ---
 
-## 四、中文设计系统矩阵（GitHub 验证 · 2026-10-29）
+## 四、中文设计系统矩阵
 
-| 系统 | 仓库 | ★ | 最近推送 | 许可 | 定位 |
-|---|---|---|---|---|---|
-| **Ant Design** | `ant-design/ant-design` | 99,982 | 2026-10-29 | MIT | 中文 B 端事实标准，规范文档最完整 |
-| **Element Plus** | `element-plus/element-plus` | 27,827 | 2026-10-29 | MIT | Vue 3 生态主流，后台管理系统首选 |
-| **Vant** | `youzan/vant` | 24,406 | 2026-10-27 | MIT | 移动端 Vue，电商场景成熟 |
-| **Ant Design Mobile** | `ant-design/ant-design-mobile` | 12,085 | 2026-09-14 | MIT | 移动端 React，与 AntD 同语言 |
-| **Semi Design** | `DouyinFE/semi-design` | 10,440 | 2026-10-29 | 见仓库 | 字节系，设计+代码双轨，AI 友好 |
-| **NutUI** | `jd-opensource/nutui` | 6,512 | 2026-04-02 | MIT | 京东系移动端（**推送较旧，谨慎新项目**） |
-| **Arco Design** | `arco-design/arco-design` | 5,751 | 2026-10-12 | MIT | 字节系 React，视觉更现代 |
-| **TDesign** | `Tencent/tdesign` | 4,120 | 2026-10-28 | MIT | 腾讯系，多端多框架（React/Vue/小程序） |
-| **Arco Design Vue** | `arco-design/arco-design-vue` | 3,116 | 2026-10-21 | MIT | Arco 的 Vue 实现 |
-| **TDesign React** | `Tencent/tdesign-react` | 973 | 2026-10-29 | MIT | TDesign 的 React 子包 |
+选型只看四件事：**许可**、**是否活源（`pushed_at`）**、**中文字形与规范文档是否自己维护**、**生态是否还在长**。star 数不进判断（本库硬禁令：star 不是质量证据），仓库许可标「见仓库」的等于还没核过。
 
-**选型规则**：
-- Vue 后台 → Element Plus；React 后台 → Ant Design；移动端 → Vant / AntD Mobile
-- 要"看起来不像传统后台" → Semi / Arco（视觉更轻）
-- 需要小程序 + Web + 多框架统一 → TDesign
-- 有官方设计规范文档可读的只有 **Ant Design**（这也是它排第一的真实原因）
+- Vue 后台 → Element Plus（MIT）；React 后台 → Ant Design（MIT，唯一有完整官方设计规范原文可读，这也是它排第一的真实原因）；移动端 → Vant（MIT）或 Ant Design Mobile。
+- 要「不像传统后台」→ Semi Design（许可须读 LICENSE 原文）/ Arco Design（MIT）。
+- 小程序 + Web + 多框架统一 → TDesign（MIT）。
+- 新项目先查 `pushed_at`：2026-10 快照里 NutUI 推送明显落后，押它有停更风险。
 
 ---
 

@@ -403,30 +403,18 @@ SC 2.5.8（AA）逐字：*"The size of the target for pointer inputs is at least
 
 ---
 
-## §9 库选型：GitHub API 实测（2026-11-16）
+## §9 库选型
 
-数字全部来自 `GET https://api.github.com/repos/{owner}/{repo}` 实时返回（`stargazers_count` / `license.spdx_id` / `pushed_at` / `archived`）：
+按能力缺口选，不按流行度选：
 
-| 库 | Star | 许可 | 最近推送 | 定位 |
-|---|---|---|---|---|
-| transloadit/uppy | 31,075 | MIT | 2026-11-16 | 全家桶：多源（相机/云盘/URL）、断点续传（tus）、仪表盘 UI |
-| react-dropzone/react-dropzone | 11,024 | MIT | 2026-11-15 | 只要 dropzone 行为 + 键盘可达的 React 钩子 |
-| pqina/filepond | 16,396 | MIT | 2026-11-11 | 自带精美 UI、图片裁剪/滤镜、异步上传 |
-| fengyuanchen/cropperjs | 13,918 | MIT | 2026-11-15 | 纯裁剪器（旋转/缩放/比例框） |
-| dropzone/dropzone | 18,408 | NOASSERTION（API 返回 "Other"） | 2026-11-01 | 经典拖放上传组件；注意 API 的 `full_name` 已解析为 `enyo/dropzone` |
-| tus/tus-js-client | 2,640 | MIT | 2026-11-15 | tus 1.0.0 客户端，只管续传协议 |
-| GoogleChromeLabs/squoosh | 26,195 | Apache-2.0 | 2026-10-22 | 图片压缩（含 WASM 编解码），可学其参数 |
-| lovell/sharp | 32,855 | Apache-2.0 | 2026-11-16 | 服务端图像处理（多尺寸派生、剥离 EXIF） |
+- 多源（相机/云盘/URL）+ 断点续传 + 现成仪表盘 UI → **uppy**（MIT）
+- 只要拖放行为、自己画 UI → **react-dropzone**（MIT，React）或原生 `dragover/drop`
+- 开箱即用的漂亮上传 + 图片编辑 → **filepond**（MIT）；只做裁剪 → **cropperjs**（MIT）
+- 大文件续传 → **tus-js-client**（MIT，只管协议，配 tus 服务端；不要自己发明 offset 协议）
+- 图片压缩与多尺寸派生 → 服务端 **sharp**（Apache-2.0）；浏览器内编解码思路看 **squoosh**（Apache-2.0）
+- 两件前置事：① `dropzone/dropzone` 的 GitHub API 许可返回 "Other"（NOASSERTION），商用前读 LICENSE 原文；② 打包体积与许可一起看——开箱 UI 的库往往是体积大头。
 
-**选型决策树**：
-1. 需要「从 Google Drive / Dropbox / 相机 / URL 取文件」→ **uppy**。
-2. 只要拖放行为且自己画 UI → **react-dropzone**（React）或原生 `dragover/drop` 自己写。
-3. 要开箱即用的漂亮上传 + 图片编辑 → **filepond**（注意打包体积与许可）。
-4. 只要裁剪 → **cropperjs**。
-5. 文件 > 10 MB 且要续传 → **tus-js-client**（配 tus 服务端；不要自己发明 offset 协议）。
-6. 图片压缩/多尺寸 → 服务端 **sharp**；浏览器内 → **squoosh** 的编解码思路。
-
-**Ant Design `Upload` 的精确 props**（文档原文，写契约前必须知道）：
+**Ant Design `Upload` 的精确 props****Ant Design `Upload` 的精确 props**（文档原文，写契约前必须知道）：
 
 | prop | 类型/默认 | 关键语义（逐字） |
 |---|---|---|

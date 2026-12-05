@@ -69,3 +69,19 @@
 - 《中华人民共和国无障碍环境建设法》（2023-09-01 施行）：[gov.cn](https://www.gov.cn/yaowen/liebiao/202306/content_6888910.htm)
 - [GB/T 37668-2019](https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=35ECC696805C1A67C93B74FB6D0D8EFB)
 - Okabe–Ito 色值：R `grDevices` 源码 `palette.colors`（原始出处 Okabe & Ito, Color Universal Design）
+
+## 图像与影像（imagery-art-direction，v83）
+
+- [Apple HIG · Images](https://developer.apple.com/design/human-interface-guidelines/images.md)（2026-12-04 HTTP 200，`.md` 端点取全文）：平台倍率（iOS @2x/@3x、macOS/tvOS @1x/@2x、iPadOS/watchOS @2x、visionOS ≥@2x）、按最低分辨率设计再放大、格式（去交错 PNG / 8-bit 调色板 / JPEG / HEIC / SVG / PDF）、嵌色彩配置、真机验证。
+- [Apple HIG · Image views](https://developer.apple.com/design/human-interface-guidelines/image-views.md)（2026-12-04 HTTP 200）：叠字同时降低图像清晰度与文字可读性、需足够对比、可用阴影或背景层、动画序列用一致尺寸与形状。
+- [W3C WAI · Images Tutorial](https://www.w3.org/WAI/tutorials/images/)（2026-12-04 HTTP 200，Updated 2026-04-08）与 [alt Decision Tree](https://www.w3.org/WAI/tutorials/images/decision-tree/)（Updated 2024-05-13）：按用途分类（informative/decorative/functional/images of text/complex/groups/image maps）、装饰空 alt、功能性 alt 说目的地或动作、含文字图规则、复杂图给完整文本等价物。
+- [GOV.UK · Images](https://guidance.publishing.service.gov.uk/formatting-content/images/)（2026-12-04 HTTP 200）：decorative/informative 区分、避免含文字图、JPG/PNG/GIF 与最小 960×640 @72 DPI、informative 不能只靠图、图表 SVG 须源文件导出、颜色不单独编码、图表 alt 留空 + 图下描述/数据、图表双标题、示意图从左到右、白底加浅灰 overlay、满版不加边框、版权四问与 CC 署名、人物同意。
+- 取源限制（v83）：`m2.material.io/design/communication/imagery.html` 与 Apple HIG 普通 HTML 页只返回标题（SPA），`web.dev/articles/images`、`web.dev/learn/images/` 直连 fetch failed，GOV.UK 原 `/guidance/content-design/images` 404，Shopify Polaris 未取到可用原文；以上均未写入资产。
+
+## 地图与位置（map-location-ui，v84）
+
+- [W3C — Geolocation](https://www.w3.org/TR/geolocation/)（2026-12-05 HTTP 200，Candidate Recommendation Draft 18 November 2026）：「Geolocation is a powerful feature that requires express permission from an end-user before any location data is shared」；权限寿命建议限单次会话；`coords.accuracy` 为半径；`maximumAge` 不传时 always attempt to return a cached position（示例 `{ maximumAge: 600_000 }`）；`enableHighAccuracy`「the request can be ignored by the user agent」；接收方义务原文（only request … when necessary / dispose … once that task is completed / users need to be allowed to update and delete / refrain from retransmitting without the user's express permission）；第三方 iframe 需 `allow="geolocation"`，禁用 `Permissions-Policy: geolocation=()`。
+- [MDN — Using the Geolocation API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API/Using_the_Geolocation_API)（2026-12-05 HTTP 200）：示例 `{ enableHighAccuracy, timeout: 27_000, maximumAge: 30_000 }` 与 `maximumAge: 30_000`；默认 `getCurrentPosition` 追求快速与低功耗、可能较慢且不精确。
+- [Mapbox GL JS — Cluster example](https://docs.mapbox.com/mapbox-gl-js/example/cluster/)（2026-12-05 HTTP 200，GL JS v3.36.0）：`clusterMaxZoom: 14`、`clusterRadius: 50`（注释：Radius of each cluster when clustering points (defaults to 50)）；`['step',['get','point_count'],20,100,30,750,40]`；`text-size: 12`。
+- [OSMF — Attribution Guidelines](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines)（2026-12-05 HTTP 200，Board 通过 2021-06-25，页脚 last edited 2026-09-10）：可见性要求；「the lower right corner is traditional, any corner is acceptable」；可折叠三条件（点击 dismiss / 地图交互后 / 5 秒后自动）；折叠后须有 (i) 或菜单入口；须写 OpenStreetMap 并明示 ODbL；静态图 <100 要素、<10,000 m²、缩略图免署名；「Other attribution, logos, or text must not create any false or misleading impression」。
+- 取源限制：Apple HIG *Maps* 为 SPA 未取；Google Maps `documentation/javascript/interaction` 直连 `TypeError: fetch failed`；MapLibre `CooperativeGesturesHandler` 只取到类/属性名、正文未取——因此资产 §5 不写具体键位，`gestureHandling` 的逐字默认值本轮**未验证**、未入库。

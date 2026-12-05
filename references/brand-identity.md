@@ -1,4 +1,4 @@
-# 品牌视觉与 Logo 逻辑（Brand Identity）
+﻿# 品牌视觉与 Logo 逻辑（Brand Identity）
 
 > 快照 2026-11-01。所有数值取自官方规范原文 / 源码 / GitHub API 实测，出处见 §21。
 > 本文件解决一件事：**从"三个形容词"走到"一套能交付、能验收、能注册的视觉识别"**，而不是给你一堆 logo 灵感图。
@@ -688,7 +688,7 @@ simple-icons `CC0-1.0`（26115★）｜gilbarbara/logos `CC0-1.0`（6847★）�
 - [CNIPA 中国商标网](https://www.cnipa.gov.cn/)（尼斯分类 1–45 类、注册与审查流程口径以当期公告为准）
 
 **GitHub 实测（2026-11-01，star / 许可 / 最后推送）**
-simple-icons 26115 CC0-1.0｜google/material-design-icons 54202 Apache-2.0｜tabler-icons 22516 MIT｜lucide 25434 NOASSERTION｜heroicons 23894 MIT｜SuperTinyIcons 15405 NOASSERTION｜fluentui-system-icons 10929 MIT｜dashboard-icons 8981 Apache-2.0｜octicons 8774 MIT｜remixicon 8442 NOASSERTION｜gilbarbara/logos 6847 CC0-1.0｜svg-path-editor 5340 Apache-2.0｜lobe-icons 2662 MIT｜material-color-utilities 2300 Apache-2.0｜adobe/leonardo 2162 Apache-2.0｜radix-ui/colors 1728 MIT｜svgo 22782 MIT｜primer/brand 147 MIT
+simple-icons CC0-1.0｜google/material-design-icons Apache-2.0｜tabler-icons MIT｜lucide NOASSERTION（图标集需逐个核对归属）｜heroicons MIT｜SuperTinyIcons NOASSERTION｜fluentui-system-icons MIT｜dashboard-icons 8981 Apache-2.0｜octicons 8774 MIT｜remixicon 8442 NOASSERTION｜gilbarbara/logos 6847 CC0-1.0｜svg-path-editor 5340 Apache-2.0｜lobe-icons 2662 MIT｜material-color-utilities 2300 Apache-2.0｜adobe/leonardo 2162 Apache-2.0｜radix-ui/colors 1728 MIT｜svgo 22782 MIT｜primer/brand 147 MIT
 
 **关联文件**
 `design-tokens.md`（token 三层与 Ant 数值）｜`editorial-layout.md`（网格、社媒与印刷尺寸）｜`accessibility.md`（对比度四档、目标尺寸三档）｜`dataviz.md`（图表分类色板）｜`feedback-states.md`（错误文案结构）｜`design-md-format.md`（DESIGN.md 九章骨架）

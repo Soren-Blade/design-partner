@@ -839,3 +839,9 @@
 - https://osmfoundation.org/wiki/Licence/Attribution_Guidelines | v84 一手源（OSMF Board 2021-06-25 通过，页脚 last edited 2026-09-10；2026-12-05 HTTP 200）| 署名须无需交互即可见、任一角落（右下传统）；可折叠的三条件与可找回入口；须含 OpenStreetMap 并明示 ODbL；静态图免署名的 <100 要素 / <10,000 m² / 缩略图边界 → §7
 - https://maplibre.org/maplibre-gl-js/docs/API/classes/CooperativeGesturesHandler/ | v84 补充（2026-12-05 HTTP 200）| 只取到类名与 _bypassKey 属性，**未取到正文行为说明** → §5 只写"需修饰键或协作手势"方向，不写具体键位
 - 取源限制：v84。Google Maps `documentation/javascript/interaction` 直连 fetch failed；Apple HIG *Maps* 为 JS 渲染页未取；MapLibre 协作手势正文未取。未验证内容一律未入库。
+
+## 批量操作（v86 加入，2026-12-05）
+
+- https://shopify.dev/docs/apps/build/app-home/migrate-from-polaris-react/select-all-actions | v86 一手源（2026-12-05 HTTP 200，.md 全文）：page/loaded/query 三档全选范围、query+excludedIds 状态、失败保留选择、确认文案写数量 → references/bulk-operations.md §2–§4
+- https://design-patterns.service.justice.gov.uk/patterns/confirm-an-action/ | v86 一手源（2026-12-05 HTTP 200）：确认三条件、同一动作在不同服务可能不需确认 → §5
+- https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines | v86 页面 JS 渲染（2026-12-05）：只取到工具栏，批量条与禁用行内单操作仅搜索摘要、未逐字核验 → §3

@@ -3,7 +3,7 @@
 **把模糊的想法，变成有品味、可执行的设计决策。** 它不是一本规范手册，而是一条判断流程：
 先问清约束，再并置三个方向，然后带着代价选一个，最后用证据自检。
 
-`当前版本 v85` · 本页由 `scripts/build_readme.py` 生成于 2026-12-05 · 生成器与 `CHANGELOG.md` 同源
+`当前版本 v86` · 本页由 `scripts/build_readme.py` 生成于 2026-12-05 · 生成器与 `CHANGELOG.md` 同源
 
 ---
 
@@ -40,7 +40,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
     自检：5 秒内能否说出「这是监控」？缩小到 320px 后主按钮还在首屏？暗色下状态色对比度过 4.5:1？
 ```
 
-## 资产一览（69 份，按需读）
+## 资产一览（70 份，按需读）
 
 | 组 | 资产 | 行 | 节 |
 |---|---|---:|---:|
@@ -68,10 +68,10 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 版式与系统 | [`performance-design.md`](references/performance-design.md) · 性能与设计的关系（Performance × Design） | 843 | 19 |
 | 版式与系统 | [`multi-brand-theming.md`](references/multi-brand-theming.md) · 多品牌与多主题 Token 架构 — Multi-brand & Multi-theme | 615 | 21 |
 | 界面与交互 | [`component-api-design.md`](references/component-api-design.md) · 组件 API 设计与组合模式：状态所有权、渲染所有权、契约可演进 | 907 | 23 |
-| 界面与交互 | [`form-table.md`](references/form-table.md) · 表单与表格 — Forms & Tables（深度蒸馏） | 499 | 19 |
+| 界面与交互 | [`form-table.md`](references/form-table.md) · 表单与表格 — Forms & Tables（深度蒸馏） | 426 | 18 |
 | 界面与交互 | [`list-continuation.md`](references/list-continuation.md) · 列表延续：分页、加载更多、无限滚动 | 61 | 6 |
 | 界面与交互 | [`multi-step-forms.md`](references/multi-step-forms.md) · 多步骤表单与向导：判型、步骤条与状态契约 | 62 | 7 |
-| 界面与交互 | [`feedback-states.md`](references/feedback-states.md) · 反馈与状态设计 — Feedback & States（深度蒸馏） | 544 | 15 |
+| 界面与交互 | [`feedback-states.md`](references/feedback-states.md) · 反馈与状态设计 — Feedback & States（深度蒸馏） | 538 | 15 |
 | 界面与交互 | [`empty-states.md`](references/empty-states.md) · 空状态与零数据位（Empty States & Zero-Data） | 254 | 16 |
 | 界面与交互 | [`navigation-ia.md`](references/navigation-ia.md) · 导航与信息架构 · Navigation & Information Architecture | 279 | 15 |
 | 界面与交互 | [`overlays-modality.md`](references/overlays-modality.md) · 叠加层与模态性：判型、焦点契约、顶层栈与非模态消隐 | 914 | 25 |
@@ -109,6 +109,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 索引与资源 | [`tools.md`](references/tools.md) · 制作工具 — Tools | 31 | 5 |
 | 索引与资源 | [`inspiration.md`](references/inspiration.md) · 灵感与阅读 — Inspiration | 21 | 3 |
 | 索引与资源 | [`design-md-format.md`](references/design-md-format.md) · DESIGN.md 规范与品牌 DNA — Design Spec | 191 | 7 |
+| 未归组（请补 GROUPS） | [`bulk-operations.md`](references/bulk-operations.md) · 批量操作：范围承诺与失败恢复（Bulk Actions） | 70 | 9 |
 | 未归组（请补 GROUPS） | [`date-time-input.md`](references/date-time-input.md) · 日期与时间输入：先判请求类型，再定控件、格式与时区 | 87 | 9 |
 | 未归组（请补 GROUPS） | [`motion-orchestration.md`](references/motion-orchestration.md) · 动效进阶 — 编排、状态机与共享元素转场（深度蒸馏） | 1046 | 20 |
 | 未归组（请补 GROUPS） | [`print-export.md`](references/print-export.md) · 打印与导出（Print & PDF Export）：纸张、分页、去色可读、页眉页脚 | 195 | 10 |
@@ -116,7 +117,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 
 ## 记忆与成长
 
-- 反馈日志：`memory/journal.jsonl`，88 条记录，其中 7 条带真实用户反馈
+- 反馈日志：`memory/journal.jsonl`，89 条记录，其中 7 条带真实用户反馈
 - 用户画像：`memory/profile.md`（50 行）；规则只在同一偏好出现 ≥2 次后晋升
 - 历史：`CHANGELOG.md`（每轮一行摘要）；取源口径：`SOURCES.md`
 - 成长协议：一进一出（新增 N 字符必须删掉 N 字符）、`SKILL.md` ≤ 500 行、单份资产 ≤ 1,200 行、

@@ -19,7 +19,7 @@
 
 **队列**：#1–#4、#6–#10、#13 已完成；#5「画像从 0 到 1」仍 2/3（缺跨日期第 2 条证据，不自造）；#11 CI 裁决 B、#12 裁决保留——队列无普通未完成项，故自选主题（同 v78/v79/v81/v82/v83 先例）。下一轮候选：`auth-account-ux.md`、`notifications-messaging.md` 里剩余的 star 表清理与「设备矩阵/多端一致性」判据。
 
-**发布**：本地 commit + `scripts/publish_github.py` 推到 `Soren-Blade/design-partner`；两处安装副本（`~/.agents/skills/design-partner`、`~/.workbuddy-ai/skills/design-partner`）以 `robocopy /MIR` 同步后核对文件数。
+**发布**：本地 commit + `scripts/publish_github.py` 推到 `Soren-Blade/design-partner`；两处安装副本（`~/.agents/skills/design-partner`、`~/.workbuddy-ai/skills/design-partner`）以 `robocopy /MIR` 同步后核对文件数。本地 commit `da04e02`，远端 `d5f8ffb249`；两处副本 324 个文件、`SKILL.md` SHA256 前 12 位 `23B1F0D1E47B` 与源一致。
 
 **时间预算**：约 40 分钟，未超。
 

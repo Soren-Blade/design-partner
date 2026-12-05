@@ -17,6 +17,10 @@
 
 **取源**：Google Search Central《Pagination, incremental page loading, and their impact on Google Search》（Last updated 2025-12-10，经 `.cn` 镜像去标签取全正文）与《Fix lazy-loaded content》；NN/g Hoa Loranger《Infinite Scrolling Is Not for Every Website》（2014-02-02，HTTP 200）；W3C WAI-ARIA APG《Feed Pattern》（HTTP 200）。失败项：Shopify Polaris Pagination 跨域重定向到 shopify.dev，`app-home/latest/polaris-web-components/navigation/pagination` 404，**逐字规则未取到、未写入判据**；三源均已在 `Design-related websites.txt` 在册，未追加新站。
 
+**发布**：本地 commit `e4ab833`，`scripts/publish_github.py` 推送成功（远端 `d974208e4e`，https://github.com/Soren-Blade/design-partner）；两处安装副本（`~/.agents/skills/design-partner`、`~/.workbuddy-ai/skills/design-partner`）以 `robocopy /MIR`（排除 `.git` / `.tmp` / `__pycache__`）同步，均为 325 个文件、`SKILL.md` SHA256 前 12 位 `61EB235A775A` 与源一致。
+
+**时间预算**：约 34 分钟，未超。
+
 **队列**：#1–#4、#6–#10、#13 已完成；#5「画像从 0 到 1」仍 2/3（缺跨日期第 2 条证据，不自造）；#11 CI 裁决 B、#12 裁决保留——无普通未完成项，故自选主题（同 v78–v84 先例）。下一轮候选：`auth-account-ux.md`、`notifications-messaging.md`、`realtime-collaboration.md` 里剩余的 star 表清理；「设备矩阵/多端一致性」判据。
 
 ## v84 · 2026-12-05（地图与位置：要不要上地图、定位权限、精度圆、聚合与署名）

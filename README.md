@@ -3,7 +3,7 @@
 **把模糊的想法，变成有品味、可执行的设计决策。** 它不是一本规范手册，而是一条判断流程：
 先问清约束，再并置三个方向，然后带着代价选一个，最后用证据自检。
 
-`当前版本 v88` · 本页由 `scripts/build_readme.py` 生成于 2026-12-06 · 生成器与 `CHANGELOG.md` 同源
+`当前版本 v89` · 本页由 `scripts/build_readme.py` 生成于 2026-12-06 · 生成器与 `CHANGELOG.md` 同源
 
 ---
 
@@ -40,7 +40,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
     自检：5 秒内能否说出「这是监控」？缩小到 320px 后主按钮还在首屏？暗色下状态色对比度过 4.5:1？
 ```
 
-## 资产一览（72 份，按需读）
+## 资产一览（73 份，按需读）
 
 | 组 | 资产 | 行 | 节 |
 |---|---|---:|---:|
@@ -102,7 +102,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 合规与工具链 | [`ai-design-toolchain.md`](references/ai-design-toolchain.md) · AI / 生成式设计工具链：工作流、提示词、质量验收与合规边界 | 778 | 32 |
 | 合规与工具链 | [`design-system-docs.md`](references/design-system-docs.md) · Changelog | 933 | 37 |
 | 合规与工具链 | [`component-libraries.md`](references/component-libraries.md) · 组件库与设计 GitHub 地图 — Component Libraries | 38 | 3 |
-| 索引与资源 | [`knowledge-map.md`](references/knowledge-map.md) · 设计能力知识路线图 — Knowledge Map（L0→L4） | 691 | 9 |
+| 索引与资源 | [`knowledge-map.md`](references/knowledge-map.md) · 设计能力知识路线图 — Knowledge Map（L0→L4） | 670 | 9 |
 | 索引与资源 | [`patterns.md`](references/patterns.md) · 元素设计模式图鉴 — Patterns（深度蒸馏） | 134 | 14 |
 | 索引与资源 | [`portfolios.md`](references/portfolios.md) · 作品集 — Portfolios | 23 | 4 |
 | 索引与资源 | [`resources.md`](references/resources.md) · 设计资源 — Resources | 40 | 6 |
@@ -116,10 +116,11 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 未归组（请补 GROUPS） | [`permissions-roles-ui.md`](references/permissions-roles-ui.md) · 权限与角色管理界面：模型选型、有效权限、危险变更 | 137 | 8 |
 | 未归组（请补 GROUPS） | [`print-export.md`](references/print-export.md) · 打印与导出（Print & PDF Export）：纸张、分页、去色可读、页眉页脚 | 195 | 10 |
 | 未归组（请补 GROUPS） | [`settings-preferences.md`](references/settings-preferences.md) · 设置与偏好 — Settings & Preferences | 89 | 8 |
+| 未归组（请补 GROUPS） | [`version-history-recovery.md`](references/version-history-recovery.md) · 版本历史与恢复：把「还能回来」做成可验收的承诺 | 76 | 10 |
 
 ## 记忆与成长
 
-- 反馈日志：`memory/journal.jsonl`，91 条记录，其中 7 条带真实用户反馈
+- 反馈日志：`memory/journal.jsonl`，92 条记录，其中 7 条带真实用户反馈
 - 用户画像：`memory/profile.md`（50 行）；规则只在同一偏好出现 ≥2 次后晋升
 - 历史：`CHANGELOG.md`（每轮一行摘要）；取源口径：`SOURCES.md`
 - 成长协议：一进一出（新增 N 字符必须删掉 N 字符）、`SKILL.md` ≤ 500 行、单份资产 ≤ 1,200 行、

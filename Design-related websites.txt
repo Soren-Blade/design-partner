@@ -862,3 +862,9 @@
 - https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization | v88 一手源（2026-12-06 HTTP 200，.md 全文）：permission/role 定义、owner 不少于 2 人、custom roles、outside collaborator → §2.2/§3
 - https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/maintaining-ownership-continuity-for-your-organization | v88 一手源（2026-12-06 HTTP 200）：单 owner 风险、不能改自己角色、批量 Change role → §4.1
 - 取源限制（v88）：Google Cloud IAM 两页 fetch failed，未引用。管理台类页面多为 console 登录墙，后续要补源优先找文档站而非产品页。
+
+## 版本历史与恢复（v89 加入，2026-12-06）
+- https://help.figma.com/hc/en-us/articles/360038006754-View-a-file-s-version-history | v89 一手源（2026-12-06 HTTP 200）：30 分钟 checkpoint、Drafts/Starter 30 天、edit 权限、恢复双 checkpoint、分享版本限制 → references/version-history-recovery.md §2/§4/§5
+- https://help.figma.com/hc/en-us/articles/360040328553-What-can-I-do-offline-in-Figma | v89 一手源（2026-12-06 HTTP 200）：IndexedDB、30/7 天、离线不可看历史、同步前后 checkpoint、冲突 Review → §6
+- https://developer.apple.com/design/human-interface-guidelines/undo-and-redo | v89 一手源（2026-12-06 HTTP 200）：多次撤销、展示结果、Undo+一两个词、Cmd-Z → §7
+- 取源限制（v89）：Google Drive 版本页 fetch failed，天数/版本数未验证，不引用。

@@ -5,6 +5,20 @@
 
 ---
 
+## v89 · 2026-12-06（版本历史与恢复：先决定回到哪一刻，再谈面板）
+
+**一句话**：新增 `references/version-history-recovery.md`（3,265 字符 / 76 行）：§0 三问、§1 自动保存≠版本历史、§2 记录点与保留期、§3 列表四问、§4 恢复语义、§5 权限与删除、§6 离线与跨设备、§7 撤销/版本/回退三尺度、§8 反例与自检、出处。此前全库只有 `bulk-operations.md §5`「撤销优先于确认」与 `feedback-states.md §8.3`「保存状态」，**没有「版本历史该不该做、恢复一次到底发生什么」的判据**。队列 #5 仍缺跨日期第 2 条证据、#11/#12 已裁决，本轮自选主题，未自造用户反馈。
+
+**一进一出**：新增 3,265 + SKILL 95（版本行、§4.4 路由行、描述触发词）；删 `knowledge-map.md` 21 条「判学会了」复述 −3,443（每条支线已有 2–5 个 `- [ ]` 勾选自测，删的是「三条裁决—判学会了—勾选项」三套说法里的中间复述）。正文库净 **−83** 字符，SKILL 292 行 / 14,449 字符。audit PASS 38 / WARN 0 / FAIL 0；README 10,702 字符 / 156 行；mindmap 75 文件 / 2559 章节。
+
+**本轮被推翻的旧判断**：①「自动保存做好，用户就不会丢东西」不成立——Figma 每 30 分钟一个 checkpoint、Drafts/Starter 只留 30 天、浏览器离线副本 30/7 天，所谓「不丢」只是窗口内的承诺；不可逆内容决策（批量替换/导入覆盖/发布/权限变更）必须由显式历史兜底。②「恢复=把旧内容写回去」不成立——Figma 恢复会在历史里新增两个 checkpoint（恢复前的当前版本 + 被恢复版本），且删除「版本信息」不可逆却不删文件内容：恢复是生成新版本，删除记录与删除文件不能共用一个动词。
+
+**门禁**：`dp_search "版本历史 恢复 自动保存 checkpoint" -n 3` 首条命中新资产 §1（246.6），二三名 feedback-states §8.3 / design-system-docs §10.2；`audit.py` PASS 38 / FAIL 0（A3 因 README 旧版先 FAIL，重建后通过）；`build_readme.py` + `--check` 新鲜；`mindmap.py` 资产新增后重建（75 文件 / 2559 章节）。**时间预算**：本轮约 15 分钟，在 45 分钟内。未做：Google Drive 版本页 fetch failed（TypeError），其天数/版本数未验证、未引用；未做真实产品版本面板走查（登录墙，未验证）。下一步：`version-history-recovery.md` 与 `offline-sync-ux.md §4–§5` 的写队列联动可补实测；A2 已覆盖新资产 §N 引用。
+
+**取源**：Figma《View a file's version history》《What can I do offline in Figma》、Apple HIG《Undo and redo》（2026-12-06 HTTP 200；HIG 走 `.md` 端点）。全部记入 `SOURCES.md` 与 `Design-related websites.txt`（2026-12-06 加入）。
+
+**发布**：同步 `~/.agents/skills/design-partner` 与 `~/.workbuddy-ai/skills/design-partner`，git 提交并推送 GitHub。
+
 ## v88 · 2026-12-06（权限与角色管理：先算清有效权限，再谈角色）
 
 **一句话**：新增 `references/permissions-roles-ui.md`（5,597 字符 / 136 行：§0 三问、§1 RBAC 何时不够的四个征兆、§2 有效权限与两视图、§3 授予四元组含期限、§4 危险变更四道闸、§5 403/404 分工、§6 审计复核、§7 反例与自检、§8 出处）。此前全库只有 `realtime-collaboration.md §9`（Figma 文件级分享）与 `auth-account-ux.md:76` 一个指针，**没有任何「管理台」判据**——「角色编辑器」「最后管理员」「特权人数」整片空白。队列 #5「画像 0→1」仍缺跨日期第 2 条证据、#11/#12 已裁决，本轮自选主题，未自造用户反馈；`dp_search "权限 角色 成员 有效权限 管理员"` 首条命中新资产 §2.1（142.8），确认缺口在管理台而非分享。

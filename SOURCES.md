@@ -118,3 +118,10 @@
 - [GitHub Docs — Maintaining ownership continuity](https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/maintaining-ownership-continuity-for-your-organization)（2026-12-06 HTTP 200）：仅一个 owner 时组织项目可能不可访问、建议**至少 2 人**；**"You can't change your own role"**；成员多选 → "X members selected…" → Change role 批量改角色 → §4.1、§4.4
 - Figma 文件级权限（内部既有一手源，2026-11 入库）：文件/文件夹各有 audience access、团队级设置不下传、can view 可复制导出、权限 + 席位两道门 → 见 `references/realtime-collaboration.md` §9.1 与 `references/permissions-roles-ui.md` §2.2
 - 取源限制（v88）：Google Cloud IAM（`/iam/docs/using-iam-securely`、`best-practices-for-using-policies`）两次 fetch failed，本轮**不引用**其任何表述；"角色数超过岗位数即需 ABAC"一类阈值属跨产品归纳，资产内标「判据」而非规范；"特权授予 <10" 的计数口径以 Entra 页面为准，未在自有产品实测。
+
+## 版本历史与恢复（v89 加入，2026-12-06）
+
+- [Figma Help — View a file's version history](https://help.figma.com/hc/en-us/articles/360038006754-View-a-file-s-version-history)（2026-12-06 HTTP 200）：每 30 分钟一个 checkpoint；Drafts/Starter 30 天、付费全量；创建/命名/删除/恢复需 edit 权限；标题 >25 字符截断、描述 <140 字符；恢复非破坏、新增两个 checkpoint；删除版本信息不可逆但不删文件内容；分享版本需 can edit 且版本链接内不可复制导出 → `references/version-history-recovery.md` §2/§4/§5
+- [Figma Help — What can I do offline in Figma](https://help.figma.com/hc/en-us/articles/360040328553-What-can-I-do-offline-in-Figma)（2026-12-06 HTTP 200）：离线改动存浏览器 IndexedDB、不跨设备；Chrome/Firefox/Edge/Opera 30 天、Safari 7 天；离线不可看版本历史；同步前后各一 checkpoint；冲突通知引导 Review；autosave 非完整离线模式 → §2/§6
+- [Apple HIG — Undo and redo](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo)（2026-12-06 HTTP 200，`.md` 端点取全文）：可多次撤销、不加不必要上限；必须展示撤销结果；菜单标题「Undo + 一两个词」；macOS Edit 菜单 + Cmd-Z/Shift-Cmd-Z → §7
+- 取源限制（v89）：Google Drive《查看活动记录和文件版本》（support.google.com/drive/answer/2409045）fetch failed（TypeError），其版本数/保留天数**未验证、未引用**；产品内版本面板未做登录走查（登录墙，未验证）。

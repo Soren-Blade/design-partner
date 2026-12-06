@@ -854,3 +854,11 @@
 - https://developer.apple.com/design/human-interface-guidelines/designing-for-ios.md | v87 对照源（2026-12-06 HTTP 200）：移动端控件更少、放中部/底部 → §5
 - https://learn.microsoft.com/en-us/windows/apps/design/basics/titlebar-design | v87 一手源（Last updated 2024-07-31，2026-12-06 HTTP 200）：32/48px、图标 16×16 距边 16px、标题距图标 16px、双击最大化、caption 五态 → §5
 - 取源限制（v87）：Apple 普通 HTML 为 SPA 只回标题，须用 `.md` 端点；Android 设计站 404/受限，本轮不写 Android。
+
+## 权限与角色管理（v88 加入，2026-12-06）
+
+- https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices | v88 一手源（2026-12-06 HTTP 200，Last updated 2026-06-01）：最小权限三要素、Global Admin <5 告警、特权授予 <10 警告、2 个 break-glass、PIM、access reviews → references/permissions-roles-ui.md §3/§4/§6
+- https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html | v88 一手源（2026-12-06 HTTP 200）：deny by default、每请求校验、ABAC/ReBAC 优于 RBAC、角色爆炸、客户端校验只作体验 → §1/§4/§5
+- https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization | v88 一手源（2026-12-06 HTTP 200，.md 全文）：permission/role 定义、owner 不少于 2 人、custom roles、outside collaborator → §2.2/§3
+- https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/maintaining-ownership-continuity-for-your-organization | v88 一手源（2026-12-06 HTTP 200）：单 owner 风险、不能改自己角色、批量 Change role → §4.1
+- 取源限制（v88）：Google Cloud IAM 两页 fetch failed，未引用。管理台类页面多为 console 登录墙，后续要补源优先找文档站而非产品页。

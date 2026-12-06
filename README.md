@@ -3,7 +3,7 @@
 **把模糊的想法，变成有品味、可执行的设计决策。** 它不是一本规范手册，而是一条判断流程：
 先问清约束，再并置三个方向，然后带着代价选一个，最后用证据自检。
 
-`当前版本 v87` · 本页由 `scripts/build_readme.py` 生成于 2026-12-06 · 生成器与 `CHANGELOG.md` 同源
+`当前版本 v88` · 本页由 `scripts/build_readme.py` 生成于 2026-12-06 · 生成器与 `CHANGELOG.md` 同源
 
 ---
 
@@ -40,7 +40,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
     自检：5 秒内能否说出「这是监控」？缩小到 320px 后主按钮还在首屏？暗色下状态色对比度过 4.5:1？
 ```
 
-## 资产一览（71 份，按需读）
+## 资产一览（72 份，按需读）
 
 | 组 | 资产 | 行 | 节 |
 |---|---|---:|---:|
@@ -81,7 +81,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 界面与交互 | [`onboarding-first-run.md`](references/onboarding-first-run.md) · -*- coding: utf-8 -*- | 885 | 25 |
 | 界面与交互 | [`sound-haptics-feedback.md`](references/sound-haptics-feedback.md) · 声音与触觉反馈：把「要不要响一下 / 震一下」判成通道、时长与强度 | 775 | 16 |
 | 界面与交互 | [`conversational-generative-ui.md`](references/conversational-generative-ui.md) · 对话式与生成式界面：流式输出、混合界面与可纠错契约 | 743 | 26 |
-| 界面与交互 | [`realtime-collaboration.md`](references/realtime-collaboration.md) · 实时协作与多人编辑（Real-time Collaboration & Presence） | 757 | 22 |
+| 界面与交互 | [`realtime-collaboration.md`](references/realtime-collaboration.md) · 实时协作与多人编辑（Real-time Collaboration & Presence） | 745 | 22 |
 | 界面与交互 | [`offline-sync-ux.md`](references/offline-sync-ux.md) · 离线与同步 UX：把「网络不可靠」变成可判断的承诺 | 216 | 11 |
 | 界面与交互 | [`map-location-ui.md`](references/map-location-ui.md) · 地图与位置界面 | 62 | 9 |
 | 界面与交互 | [`video-player-captions.md`](references/video-player-captions.md) · 视频播放器与字幕（Video Player UX & Captions / Subtitles / WebVTT） | 586 | 14 |
@@ -102,7 +102,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 合规与工具链 | [`ai-design-toolchain.md`](references/ai-design-toolchain.md) · AI / 生成式设计工具链：工作流、提示词、质量验收与合规边界 | 778 | 32 |
 | 合规与工具链 | [`design-system-docs.md`](references/design-system-docs.md) · Changelog | 933 | 37 |
 | 合规与工具链 | [`component-libraries.md`](references/component-libraries.md) · 组件库与设计 GitHub 地图 — Component Libraries | 38 | 3 |
-| 索引与资源 | [`knowledge-map.md`](references/knowledge-map.md) · 设计能力知识路线图 — Knowledge Map（L0→L4） | 820 | 9 |
+| 索引与资源 | [`knowledge-map.md`](references/knowledge-map.md) · 设计能力知识路线图 — Knowledge Map（L0→L4） | 691 | 9 |
 | 索引与资源 | [`patterns.md`](references/patterns.md) · 元素设计模式图鉴 — Patterns（深度蒸馏） | 134 | 14 |
 | 索引与资源 | [`portfolios.md`](references/portfolios.md) · 作品集 — Portfolios | 23 | 4 |
 | 索引与资源 | [`resources.md`](references/resources.md) · 设计资源 — Resources | 40 | 6 |
@@ -113,12 +113,13 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 未归组（请补 GROUPS） | [`date-time-input.md`](references/date-time-input.md) · 日期与时间输入：先判请求类型，再定控件、格式与时区 | 87 | 9 |
 | 未归组（请补 GROUPS） | [`desktop-app-design.md`](references/desktop-app-design.md) · 桌面端应用：窗口、命令与密度 | 64 | 7 |
 | 未归组（请补 GROUPS） | [`motion-orchestration.md`](references/motion-orchestration.md) · 动效进阶 — 编排、状态机与共享元素转场（深度蒸馏） | 1046 | 20 |
+| 未归组（请补 GROUPS） | [`permissions-roles-ui.md`](references/permissions-roles-ui.md) · 权限与角色管理界面：模型选型、有效权限、危险变更 | 137 | 8 |
 | 未归组（请补 GROUPS） | [`print-export.md`](references/print-export.md) · 打印与导出（Print & PDF Export）：纸张、分页、去色可读、页眉页脚 | 195 | 10 |
 | 未归组（请补 GROUPS） | [`settings-preferences.md`](references/settings-preferences.md) · 设置与偏好 — Settings & Preferences | 89 | 8 |
 
 ## 记忆与成长
 
-- 反馈日志：`memory/journal.jsonl`，90 条记录，其中 7 条带真实用户反馈
+- 反馈日志：`memory/journal.jsonl`，91 条记录，其中 7 条带真实用户反馈
 - 用户画像：`memory/profile.md`（50 行）；规则只在同一偏好出现 ≥2 次后晋升
 - 历史：`CHANGELOG.md`（每轮一行摘要）；取源口径：`SOURCES.md`
 - 成长协议：一进一出（新增 N 字符必须删掉 N 字符）、`SKILL.md` ≤ 500 行、单份资产 ≤ 1,200 行、

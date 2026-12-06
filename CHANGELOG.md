@@ -5,6 +5,20 @@
 
 ---
 
+## v88 · 2026-12-06（权限与角色管理：先算清有效权限，再谈角色）
+
+**一句话**：新增 `references/permissions-roles-ui.md`（5,597 字符 / 136 行：§0 三问、§1 RBAC 何时不够的四个征兆、§2 有效权限与两视图、§3 授予四元组含期限、§4 危险变更四道闸、§5 403/404 分工、§6 审计复核、§7 反例与自检、§8 出处）。此前全库只有 `realtime-collaboration.md §9`（Figma 文件级分享）与 `auth-account-ux.md:76` 一个指针，**没有任何「管理台」判据**——「角色编辑器」「最后管理员」「特权人数」整片空白。队列 #5「画像 0→1」仍缺跨日期第 2 条证据、#11/#12 已裁决，本轮自选主题，未自造用户反馈；`dp_search "权限 角色 成员 有效权限 管理员"` 首条命中新资产 §2.1（142.8），确认缺口在管理台而非分享。
+
+**一进一出**：新增 5,597；删/合并 `knowledge-map.md` −8,134（集中自测 128 条 → 每条支线末尾就地自测，标题计数由 192 改为实测 64，保留 L0–L4 晋级产出表）+ `realtime-collaboration.md` −465（§9.1 角色矩阵与 §9.2 继承陷阱压进新资产 §2.2 并留指针）；SKILL 反降 58 字符（291 行 / 14,354 字符）。正文库净 **−3,060** 字符。audit PASS 38 / WARN 0 / FAIL 0，README 10,573 字符 / 155 行，mindmap 74 文件 / 2549 章节。
+
+**本轮被推翻的旧判断**：「角色是一把刻度尺，管理员只要给到对的档位就行」——GitHub 的角色谱系是**按职责切块而非按等级排序**（billing manager 只管账单、security manager 只读安全告警、GitHub App manager 只管 App 注册设置不含安装），所以窄角色比"半个管理员"安全，"给个 admin 省事"是最贵的省事。第二条：「权限列表显示最终角色就够了」——Figma 每个文件/文件夹各有 audience access，只显示最终角色时没人能回答"改哪里才能收回"，必须显示四类来源。第三条：「先上线再收紧权限」——OWASP 明确"给人加权限比收权限容易"，权限一旦发出，回收会撞业务中断与用户抵触，所以期限字段不是锦上添花，是唯一能自动回收的机制（Entra PIM 到期自动移除）。
+
+**门禁**：`dp_search` 命中新资产首条（142.8，二三名 realtime §9 / onboarding §55）；`audit.py` PASS 38 / FAIL 0；`build_readme.py` + `--check` 新鲜；`mindmap.py` 在资产新增后重建（74 文件）。**时间预算**：本轮约 38 分钟，在 45 分钟内。未做：Google Cloud IAM 两页 fetch failed（`/iam/docs/using-iam-securely`、`best-practices-for-using-policies`），故不引用其任何表述；未做管理台真实产品走查截图（登录墙，未验证）。下一步：`audit.py` 的 A7 重复句检测可加"跨资产角色矩阵"专项；`permissions-roles-ui.md` 与 `bulk-operations.md`（批量改角色 = 批量操作的一个实例）互引待下一轮。
+
+**取源**：Entra roles best practices（Last updated 2026-06-01，2026-12-06 HTTP 200）+ OWASP Authorization Cheat Sheet + GitHub `roles-in-an-organization`（`.md` 端点全文）+ `maintaining-ownership-continuity-for-your-organization`；Figma 部分沿用既有一手源。全部记入 SOURCES.md 与 `Design-related websites.txt`（2026-12-06 加入）。
+
+**发布**：同步 `~/.agents/skills/design-partner` 与 `~/.workbuddy-ai/skills/design-partner`，git 提交并推送 GitHub。
+
 ## v87 · 2026-12-06（桌面端应用：先证明必须做，再谈窗口与命令）
 
 **一句话**：新增 `references/desktop-app-design.md`（2,595 字符 / 62 行：§0 三问与代价、§1 窗口可操作位、§2 菜单是命令全集、§3 桌面密度与输入精度、§4 文件与多任务、§5 Windows/macOS 惯例、§6 自检）。此前全库没有「桌面端/窗口/标题栏/菜单栏」路由，只有 `keyboard-shortcuts-command-palette.md §9` 提了一句 desktop 版 VS Code——这是「多端/设备矩阵」旁最近的真空。队列 #5 仍缺跨日期第 2 条证据、#11/#12 已裁决，本轮自选主题，未自造用户反馈。

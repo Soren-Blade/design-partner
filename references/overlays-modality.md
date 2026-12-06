@@ -442,11 +442,11 @@ Accessibility 页逐字：*"Adheres to the Dialog WAI-ARIA design pattern."*；�
 
 ### 16.3 Material 3 / Open UI（口径限制）
 
-M3 `components/dialogs/overview` 与 `components/bottom-sheets/overview` 本轮均返回 200，但内容为 JS 动态渲染，未取得可逐字核验的尺寸 / 时长 / 行为数值，**因此本文件不引用任何 M3 精确数值**（见 §22 取源限制）。Open UI 是 Popover API 提案来源（`openui/open-ui` API 实测 4,540★ / NOASSERTION / 2026-11-10），但规范条文一律以 WHATWG HTML + MDN 为准，不以提案文档为准。
+M3 `components/dialogs/overview` 与 `components/bottom-sheets/overview` 本轮均返回 200，但为 JS 动态渲染，未取得可逐字核验的尺寸/时长/行为数值，**本文件不引用任何 M3 精确数值**（见 §22 取源限制）。Open UI 是 Popover API 提案来源（`openui/open-ui`，NOASSERTION），但规范条文以 WHATWG HTML + MDN 为准。
 
-### 16.4 库选型（不按 ★ 选库）
+### 16.4 库选型
 
-候选：`radix-ui/primitives`（MIT）、`adobe/react-spectrum`（Apache-2.0）、`tailwindlabs/headlessui`、`ariakit/ariakit`、`KittyGiraudel/a11y-dialog`、`focus-trap/focus-trap`、`floating-ui/floating-ui`（定位）、`reactjs/react-modal`。选型看：是否原生 `dialog`/popover 语义、焦点陷阱是否可组合、是否 archived、LICENSE 原文。`NOASSERTION`/未检出 SPDX ≠ 无许可，采用前逐字核验。★ 与 pushed_at 是快照，不作长期事实，也不作质量证据。
+候选见上游库清单（`radix-ui/primitives` MIT、`adobe/react-spectrum` Apache-2.0、`tailwindlabs/headlessui`、`ariakit/ariakit`、`KittyGiraudel/a11y-dialog`、`focus-trap/focus-trap`、`floating-ui/floating-ui` 定位、`reactjs/react-modal`）。选型看：是否原生 `dialog`/popover 语义、焦点陷阱是否可组合、是否 archived、LICENSE 原文；`NOASSERTION`/未检出 SPDX ≠ 无许可，采用前逐字核验。pushed_at 与 star 是快照，不作长期事实与质量证据。
 
 ---
 

@@ -349,7 +349,7 @@ DESIGN.md 里的色值/字号/间距必须与 `design-tokens.md` 的三层架构
 
 ## 11. AI 味验收：AI Slop Test 与 8 维 DO/DON'T
 
-来源：`impeccable`（基于 Anthropic frontend-design 技能，Apache-2.0，仓库 `pbakaus/impeccable` 实测 **104380★ / Apache-2.0 / 2026-11-05**）。
+来源：`impeccable`（基于 Anthropic frontend-design 技能，Apache-2.0，仓库 `pbakaus/impeccable`）。
 
 ### 11.1 一句话测试
 

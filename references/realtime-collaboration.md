@@ -751,19 +751,6 @@ print("19.4 PASS", sorted(CAPS["commenter"]))
 - Figma Help, *Guide to comments*：https://help.figma.com/hc/en-us/articles/360039825314-Comments-in-Figma
 - NN/g, *Response Times: The 3 Important Limits*（Jakob Nielsen，1993-01-01）：https://www.nngroup.com/articles/response-times-3-important-limits/
 
-**GitHub API 实测（2026-11-16，stars / license / pushed_at / 默认分支）**
-
-| 仓库 | ★ | License | pushed |
-|---|---:|---|---|
-| yjs/yjs | 23,072 | NOASSERTION | 2026-11-14（main） |
-| automerge/automerge | 6,741 | MIT | 2026-11-16 |
-| automerge/automerge-repo | 718 | MIT | 2026-11-16 |
-| liveblocks/liveblocks | 4,772 | NOASSERTION | 2026-11-16 |
-| tldraw/tldraw | 51,434 | NOASSERTION | 2026-11-16 |
-| excalidraw/excalidraw | 135,784 | MIT | 2026-11-16（master） |
-| partykit/partykit | 5,750 | MIT | 2026-10-09 |
-| yjs/y-websocket | 715 | MIT | 2026-10-28（master） |
-| yjs/y-protocols | 165 | MIT | 2026-05-05（master） |
-| microsoft/FluidFramework | 4,949 | MIT | 2026-11-16 |
+**许可事实（2026-11-16；不记 star）**：Automerge（含 repo）/ Excalidraw / partykit / y-websocket / y-protocols / FluidFramework 均 MIT；`yjs/yjs`、`liveblocks`、`tldraw` 为 `NOASSERTION`，商用前查 LICENSE 原文。
 
 **一句话选型**：图形/白板优先看 tldraw 与 Liveblocks；文本/离线优先看 Yjs 与 Automerge；协议层自建看 y-websocket / y-protocols / partykit；企业级结构化协作可参考 FluidFramework。

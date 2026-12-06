@@ -663,7 +663,7 @@ ASVS 6.4.3 的要求：重置流程不得成为绕过 MFA 的后门。做法：�
 7. NN/g `website-account-creation/` 返回 404（文章不存在）；`login-walls/` 抓取失败。
 8. NN/g 2009 与 2015/2017 对「默认明文」结论相反，本资产按时间序标注代际差，取 2017 之后的做法。
 9. W3C WebAuthn L3 用 `w3.org/TR/webauthn-3/` 全文离线核对（2.7 MB HTML → 597 KB 文本），关键段落逐行取证。
-10. `simplewebauthn/simplewebauthn` 在 GitHub API 返回 404，真实仓库为 `MasterKale/SimpleWebAuthn`（2,393★ / MIT）。
+10. `simplewebauthn/simplewebauthn` 在 GitHub API 返回 404，真实仓库为 `MasterKale/SimpleWebAuthn`（MIT）。
 11. 浏览器对 `getClientCapabilities()` 的支持始于 2025 年（Chrome 133 / Safari 17.4 / Firefox 135），旧浏览器必须走 `isUserVerifyingPlatformAuthenticatorAvailable()` 兜底。
 12. 通过第三方翻译或二手博客得到的「NIST 要求 8 位」多为 63B-3 口径，本资产以 63B-4 为准并在 §4 标注差异。
 13. 推送确认的「数字匹配」为行业实践（Microsoft Authenticator 等），本资产不给具体超时数值。

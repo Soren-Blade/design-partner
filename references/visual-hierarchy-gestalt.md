@@ -656,7 +656,7 @@ if __name__ == "__main__":
 - Wikipedia：`Cognitive_load`（Sweller 1988 与三分）、`Hick's_law`（通式与 `+1`）、`Fitts's_law`（三种形式与 `W` 定义）、`Serial_position_effect`、`Von_Restorff_effect`、`Feature_integration_theory`（Treisman & Gelade 1980 与 18% / 23%）。
 - 中文侧（**仅搜索结果级、未逐字核验，故未作为本文件任何数值/引文的依据**）：`uisdc.com/gestalt-principle`、`uisdc.com/7-visual-principles-of-gestalt`、`zhuanlan.zhihu.com/p/337506743`、`hxsd.com/information/8071/`、`woshipm.com/open/5978930.html`。
 
-**GitHub API 实测**（本轮 `GET /repos/{owner}/{repo}`，无鉴权公开端点；star / license 为实测值）：`pinterest/gestalt` **4,384★ / Apache-2.0**（设计系统名即取自格式塔）、`primer/primitives` **417★ / MIT**、`radix-ui/themes` **8,825★ / MIT**、`mui/material-ui` **99,301★ / MIT**、`tailwindlabs/tailwindcss` **98,646★ / MIT**。
+**GitHub API 实测**（本轮 `GET /repos/{owner}/{repo}`，只记许可，不记 star）：`pinterest/gestalt` Apache-2.0（设计系统名即取自格式塔）、`primer/primitives` MIT、`radix-ui/themes` MIT、`mui/material-ui` MIT、`tailwindlabs/tailwindcss` MIT。
 
 **取源限制（不臆造、不外推）**：
 

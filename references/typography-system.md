@@ -226,7 +226,7 @@ FOUT 的 CLS 根因不是「换字体」，是**两款字体的度量不同**；
 - **`font-size-adjust`**：公式 `u = (m / m′) s`（`s` 为指定字号、`m` 为首选字体的度量、`m′` 为实际字体的度量、`u` 为调整后字号）；支持 `ex-height` / `cap-height` / `ch-width` / `ic-width` / `ic-height` / `from-font`。用途是让 **fallback 字体保持与首选字体相同的 x-height**，避免换字体时小字突然变小/变大。
 - **两者区别**：`size-adjust` 在 `@font-face` 里、作用于被定义的自定义字体；`font-size-adjust` 在元素上、作用于**任何**实际渲染字体的字号计算。常见组合是 `size-adjust` 调自定义字体 + `font-size-adjust` 保 x-height。
 - **可验收做法**：在同一段测试文字上分别渲染「仅 fallback」与「自定义字体」，用 `getBoundingClientRect()` 量行盒高度与文本宽度，反复调 `size-adjust` 直到差值接近 0；CLS 用 `PerformanceObserver` 的 `layout-shift` 条目实测，**不要凭目测宣布通过**。
-- **注意**：`size-adjust` 只调度量不调字面造型，x-height 差异大的两款字体仍可能有视觉跳变；必要时换一款与品牌字体度量接近的 fallback（见 `system-fonts/modern-font-stacks`，CC0-1.0，GitHub API 实测 3540★）。
+- **注意**：`size-adjust` 只调度量不调字面造型，x-height 差异大的两款字体仍可能有视觉跳变；必要时换一款与品牌字体度量接近的 fallback（见 `system-fonts/modern-font-stacks`，CC0-1.0）。
 
 ---
 

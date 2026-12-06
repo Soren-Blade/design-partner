@@ -316,7 +316,7 @@ Safari/WebKit 的额外纪律（原文）：*"Websites should assume any use of 
 | 文化/场景风险 | 低（无现实联想） | 高（拟声可能不雅、可能引起误解） |
 | 适用 | 高频、同类事件、需要「品牌感」 | 低频、强隐喻、游戏 |
 
-**生态现实（GitHub API 实测）**：搜索 `earcon` 全站只有 **38** 个仓库，最大的 UI 用途库是 `smolgroot/earcons`（7★，MIT，纯 Web Audio、不带音频文件）——**没有成熟的 earcon 库可用，只有原语**。搜索 `"web audio"` 共 11,187 个仓库，前 10 全是音乐制作/播放/录音/DSP，没有一个是 UI 反馈库。真正可用的通用播放层是 `howler.js`（25,444★ MIT）、React 侧 `use-sound`（3,163★ MIT）。
+**生态现实（2026-11-14 实测）**：`earcon` 全站仅 38 个仓库，唯一对靶的 UI earcon 库 `smolgroot/earcons`（MIT，纯 Web Audio、不带音频文件）极小——**没有成熟库可用，只有原语**；`"web audio"` 11,187 个仓库前 10 全是音乐/DSP。可用播放层 `howler.js`（MIT）、React 侧 `use-sound`（MIT）；振动看 `web-haptics` 与 `expo-haptics`（均 MIT）。
 
 **裁决**：一套 UI 声音**最多 3–5 个 earcon**（成功 / 失败 / 提醒 / 切换），超出就退化成噪音；不要指望现成音库，音高与节奏必须自己定义并写进规范。
 
@@ -722,20 +722,7 @@ if __name__ == "__main__":
 | 连续事件节流 300 ms | 批量操作只响一次 | 防噪音 |
 | 有语音时音效低 20 dB | 与 1.4.7 对齐 | WCAG 1.4.7 |
 
-### 12.3 生态实测（GitHub API，2026-11-14 快照）
-
-| 仓库 | ★ | 许可 | 用途 |
-|---|---|---|---|
-| `goldfire/howler.js` | 25,444 | MIT | Web 音频播放层 |
-| `Tonejs/Tone.js` | 14,901 | MIT | Web Audio 框架（偏音乐） |
-| `joshwcomeau/use-sound` | 3,163 | MIT | React UI 音效 hook |
-| `lochie/web-haptics` | 2,848 | MIT | 移动 Web 振动模式 |
-| `expo/expo` | 53,532 | MIT | `expo-haptics` 跨端触觉 |
-| `WebAudio/web-audio-api` | 1,138 | 未声明 | Web Audio 规范仓 |
-| `w3c/vibration` | 20 | 未声明 | Vibration 规范仓 |
-| `smolgroot/earcons` | 7 | MIT | 唯一对靶的 earcon 库（极小） |
-
-搜索实测：`earcon` 全站 38 个仓库；`"web audio"` 11,187 个仓库但前 10 全是音乐/DSP，**没有 UI 反馈库**。
+### 12.3 生态实测 → 见 §12.2 前「生态现实」段
 
 ---
 

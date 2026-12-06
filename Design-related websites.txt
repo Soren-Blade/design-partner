@@ -845,3 +845,12 @@
 - https://shopify.dev/docs/apps/build/app-home/migrate-from-polaris-react/select-all-actions | v86 一手源（2026-12-05 HTTP 200，.md 全文）：page/loaded/query 三档全选范围、query+excludedIds 状态、失败保留选择、确认文案写数量 → references/bulk-operations.md §2–§4
 - https://design-patterns.service.justice.gov.uk/patterns/confirm-an-action/ | v86 一手源（2026-12-05 HTTP 200）：确认三条件、同一动作在不同服务可能不需确认 → §5
 - https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines | v86 页面 JS 渲染（2026-12-05）：只取到工具栏，批量条与禁用行内单操作仅搜索摘要、未逐字核验 → §3
+
+## 桌面端（v87 加入，2026-12-06）
+
+- https://developer.apple.com/design/human-interface-guidelines/the-menu-bar.md | v87 一手源（2026-12-06 HTTP 200，.md 全文）：菜单顺序、同组稳定、置灰不隐藏、Duplicate 优先、Window/Help 菜单规则 → references/desktop-app-design.md §2
+- https://developer.apple.com/design/human-interface-guidelines/context-menus.md | v87 一手源（2026-12-06 HTTP 200）：右键是加速入口、主界面也要有、隐藏不可用项、子菜单 ≤1 层 → §2
+- https://developer.apple.com/design/human-interface-guidelines/designing-for-macos.md | v87 一手源（2026-12-06 HTTP 200）：大屏更高密度少嵌套、窗口生命周期、保持控件尺寸与密度 → §3/§5
+- https://developer.apple.com/design/human-interface-guidelines/designing-for-ios.md | v87 对照源（2026-12-06 HTTP 200）：移动端控件更少、放中部/底部 → §5
+- https://learn.microsoft.com/en-us/windows/apps/design/basics/titlebar-design | v87 一手源（Last updated 2024-07-31，2026-12-06 HTTP 200）：32/48px、图标 16×16 距边 16px、标题距图标 16px、双击最大化、caption 五态 → §5
+- 取源限制（v87）：Apple 普通 HTML 为 SPA 只回标题，须用 `.md` 端点；Android 设计站 404/受限，本轮不写 Android。

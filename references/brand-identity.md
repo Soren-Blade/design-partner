@@ -1,4 +1,4 @@
-﻿# 品牌视觉与 Logo 逻辑（Brand Identity）
+# 品牌视觉与 Logo 逻辑（Brand Identity）
 
 > 快照 2026-11-01。所有数值取自官方规范原文 / 源码 / GitHub API 实测，出处见 §21。
 > 本文件解决一件事：**从"三个形容词"走到"一套能交付、能验收、能注册的视觉识别"**，而不是给你一堆 logo 灵感图。
@@ -548,7 +548,7 @@ Material 参考实现（`scheme.ts`）里亮/暗主题的角色取值，是**现
 | 3D / 插画 | 是否允许修改、是否允许用于商标 |
 
 **开源图标库的实测许可（2026-11-01 GitHub API）**：
-simple-icons `CC0-1.0`（26115★）｜gilbarbara/logos `CC0-1.0`（6847★）｜SuperTinyIcons `NOASSERTION`（15405★，需逐个看）｜material-design-icons `Apache-2.0`（54202★）｜tabler-icons `MIT`（22516★）｜lucide `NOASSERTION`（25434★，GitHub 标为 "Other"，须读 LICENSE 原文）｜heroicons `MIT`（23894★）｜octicons `MIT`（8774★）｜fluentui-system-icons `MIT`（10929★）｜remixicon `NOASSERTION`（8442★）｜lobe-icons `MIT`（2662★）｜dashboard-icons `Apache-2.0`（8981★）。
+simple-icons `CC0-1.0`｜gilbarbara/logos `CC0-1.0`｜SuperTinyIcons `NOASSERTION`（需逐个看）｜material-design-icons `Apache-2.0`｜tabler-icons `MIT`｜lucide `NOASSERTION`（GitHub 标为 "Other"，须读 LICENSE 原文）｜heroicons `MIT`｜octicons `MIT`｜fluentui-system-icons `MIT`｜remixicon `NOASSERTION`｜lobe-icons `MIT`｜dashboard-icons `Apache-2.0`。
 
 > `NOASSERTION` 不代表不能商用，只代表 GitHub 无法自动识别为标准 SPDX 许可——**必须点进 LICENSE 原文读**。
 

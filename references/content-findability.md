@@ -384,7 +384,7 @@ Digital.gov《Plain language guide series》（内容改编自 PlainLanguage.gov
 > *"Not only is plain language more efficient and effective. It is also the law."*
 > *"The Plain Writing Act of 2010 established the requirement that content for the public is written for its specific audience."*
 
-**四份指南的分工**（官方小节名）：`Principles of plain language`（原则与受众、法案）→ `Writing for understanding`（怎么写）→ `Design for understanding`（**内容设计如何支撑简明语言**）→ `Test for understanding`（怎么测）。第三份是本文件与 `ux-writing.md` 的交界：**简明语言不只是改词，还包括标题、列表、表格、留白的编排**。Digital.gov 注明 *"This content is adapted from PlainLanguage.gov"*，原文归档于 `gsa/plainlanguage.gov` 仓库（本轮 GitHub API 实测 **228★ / NOASSERTION / archived=true / pushed 2025-09-23**，归档不等于失效）。
+**四份指南的分工**（官方小节名）：`Principles of plain language`（原则与受众、法案）→ `Writing for understanding`（怎么写）→ `Design for understanding`（**内容设计如何支撑简明语言**）→ `Test for understanding`（怎么测）。第三份是本文件与 `ux-writing.md` 的交界：**简明语言不只是改词，还包括标题、列表、表格、留白的编排**。Digital.gov 注明 *"This content is adapted from PlainLanguage.gov"*，原文归档于 `gsa/plainlanguage.gov` 仓库（NOASSERTION，archived=true / pushed 2025-09-23，归档不等于失效）。
 
 **与 §11 的合并动作清单**（NN/g 六种手法 + W3C 3.1.5 + 官方四指南）：结论前置（倒金字塔）、一段一意、描述性小标题（不玩梗）、列表化、字数减半、去 marketese、专业术语首次出现给释义（= 3.1.5 的 `supplemental content`）、为长文提供摘要或图示（G86 / G103）、RTL 与多语言各验一遍。**「写得清楚」在美国联邦机构是法定义务，在一般产品是设计质量，两者别混为一谈。**
 

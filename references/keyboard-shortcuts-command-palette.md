@@ -634,8 +634,8 @@ kbd {
 
 ### §10.4 已知陷阱（本轮实测发现，写进契约前必须核对）
 
-1. **`pacocoursey/cmdk` 已被 API 解析为 `dip/cmdk`**（13,147★）。引用 star 要写新名，否则会被当成旧数据。
-2. **`johnlindquist/ninja-keys` 是 404**；npm 包 `ninja-keys` 对应仓库是 `ssleptsov/ninja-keys`（1,704★）。别沿用旧 star。
+1. **`pacocoursey/cmdk` 已被 API 解析为 `dip/cmdk`**。引用时写新名，旧名会被当成不存在。
+2. **`johnlindquist/ninja-keys` 是 404**；npm 包 `ninja-keys` 对应仓库是 `ssleptsov/ninja-keys`。别沿用旧名。
 3. **ninja-keys 没有 `hideTrigger` 属性**（README 只有 `hideBreadcrumbs` / `disableHotkeys`）。
 4. **cmdk 不处理 Tab**（README 未提、源码 switch 无 Tab）——「Tab 切换项」不是它的能力。
 5. **tinykeys 不是「只用 code」也不是「只用 key」**——两者都匹配：`"d"` 走 `key`，`"KeyD"` 走 `code`。选型文里写「tinykeys 用 code」是错的。

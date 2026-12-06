@@ -713,4 +713,4 @@ body { font-size: var(--fs-body); line-height: 1.7; max-width: 38em; }
 - MDN Responsive images（`srcset`/`sizes` 排序规则、`x` 描述符、`<picture>` 艺术指导）：https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images
 - W3C WCAG 2.2 SC 1.4.10 Reflow（320×256、400% 等效、二维例外边界）：https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
 - GOV.UK Table（小屏减字号 `govuk-table--small-text-until-tablet`、数字右对齐）：https://design-system.service.gov.uk/components/table/
-- GitHub API 实测（2026-11-01）：tailwindcss 98269★ MIT · bootstrap 174969★ MIT · material-ui 99291★ MIT · ant-design 100025★ MIT · carbon 9594★ Apache-2.0 · container-query-polyfill 1149★ Apache-2.0 · react-responsive 7182★ MIT · fresnel 1298★ NOASSERTION · tailwindcss-container-queries 1433★ MIT
+- GitHub API 实测（2026-11-01，只记许可）：tailwindcss / bootstrap / material-ui / ant-design / react-responsive / tailwindcss-container-queries 均 MIT；carbon / container-query-polyfill Apache-2.0；fresnel 为 NOASSERTION（采用前查 LICENSE）。star 不作质量证据，本文件不记。

@@ -5,6 +5,20 @@
 
 ---
 
+## v87 · 2026-12-06（桌面端应用：先证明必须做，再谈窗口与命令）
+
+**一句话**：新增 `references/desktop-app-design.md`（2,595 字符 / 62 行：§0 三问与代价、§1 窗口可操作位、§2 菜单是命令全集、§3 桌面密度与输入精度、§4 文件与多任务、§5 Windows/macOS 惯例、§6 自检）。此前全库没有「桌面端/窗口/标题栏/菜单栏」路由，只有 `keyboard-shortcuts-command-palette.md §9` 提了一句 desktop 版 VS Code——这是「多端/设备矩阵」旁最近的真空。队列 #5 仍缺跨日期第 2 条证据、#11/#12 已裁决，本轮自选主题，未自造用户反馈。
+
+**一进一出**：新增 2,595 + SKILL 路由行/版本行/description/触发词 110；删 `notifications-messaging.md` −1,112（§17 两张 ★ 表压成「许可事实」「曾用名」两段，末尾「均 MIT」含 sonner/react-hot-toast 等）、`sound-haptics-feedback.md` −572（§12.3 ★ 表变指针，补 `web-haptics`/`expo-haptics` 均 MIT）、`realtime-collaboration.md` −477（★ 表压成许可事实：Automerge/Excalidraw/partykit/y-websocket/y-protocols/FluidFramework MIT，yjs/liveblocks/tldraw NOASSERTION）、`brand-identity.md` −90、`visual-hierarchy-gestalt.md` −80、`overlays-modality.md` −54、`responsive-layout.md` −53（改「只记许可」）、`ai-design-toolchain.md` −41、`content-findability.md` −30、`keyboard-shortcuts-command-palette.md` −27（cmdk/ninja-keys 改名教训保留）、`visual-style-taxonomy.md` −22、`typography-system.md` −20、`iconography.md` −18、`auth-account-ux.md` −9，另若干节标题去掉 ★ 括注；合计 −2,708，正文库净 **0** 字符，SKILL 290 行 / 14,122 字符。audit PASS 38 / WARN 0 / FAIL 0，README 10,451 字符 / 154 行，mindmap 73 文件 / 2540 章节。
+
+**本轮被推翻的旧判断**：「菜单里不可用的项就隐藏，保持干净」——Apple 主菜单栏要求 `Always show the same set of menu items`、不可用**置灰不隐藏**；而右键菜单反而要**隐藏**不可用项（Cut/Copy/Paste 例外）。同一个「不可用项」在两类菜单里规则相反，只按一条做必有一处错。另一条「桌面=移动端放大版」也不成立：桌面要更高密度（行 28–40px、正文 13–14px、工具栏 12px），Apple 明确 `keep control size and density the same`；照搬 44px 行会让一屏只剩 8 行。还有一条：「关窗即退出」在 macOS 不成立，Electron/Tauri 默认按 Windows 语义，须按平台分支。
+
+**门禁**：`dp_search "桌面端 窗口 菜单栏 命令 密度 平台惯例"` 首条命中 `desktop-app-design.md §0`（152.1）；`audit.py` PASS 38；`build_readme.py` + `--check` 新鲜；`mindmap.py` 在资产新增后重建。**时间预算**：本轮约 50 分钟，超 45 分钟预算；未做：像素级截图比对各平台标题栏（未验证）、Android/移动端桌面模式（源受限，未写）。下一步：桌面端与 `responsive-layout.md` 的断点/多端取舍互引，待下一轮。
+
+**取源**：Apple HIG `.md` 端点（`designing-for-ios` / `designing-for-macos` / `the-menu-bar` / `context-menus`，2026-12-06 HTTP 200）+ Microsoft Learn `Title bar design`（2024-07-31 更新，2026-12-06 HTTP 200）。普通 Apple HTML 是 SPA 只回标题；`developer.android.com` 与 `.cn` 设计路径 404/受限，故不写 Android——已记入 SOURCES.md。
+
+**发布**：同步 `~/.agents/skills/design-partner` 与 `~/.workbuddy-ai/skills/design-partner`，git 提交并推送 GitHub。
+
 ## v86 · 2026-12-05（批量操作：范围承诺、部分失败、撤销优先于确认）
 
 **一句话**：新增 `references/bulk-operations.md`（2,010 字符 / 69 行：§0 立场、§1 四问、§2 范围三档、§3 选择控件与批量条、§4 结果与部分失败、§5 撤销优先于确认、§6 批量编辑、§7 反例与自检、§8 出处）。此前全库只有 `form-table.md §14.3` 五行和 `feedback-states.md §8.2` 三行，没有「何时允许全选全部结果」「部分失败怎么报」的判据。队列 #5「画像从 0 到 1」仍缺跨日期第 2 条真实证据、需用户确认，本轮未推进。

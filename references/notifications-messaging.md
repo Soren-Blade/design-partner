@@ -565,38 +565,18 @@ created ──► queued ──► sent ──► delivered ──► opened ─
 
 ---
 
-## 17. GitHub 生态实测（2026-11-13，匿名 API，未用记忆数字）
+## 17. GitHub 生态实测（2026-11-13）
 
 **选型三问照旧**：① **许可**能不能商用（`NOASSERTION` = 无法确认，一律按红灯处理）；② `pushed_at` 是否还在维护；③ 能不能被**验收**（有测试/有文档/能自托管）。星数只作参考，不作依据。
 
-| 仓库 | 用途 | ★ | 许可 | pushed_at | 结论 |
-|---|---|---|---|---|---|
-| `novuhq/novu` | 开源通知基础设施（多渠道编排） | 40,334 | **NOASSERTION** | 2026-11-13 | 活跃；商用前必须查清许可（企业版边界） |
-| `binwiederhier/ntfy` | 自托管推送（HTTP 发布 + 客户端订阅） | 35,514 | Apache-2.0 | 2026-11-13 | 可直接自托管，许可干净 |
-| `caronc/apprise` | 80+ 通道的发送聚合器（运维告警为主） | 17,757 | BSD-2-Clause | 2026-11-11 | 适合内部告警，不适合面向消费者 |
-| `gotify/server` | 自托管 WebSocket 推送 | 16,206 | **NOASSERTION** | 2026-11-09 | 活跃；许可需确认 |
-| `radix-ui/primitives` | 无障碍组件原语（含 Toast） | 19,497 | MIT | 2026-10-14 | 生产可用；Toast 的 `role=status` 语义已做对 |
-| `emilkowalski/sonner` | React toast 组件 | 13,210 | MIT | 2026-08-10 | 生产可用；只管 in-app toast，不管推送 |
-| `timolins/react-hot-toast` | React toast 组件 | 10,994 | MIT | 2026-09-16 | 同上；两者按项目习惯二选一，不要混用两套 |
-| `web-push-libs/web-push` | Node 端 Web Push 发送（VAPID） | 3,572 | **NOASSERTION** | 2026-11-10 | 事实标准；许可需确认 |
-| `w3c/push-api` | Push API 规范 | 158 | **NOASSERTION** | 2026-11-12 | 规范文本，作**权威依据**读，不作依赖 |
-| `whatwg/notifications` | Notifications API 规范 | 152 | **NOASSERTION** | 2026-11-12 | 同上；`Notification.permission` 语义以此为准 |
+**许可事实（2026-11-13；不记 star）**：`ntfy`（Apache-2.0）、`apprise`（BSD-2-Clause）许可干净、可自托管；`novu`、`gotify`、`web-push` 为 `NOASSERTION`，商用前查 LICENSE 原文；toast 三件套（radix / sonner / react-hot-toast）均 MIT；`w3c/push-api`、`whatwg/notifications` 是规范文本，作权威依据读、不作依赖。
 
-**已迁移 / 已停更（教训：不核名称就引用等于写错）**：
+**曾用名（不核名称就引用等于写错）**：`magicbell-io/magicbell-js` → `magicbell/magicbell-js`；`knocklabs/knock` → `knocklabs/javascript`；`OneSignal-Web-SDK` → `OneSignal-Website-SDK`；`serviceworker-cookbook`（2022 归档）→ `mdn/…`；`web-push-codelab`（2023 归档）只作历史参照。
 
-| 曾用名 | 实际位置 | ★ | 状态 |
-|---|---|---|---|
-| `magicbell-io/magicbell-js` | `magicbell/magicbell-js` | 31 | 活跃但极小；`NOASSERTION` |
-| `knocklabs/knock` | `knocklabs/javascript`（SDK 仓） | 32 | 活跃；MIT |
-| `OneSignal/OneSignal-Web-SDK` | `OneSignal/OneSignal-Website-SDK` | 410 | 活跃；`NOASSERTION` |
-| `mozilla/serviceworker-cookbook` | `mdn/serviceworker-cookbook` | 2,892 | **archived（2022-11-01）**，只作历史参照 |
-| `GoogleChromeLabs/web-push-codelab` | 同名 | 553 | **archived（2023-07-19）**，只作历史参照 |
-
-**四条选型建议（工程约定）**：
+**三条选型建议（工程约定）**：
 1. **in-app toast ≠ 通知系统**：sonner / react-hot-toast / Radix Toast 解决的是「页面内的瞬时反馈」，不要拿它当消息中心或推送（边界归 `feedback-states.md`）。
 2. **自托管优先看 ntfy / gotify**：前者许可干净、有 Web 端；后者轻但许可未声明。
 3. **Web Push 的最小实现 = Service Worker + `PushManager.subscribe` + VAPID 密钥 + `web-push` 发送**；四件缺一件就跑不通，且**必须 HTTPS**（localhost 例外）。
-4. **`NOASSERTION` 一律先查 LICENSE 文件原文再谈接入**：这类仓常见「核心开源 + 企业版闭源」双许可，接入前确认你用的路径在哪一侧。
 
 ## 18. 十二个场景（判型 → 动作）
 

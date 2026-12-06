@@ -319,6 +319,6 @@ export function PlusIcon({ title, ...props }: IconProps) {
 ## 19. 取源与验证（Sources & Verification）
 
 - **官方文档（读原文）**：Lucide Guide、Google Material Symbols Guide、Ant Design Icons（默认 1em、`Outlined/Filled/TwoTone`、`currentColor`）、Heroicons、Carbon Icons、Fluent UI Icons、Radix Icons。
-- **GitHub API 实测（2026-11-07）**：lucide 25,616★（license NOASSERTION）、tabler/tabler-icons 22,572★ MIT、microsoft/fluentui-system-icons 10,962★ MIT、radix-ui/icons 2,707★ MIT；Tabler/icons、phosphor-icons 因限频未取到（已剔除不可靠线索）。
+- **GitHub API 实测（2026-11-07，只记许可）**：lucide 为 NOASSERTION（须读 LICENSE 原文）、tabler/tabler-icons MIT、microsoft/fluentui-system-icons MIT、radix-ui/icons MIT；Tabler/icons、phosphor-icons 因限频未取到（已剔除不可靠线索）。
 - **数值口径纪律**：所有网格/描边/尺寸/间距数值来自官方文档或本次 API 实测；Lucide stroke=2、Heroicons outline stroke=1.5、Carbon stroke=1.5、Material opsz 20–48/wght 100–700/GRAD −50..200/FILL 0–1、字体 295KB→1.7KB 均为文档原文或实测；未逐库重测的 star/许可一律不入资产正文。
 - **未决项**：Lucide 实际许可证（API 返回 NOASSERTION，社区称 ISC）——以仓库 LICENSE 文件为最终准；本轮未改动该表述。

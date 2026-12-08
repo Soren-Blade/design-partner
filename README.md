@@ -3,7 +3,7 @@
 **把模糊的想法，变成有品味、可执行的设计决策。** 它不是一本规范手册，而是一条判断流程：
 先问清约束，再并置三个方向，然后带着代价选一个，最后用证据自检。
 
-`当前版本 v89` · 本页由 `scripts/build_readme.py` 生成于 2026-12-06 · 生成器与 `CHANGELOG.md` 同源
+`当前版本 v90` · 本页由 `scripts/build_readme.py` 生成于 2026-12-08 · 生成器与 `CHANGELOG.md` 同源
 
 ---
 
@@ -83,7 +83,6 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 界面与交互 | [`conversational-generative-ui.md`](references/conversational-generative-ui.md) · 对话式与生成式界面：流式输出、混合界面与可纠错契约 | 743 | 26 |
 | 界面与交互 | [`realtime-collaboration.md`](references/realtime-collaboration.md) · 实时协作与多人编辑（Real-time Collaboration & Presence） | 745 | 22 |
 | 界面与交互 | [`offline-sync-ux.md`](references/offline-sync-ux.md) · 离线与同步 UX：把「网络不可靠」变成可判断的承诺 | 216 | 11 |
-| 界面与交互 | [`map-location-ui.md`](references/map-location-ui.md) · 地图与位置界面 | 62 | 9 |
 | 界面与交互 | [`video-player-captions.md`](references/video-player-captions.md) · 视频播放器与字幕（Video Player UX & Captions / Subtitles / WebVTT） | 586 | 14 |
 | 领域与商业 | [`presentation-design.md`](references/presentation-design.md) · 演示文稿与幻灯片版式（Presentation Design） | 1094 | 19 |
 | 领域与商业 | [`email-design.md`](references/email-design.md) · 邮件设计与 EDM 排版（HTML Email Design / EDM Layout） | 823 | 22 |
@@ -110,6 +109,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 索引与资源 | [`inspiration.md`](references/inspiration.md) · 灵感与阅读 — Inspiration | 21 | 3 |
 | 索引与资源 | [`design-md-format.md`](references/design-md-format.md) · DESIGN.md 规范与品牌 DNA — Design Spec | 191 | 7 |
 | 未归组（请补 GROUPS） | [`bulk-operations.md`](references/bulk-operations.md) · 批量操作：范围承诺与失败恢复（Bulk Actions） | 70 | 9 |
+| 未归组（请补 GROUPS） | [`calendar-recurring-events.md`](references/calendar-recurring-events.md) · 日历与重复日程：把「每周三」做成可编辑、可解释的系列 | 48 | 7 |
 | 未归组（请补 GROUPS） | [`date-time-input.md`](references/date-time-input.md) · 日期与时间输入：先判请求类型，再定控件、格式与时区 | 87 | 9 |
 | 未归组（请补 GROUPS） | [`desktop-app-design.md`](references/desktop-app-design.md) · 桌面端应用：窗口、命令与密度 | 64 | 7 |
 | 未归组（请补 GROUPS） | [`motion-orchestration.md`](references/motion-orchestration.md) · 动效进阶 — 编排、状态机与共享元素转场（深度蒸馏） | 1046 | 20 |
@@ -120,7 +120,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 
 ## 记忆与成长
 
-- 反馈日志：`memory/journal.jsonl`，92 条记录，其中 7 条带真实用户反馈
+- 反馈日志：`memory/journal.jsonl`，93 条记录，其中 7 条带真实用户反馈
 - 用户画像：`memory/profile.md`（50 行）；规则只在同一偏好出现 ≥2 次后晋升
 - 历史：`CHANGELOG.md`（每轮一行摘要）；取源口径：`SOURCES.md`
 - 成长协议：一进一出（新增 N 字符必须删掉 N 字符）、`SKILL.md` ≤ 500 行、单份资产 ≤ 1,200 行、

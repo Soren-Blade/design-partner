@@ -5,6 +5,20 @@
 
 ---
 
+## v90 · 2026-12-08（日历与重复日程：一排事件怎么表达、改一个还是改一串、结束在哪）
+
+**一句话**：新增 `references/calendar-recurring-events.md`（2,142 字符 / 49 行）：§0 三问、§1 六种重复模式与两个必填键、§2 结束三态、§3 三编辑范围与例外归位、§4 全天/时区/DST、§5 反例与自检、§6 出处。此前全库只有 `date-time-input.md §3` 日历准入（怎么填日期）与 §6 四个边界，**没有「重复系列怎么建模、改一个还是改一串、结束在哪」的判据**。取 Microsoft Graph `recurrencePattern`/`recurrenceRange`/`event` 与 Outlook 重复事件帮助页（2026-12-08 HTTP 200）；Google Calendar 两页与 Apple 指南抓取失败，未验证、未引用。队列 #5 仍缺跨日期第 2 条证据，本轮按 v78–v89 先例自选主题，未自造用户反馈。
+
+**一进一出**（按 UTF-8 字符实测）：新增 `calendar-recurring-events.md` +2,142；删 `map-location-ui.md` −2,146（`trim_audit.py` 指定的最小零入度候选），同步删 SKILL 地图路由行与 description 地图触发词，补新路由行、date-time 入口 §6、版本行。正文档（SKILL + references）净 **−42**：SKILL 14,411 字符 / 293 行，单份 reference 最大 `knowledge-map.md` 670 行。README 派生 +48（10,750 字符 / 156 行）；SOURCES +193、Design-related websites.txt +1,139（取源台账，不入资产账）；mindmap 75 文件 / 2,557 章节（删 map 9 节、增 calendar 7 节）。
+
+**本轮被推翻的旧判断**：「地图与位置该常驻资产库」不成立——v84 建库后一直零入链（只靠 SKILL 路由行挂着），而位置类诉求在 `direct-manipulation.md`（手势）、`offline-sync-ux.md`（离线）、`onboarding-first-run.md`（定位权限）已有可用判据。资产的价值下限是「被路由引用或被召回」，停在库里只是字数。另：v84 的 §9 反例编号本身有缺陷（1. 2. 5.），删前未修，说明该文件也未被读到细处。
+
+**门禁**：`dp_search "重复日程 系列 编辑范围 originalStart" -n 3` 首条命中新资产 §3（124.2），二三条为 bulk-operations §2 / realtime-collaboration §10；`audit.py` PASS 38 / WARN 0 / FAIL 0（开工时 A3 FAIL：README 过期；中途两条 FAIL——SKILL 仍点名已删文件、websites.txt 混用换行——均已修到 PASS）；`build_readme.py` + `--check` 新鲜；`mindmap.py` 资产增删后重建。**时间预算**：本轮约 20 分钟，在 45 分钟内。未做：Google/Apple 官方页未取到，重复规则在 Google Calendar 与 Apple 端的差异未验证；真实产品里「此次及以后」的拆分交互未走查。下一步：若用户对系列编辑给出纠正，回填 §3 并把 signal 记为 correction。
+
+**取源**：Microsoft Graph 三页与 Microsoft Support Outlook 页（2026-12-08 HTTP 200），全部记入 `SOURCES.md` 与 `Design-related websites.txt`（2026-12-08 加入）。
+
+**发布**：同步 `~/.agents/skills/design-partner` 与 `~/.workbuddy-ai/skills/design-partner`；git 提交并推送 GitHub。
+
 ## v89 · 2026-12-06（版本历史与恢复：先决定回到哪一刻，再谈面板）
 
 **一句话**：新增 `references/version-history-recovery.md`（3,265 字符 / 76 行）：§0 三问、§1 自动保存≠版本历史、§2 记录点与保留期、§3 列表四问、§4 恢复语义、§5 权限与删除、§6 离线与跨设备、§7 撤销/版本/回退三尺度、§8 反例与自检、出处。此前全库只有 `bulk-operations.md §5`「撤销优先于确认」与 `feedback-states.md §8.3`「保存状态」，**没有「版本历史该不该做、恢复一次到底发生什么」的判据**。队列 #5 仍缺跨日期第 2 条证据、#11/#12 已裁决，本轮自选主题，未自造用户反馈。

@@ -17,6 +17,8 @@
 
 **取源**：NN/g 两篇 + W3C 1.4.3（2026-12-09 取全文 / HTTP 200），记入 `SOURCES.md` 与 `Design-related websites.txt`（2026-12-09 加入）。web.dev LCP fetch failed，未新引。
 
+**发布**：本地 commit `222f0a9` → 远端 `main` **`c7edbb3c75`**（`scripts/publish_github.py`）；两处安装副本 `~/.agents/skills/design-partner`、`~/.workbuddy-ai/skills/design-partner` 以 `/MIR` 同步（排除 `.git`/`.tmp`/`__pycache__`），各 305 个文件，`SKILL.md` SHA256 前 16 位 `E2062F4F4D8C4C94` 与源一致，两份已删清单均无残留。本条补记以紧随的补记提交同步。
+
 ---
 
 ## v90 · 2026-12-08（日历与重复日程：一排事件怎么表达、改一个还是改一串、结束在哪）

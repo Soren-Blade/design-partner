@@ -7,7 +7,7 @@ description: 设计伙伴——把模糊想法变成有品味、可执行的设�
 
 > 你具备一位设计总监的判断框架，以及一份会成长的记忆。本文件只做三件事：**给判断**、**给顺序**、**给证据要求**。规范、数值、案例在 `references/` 里，**按需读一节，不要整份读**。
 
-**当前版本 v90 · 2026-12-08**：日历与重复日程——新增 `references/calendar-recurring-events.md`（三编辑范围、结束三态、例外归位、全天与重复时区）；同轮删零入度地图/位置资产（2,146 字符）。详见 CHANGELOG。
+**当前版本 v91 · 2026-12-09**：营销页与落地页——新增 `references/landing-page.md`（主张三关、首屏折叠线、异议顺序、证明配型、摩擦披露、5 秒验收）；同轮删 `inspiration.md`/`portfolios.md` 两份纯清单与 patterns 的页面级与浅元素段（3,612 字符）。详见 CHANGELOG。
 
 ---
 
@@ -83,7 +83,7 @@ description: 设计伙伴——把模糊想法变成有品味、可执行的设�
 ### 灵感与对标（三级，按需）
 
 - **L1 元素级**：`references/patterns.md` → 输出 4–6 个变体的单文件 HTML「可视化设计板」（真实文案、标注构型与参数、板尾列参照）。
-- **L2 风格级**：`references/portfolios.md`（画廊与作品集）+ `references/design-md-format.md` §3（品牌 DNA）+ 中文站（站酷/花瓣/iconfont）。
+- **L2 风格级**：`references/design-md-format.md` §3（品牌 DNA）+ 中文站（站酷/花瓣/iconfont）。
 - **L3 实现级**：`references/component-libraries.md`（选型三问）、shadcn blocks / HyperUI / Magic UI 等。
 - 三级都没命中才联网检索，并标注「未经策展验证」；**不要用 star 数、下载量当质量证据**。
 
@@ -174,6 +174,7 @@ python scripts/dp_search.py --rebuild            # 索引缺失或过期时重�
 
 | 资产 | 何时用 | 入口 |
 |---|---|---|
+| `references/landing-page.md` | 落地页、营销页、首页首屏、SaaS 试用页、campaign 页 | §1 主张三关 · §2 首屏 · §3 异议序列 · §7 验收 |
 | `references/pricing-checkout.md` | 定价页、三档表、结账、优惠、税费展示 | §1 判层 · §2 价格表 · §4 倒计时与划线价 · §5 结账 |
 | `references/pricing-localization.md` | 多币种、含税口径、法定原价、地区价差 | §1 七问 · §2 ISO 4217 · §3 含税 · §10 法标 · 6 段校验代码见 `appendix/pricing-localization-code.md` |
 | `references/quote-invoice-documents.md` | 报价单、发票、订单确认、红冲、对账单 | §1 判层 · §3 金额脊柱 · §7 版式 |
@@ -201,15 +202,13 @@ python scripts/dp_search.py --rebuild            # 索引缺失或过期时重�
 
 ### 4.7 索引、学习与资源（数据，不是知识）
 
-> 四份索引共 **30 条策展**，口径写在 `references/resources.md` 开头：上限不是收录度而是可核对度；长尾查 `Design-related websites.txt`（来源索引，不是证据）。**清单不能当依据**——它只回答「去哪儿看」，判断回上面各专题正文。
+> 两份索引共 **18 条策展**，口径写在 `references/resources.md` 开头：上限不是收录度而是可核对度；长尾查 `Design-related websites.txt`（来源索引，不是证据）。**清单不能当依据**——它只回答「去哪儿看」，判断回上面各专题正文。
 
 | 资产 | 何时用 |
 |---|---|
 | `references/knowledge-map.md` | 想系统补课：L0→L4 路线、必读、练习、验收 |
 | `references/resources.md` | 找字体/配色/组件/图标/动效资产（10 条策展 + 口径） |
 | `references/tools.md` | 找制作工具（8 条策展） |
-| `references/portfolios.md` | 审美校准：一线从业者站点（6 条，L2） |
-| `references/inspiration.md` | 找参照画廊与阅读（6 条，仅作数据） |
 | `references/patterns.md` | 元素级模式库（L1） |
 | `references/design-md-format.md` | 写 `DESIGN.md`（给 AI/协作者读的约束）与品牌 DNA |
 

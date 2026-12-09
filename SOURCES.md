@@ -125,3 +125,10 @@
 - [Figma Help — What can I do offline in Figma](https://help.figma.com/hc/en-us/articles/360040328553-What-can-I-do-offline-in-Figma)（2026-12-06 HTTP 200）：离线改动存浏览器 IndexedDB、不跨设备；Chrome/Firefox/Edge/Opera 30 天、Safari 7 天；离线不可看版本历史；同步前后各一 checkpoint；冲突通知引导 Review；autosave 非完整离线模式 → §2/§6
 - [Apple HIG — Undo and redo](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo)（2026-12-06 HTTP 200，`.md` 端点取全文）：可多次撤销、不加不必要上限；必须展示撤销结果；菜单标题「Undo + 一两个词」；macOS Edit 菜单 + Cmd-Z/Shift-Cmd-Z → §7
 - 取源限制（v89）：Google Drive《查看活动记录和文件版本》（support.google.com/drive/answer/2409045）fetch failed（TypeError），其版本数/保留天数**未验证、未引用**；产品内版本面板未做登录走查（登录墙，未验证）。
+
+## 营销页与落地页（v91 加入，2026-12-09）
+
+- [NN/g — The Fold Manifesto: Why the Page Fold Still Matters](https://www.nngroup.com/articles/page-fold-manifesto/)（2015-02-01；2026-12-09 `curl` 全文 202,614 bytes）：首屏上下内容的对待差异平均 84%；用户会滚，但只在上方值得时；无信息的全屏视觉会造 false floor；长页在首屏给 signposts → `references/landing-page.md` §2
+- [NN/g — Carousel Usability: Designing an Effective UI for Websites with Content Overload](https://www.nngroup.com/articles/carousel-usability-guidelines/)（2013-09-14，页面 Last reviewed 2026-08-07；2026-12-09 全文 210,614 bytes）：用户常立即滚过、只看第一帧，并可能对内容形成错误印象；静态 hero 或把内容整合进 UI 往往更好 → §2
+- [W3C — Understanding SC 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)（Updated 2026-11-16；2026-12-09 HTTP 200）：正文 4.5:1、大字 3:1；大字号 18pt 或 14pt 粗；不可四舍五入；文字压背景图同样按背景测；作者主动把 logo 做成低对比不获豁免 → §2/§7（细节归 `accessibility.md` §2）
+- 取源限制（v91）：web.dev LCP 页 fetch failed（连接重置），本轮不新引其数值，LCP 口径回 `performance-design.md` §2；Apple App Store Review 3.1.1/3.1.2 正文被截断、Google Play 订阅页与 Android Billing 页 fetch failed，付费墙/升级提示主题**未取到**合规原文，本轮不做该主题、不引用相关条款。

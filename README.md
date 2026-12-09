@@ -3,7 +3,7 @@
 **把模糊的想法，变成有品味、可执行的设计决策。** 它不是一本规范手册，而是一条判断流程：
 先问清约束，再并置三个方向，然后带着代价选一个，最后用证据自检。
 
-`当前版本 v90` · 本页由 `scripts/build_readme.py` 生成于 2026-12-08 · 生成器与 `CHANGELOG.md` 同源
+`当前版本 v91` · 本页由 `scripts/build_readme.py` 生成于 2026-12-09 · 生成器与 `CHANGELOG.md` 同源
 
 ---
 
@@ -40,7 +40,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
     自检：5 秒内能否说出「这是监控」？缩小到 320px 后主按钮还在首屏？暗色下状态色对比度过 4.5:1？
 ```
 
-## 资产一览（73 份，按需读）
+## 资产一览（72 份，按需读）
 
 | 组 | 资产 | 行 | 节 |
 |---|---|---:|---:|
@@ -101,17 +101,16 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 合规与工具链 | [`ai-design-toolchain.md`](references/ai-design-toolchain.md) · AI / 生成式设计工具链：工作流、提示词、质量验收与合规边界 | 778 | 32 |
 | 合规与工具链 | [`design-system-docs.md`](references/design-system-docs.md) · Changelog | 933 | 37 |
 | 合规与工具链 | [`component-libraries.md`](references/component-libraries.md) · 组件库与设计 GitHub 地图 — Component Libraries | 38 | 3 |
-| 索引与资源 | [`knowledge-map.md`](references/knowledge-map.md) · 设计能力知识路线图 — Knowledge Map（L0→L4） | 670 | 9 |
-| 索引与资源 | [`patterns.md`](references/patterns.md) · 元素设计模式图鉴 — Patterns（深度蒸馏） | 134 | 14 |
-| 索引与资源 | [`portfolios.md`](references/portfolios.md) · 作品集 — Portfolios | 23 | 4 |
+| 索引与资源 | [`knowledge-map.md`](references/knowledge-map.md) · 设计能力知识路线图 — Knowledge Map（L0→L4） | 669 | 9 |
+| 索引与资源 | [`patterns.md`](references/patterns.md) · 元素设计模式图鉴 — Patterns（深度蒸馏） | 67 | 6 |
 | 索引与资源 | [`resources.md`](references/resources.md) · 设计资源 — Resources | 40 | 6 |
 | 索引与资源 | [`tools.md`](references/tools.md) · 制作工具 — Tools | 31 | 5 |
-| 索引与资源 | [`inspiration.md`](references/inspiration.md) · 灵感与阅读 — Inspiration | 21 | 3 |
 | 索引与资源 | [`design-md-format.md`](references/design-md-format.md) · DESIGN.md 规范与品牌 DNA — Design Spec | 191 | 7 |
 | 未归组（请补 GROUPS） | [`bulk-operations.md`](references/bulk-operations.md) · 批量操作：范围承诺与失败恢复（Bulk Actions） | 70 | 9 |
 | 未归组（请补 GROUPS） | [`calendar-recurring-events.md`](references/calendar-recurring-events.md) · 日历与重复日程：把「每周三」做成可编辑、可解释的系列 | 48 | 7 |
 | 未归组（请补 GROUPS） | [`date-time-input.md`](references/date-time-input.md) · 日期与时间输入：先判请求类型，再定控件、格式与时区 | 87 | 9 |
 | 未归组（请补 GROUPS） | [`desktop-app-design.md`](references/desktop-app-design.md) · 桌面端应用：窗口、命令与密度 | 64 | 7 |
+| 未归组（请补 GROUPS） | [`landing-page.md`](references/landing-page.md) · 营销页与落地页 — 主张、证明、行动 | 100 | 10 |
 | 未归组（请补 GROUPS） | [`motion-orchestration.md`](references/motion-orchestration.md) · 动效进阶 — 编排、状态机与共享元素转场（深度蒸馏） | 1046 | 20 |
 | 未归组（请补 GROUPS） | [`permissions-roles-ui.md`](references/permissions-roles-ui.md) · 权限与角色管理界面：模型选型、有效权限、危险变更 | 137 | 8 |
 | 未归组（请补 GROUPS） | [`print-export.md`](references/print-export.md) · 打印与导出（Print & PDF Export）：纸张、分页、去色可读、页眉页脚 | 195 | 10 |
@@ -120,7 +119,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 
 ## 记忆与成长
 
-- 反馈日志：`memory/journal.jsonl`，93 条记录，其中 7 条带真实用户反馈
+- 反馈日志：`memory/journal.jsonl`，94 条记录，其中 7 条带真实用户反馈
 - 用户画像：`memory/profile.md`（50 行）；规则只在同一偏好出现 ≥2 次后晋升
 - 历史：`CHANGELOG.md`（每轮一行摘要）；取源口径：`SOURCES.md`
 - 成长协议：一进一出（新增 N 字符必须删掉 N 字符）、`SKILL.md` ≤ 500 行、单份资产 ≤ 1,200 行、

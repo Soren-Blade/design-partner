@@ -10,7 +10,7 @@
 
 | 级别 | 名称 | 一句话目标 | 可交付物 | 对应参考文件 |
 |---|---|---|---|---|
-| **L0** | 视觉感知 | 能**看出**两个设计的高低 | 一份「好在哪/差在哪」的书面判断 | `portfolios.md`、`inspiration.md` |
+| **L0** | 视觉感知 | 能**看出**两个设计的高低 | 一份「好在哪/差在哪」的书面判断 | `taste-criteria.md`、`before-after.md` |
 | **L1** | 界面语汇 | 知道每个元素**有几种做法** | 元素级设计板（4–6 变体） | `patterns.md` |
 | **L2** | 系统秩序 | 用**一套 token** 统管全站 | 设计 token 表 + DESIGN.md | `design-tokens.md`、`design-md-format.md` |
 | **L3** | 工程落地 | 把设计**变成可运行代码** | 组件代码 / 可交互页面 | `component-libraries.md`、`tools.md` |
@@ -31,7 +31,6 @@
 4. **一致性（Consistency）**——同义元素同款；出现"只出现一次"的样式就是漏洞。
 
 ### 必读材料
-- 本技能 `portfolios.md`：选 5 个作品集，逐站回答"它的主角是谁、靠什么手法突出"
 - [Refactoring UI](https://www.refactoringui.com/)：层级/间距/色彩最实用的成体系读本
 - [Practical Typography](https://practicaltypography.com/)：排版判断力的地基
 - [Laws of UX](https://lawsofux.com/)：把"为什么这样更舒服"讲成规律
@@ -140,7 +139,7 @@ token 表能直接翻译成 CSS 变量且无歧义；同一份表能同时生成
 ### 必读材料
 - [Ant Design 设计价值观](https://ant.design/docs/spec/values-cn)：自然/确定性/意义感/生长性——评价设计的内在标准
 - 本技能 `chinese-design.md`：中文排版与中文产品形态的差异
-- [Awwwards](https://www.awwwards.com/) + 本技能 `portfolios.md`：校准"上限在哪"
+- [Awwwards](https://www.awwwards.com/)：校准"上限在哪"
 - [Nielsen Norman Group](https://www.nngroup.com/articles/)：用研究结论代替个人偏好
 
 ### 练习

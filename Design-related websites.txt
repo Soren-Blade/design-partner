@@ -871,3 +871,6 @@
 - https://learn.microsoft.com/en-us/graph/api/resources/recurrencerange?view=graph-rest-1.0 | v90 一手源（Last updated 2026-07-03，2026-12-08 HTTP 200）：endDate/noEnd/numbered 三 type、startDate 必填、recurrenceTimeZone 缺省随事件时区、endDate 含端点且末场未必等于该日 → §2（2026-12-08 加入）
 - https://learn.microsoft.com/en-us/graph/api/resources/event?view=graph-rest-1.0 | v90 一手源（Last updated 2025-05-15，2026-12-08 HTTP 200）：isAllDay 午夜同区、type 四值、originalStart、seriesMasterId、cancelledOccurrences/exceptionOccurrences 分开、instances 不含取消 → §3/§4（2026-12-08 加入）
 - https://support.microsoft.com/en-us/outlook/calendar/change-an-appointment-meeting-or-event-in-outlook | v90 一手源（2026-12-08 HTTP 200）：重复事件三选项逐字 Edit the one event in the series / Edit series / Edit this and all following events；经典 Outlook 先问单次还是整串；仅通知新增移除参会人 → §3（2026-12-08 加入）
+- https://www.nngroup.com/articles/page-fold-manifesto/ | NN/g 折叠线：首屏上下对待差异平均 84%、false floor、signposts（2026-12-09 加入）
+- https://www.nngroup.com/articles/carousel-usability-guidelines/ | NN/g 轮播：用户常直接滚过、只看第一帧（2026-12-09 加入）
+- https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html | WCAG 1.4.3 对比度 4.5:1/3:1 与不四舍五入（2026-12-09 加入）

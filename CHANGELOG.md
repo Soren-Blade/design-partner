@@ -5,6 +5,20 @@
 
 ---
 
+## v91 · 2026-12-09（营销页与落地页：主张、证明、行动）
+
+**一句话**：新增 `references/landing-page.md`（3,547 字符 / 99 行）：§0 一页只做一件事、§1 主张三关、§2 首屏折叠线与 CTA、§3 异议顺序、§4 证明配型、§5 摩擦披露、§6 节奏与移动、§7 5 秒验收、§8 反模式。此前全库只有 `patterns.md` 的 Hero/骨架参数与 `before-after.md` 案例 1/3，**没有「主张怎么算过、异议按什么顺序、证据按主张配型、摩擦写在哪」的判据**。取 NN/g 折叠线（2015）与轮播（2013，2026 复审）、W3C 1.4.3（2026-11-16 更新）原文；付费墙主题因 Apple 3.1.1 截断、Google Play/Android Billing fetch failed 放弃，未引用。队列 #1–#4 完成、#5 仍停在 2/3（缺跨日期第 2 条证据与用户确认），按 v78–v90 先例自选主题，未自造用户反馈。
+
+**一进一出**（按 UTF-8 字符实测）：新增 `landing-page.md` +3,547；删 `patterns.md` 的 Hero / Features / CTA / 整页骨架 / 反模式段与 Dashboard / Card / Tab Bar 浅段 −1,906（4,497→2,591 字符 / 66 行）；删两张纯清单 `inspiration.md` −834、`portfolios.md` −872（条目本就在 `Design-related websites.txt`，L0/L2 改指 `taste-criteria.md`/`before-after.md`）；SKILL 路由/版本与 knowledge-map/resources 交叉引用净 −105。正文档（SKILL + references）净 **−170**：SKILL 14,416 字符 / 291 行，单份 reference 最大 1,093 行（`presentation-design.md`），均在上限内。README 派生 10,676 字符 / 155 行；SOURCES 追加 v91 段；websites.txt +3 条（取源台账，不入资产账）；mindmap 74 文件 / 2,552 章节。
+
+**本轮被推翻的旧判断**：「落地页 = Hero 参数 + 区块顺序」不成立——参数只决定单个区段长什么样，决定不了「用户为什么继续往下读」；主张三关、异议顺序、证据配型、摩擦披露是页面级判断，Hero 参数替代不了。另一条：两张画廊/作品集清单常驻资产库不成立——v66 已把它们压到 20 行，条目全部在 `Design-related websites.txt` 可查，留在 references 只增加路由面与维护成本；「数据不是知识」的边界应落到文件级，而不是只写在开头。
+
+**门禁**：`dp_search "落地页 主张 首屏 折叠线 异议 证明" -n 3` 首条命中 `landing-page.md §2`（111.2），二三条为 before-after 案例 1 / performance §18.2；`audit.py` PASS 38 / WARN 0 / FAIL 0（中途 A3 README 过期，重建后 PASS）；`build_readme.py` + `--check` 新鲜；`mindmap.py` 资产增删后重建。**时间预算**：22:08–22:35 约 27 分钟，在 45 分钟内。未做：付费墙合规原文未取到（Apple 3.1.1/3.1.2 截断、Google Play 订阅与 Android Billing fetch failed）；真实产品落地页未逐屏走查；无 A/B 数据。下一步：若用户对首屏/证明给出纠正，回填 §2/§4 并记 correction。
+
+**取源**：NN/g 两篇 + W3C 1.4.3（2026-12-09 取全文 / HTTP 200），记入 `SOURCES.md` 与 `Design-related websites.txt`（2026-12-09 加入）。web.dev LCP fetch failed，未新引。
+
+---
+
 ## v90 · 2026-12-08（日历与重复日程：一排事件怎么表达、改一个还是改一串、结束在哪）
 
 **一句话**：新增 `references/calendar-recurring-events.md`（2,142 字符 / 49 行）：§0 三问、§1 六种重复模式与两个必填键、§2 结束三态、§3 三编辑范围与例外归位、§4 全天/时区/DST、§5 反例与自检、§6 出处。此前全库只有 `date-time-input.md §3` 日历准入（怎么填日期）与 §6 四个边界，**没有「重复系列怎么建模、改一个还是改一串、结束在哪」的判据**。取 Microsoft Graph `recurrencePattern`/`recurrenceRange`/`event` 与 Outlook 重复事件帮助页（2026-12-08 HTTP 200）；Google Calendar 两页与 Apple 指南抓取失败，未验证、未引用。队列 #5 仍缺跨日期第 2 条证据，本轮按 v78–v89 先例自选主题，未自造用户反馈。

@@ -7,7 +7,7 @@ description: 设计伙伴——把模糊想法变成有品味、可执行的设�
 
 > 你具备一位设计总监的判断框架，以及一份会成长的记忆。本文件只做三件事：**给判断**、**给顺序**、**给证据要求**。规范、数值、案例在 `references/` 里，**按需读一节，不要整份读**。
 
-**当前版本 v91 · 2026-12-09**：营销页与落地页——新增 `references/landing-page.md`（主张三关、首屏折叠线、异议顺序、证明配型、摩擦披露、5 秒验收）；同轮删 `inspiration.md`/`portfolios.md` 两份纯清单与 patterns 的页面级与浅元素段（3,612 字符）。详见 CHANGELOG。
+**当前版本 v92 · 2026-12-11**：数据导出与账户删除——`auth-account-ux.md` 新增 §1.4（两句承诺、导出交付、三档删除、级联归属）；同轮压缩 3.2.1 重复引文与确认框条目。详见 CHANGELOG。
 
 ---
 
@@ -179,7 +179,7 @@ python scripts/dp_search.py --rebuild            # 索引缺失或过期时重�
 | `references/pricing-localization.md` | 多币种、含税口径、法定原价、地区价差 | §1 七问 · §2 ISO 4217 · §3 含税 · §10 法标 · 6 段校验代码见 `appendix/pricing-localization-code.md` |
 | `references/quote-invoice-documents.md` | 报价单、发票、订单确认、红冲、对账单 | §1 判层 · §3 金额脊柱 · §7 版式 |
 | `references/notifications-messaging.md` | 该不该发、通道、消息中心、角标、免打扰 | §1 判层 · §2 通道 · §3 消息中心 |
-| `references/auth-account-ux.md` | 登录、注册、Passkeys、MFA、会话与恢复、个人中心与注销入口 | §1 判型 · §1.3 个人中心 · §2 路径 · §5 恢复 · 代码 `appendix/auth-account-ux-code.md` |
+| `references/auth-account-ux.md` | 登录、注册、Passkeys、MFA、会话与恢复、个人中心、注销/删号、数据导出 | §1 判型 · §1.3 个人中心 · §1.4 导出与删除 · §2 路径 · §5 恢复 · 代码 `appendix/auth-account-ux-code.md` |
 | `references/file-upload-media-input.md` | 上传、进度、断点续传、裁剪、EXIF | §1 判型 · §2 路径 · §4 图片 |
 | `references/email-design.md` | HTML 邮件、EDM、客户端兼容、深色反色 | §1 约束 · §3 结构 · §12 兼容 |
 | `references/video-player-captions.md` | 播放器 UI、字幕、WebVTT、自动播放 | §1 控件 · §3 字幕 · §5 自动播放 |

@@ -289,11 +289,9 @@ Apple 给出的三行对照（逐字）：
 
 ### 11.3 聚焦即弹帮助框的禁令：G107 与 3.2.1 合取裁决（Level A）
 
-条文逐字：*"When any user interface component receives focus, it does not initiate a change of context."* 官方失败例逐字：*"**Example of a Failure: A help dialog** — When a field receives focus, a help dialog window describing the field and providing options opens. As a keyboard user tabs through the web page, the dialog opens, moving the keyboard focus away from the control every time the user attempts to tab past the field."*
+逐字原文与官方失败例（字段聚焦即弹帮助框、每 tab 过一次就把焦点搬走）见 `overlays-modality.md` §12；`changes of context` 定义含 *"focus"* 与 *"viewport"*，充分技术 `G107`、常见失败 `F55`。**这是「首次体验自动弹引导」最直接的合规红线**：一聚焦就弹卡并接管焦点，逐字命中失败例。
 
-**这条是「首次体验自动弹引导」最直接的合规红线**：任何「字段一聚焦就弹出引导卡并接管焦点」的实现，逐字命中官方失败例。`changes of context` 定义含 *"focus"* 与 *"viewport"*；充分技术 `G107: Using "activate" rather than "focus" as a trigger for changes of context`；常见失败 `F55`。
-
-配套：hover/focus 触发的附加内容还要过 SC 1.4.13 的 Dismissible / Hoverable / Persistent 三条件，浮层遮挡过 SC 2.4.11 —— 这两条的详细矩阵归 `overlays-modality.md`，本文件只登记**合取关系**。
+配套：hover/focus 触发的附加内容过 SC 1.4.13 三条件、浮层遮挡过 SC 2.4.11，矩阵归 `overlays-modality.md`，本文件只登记**合取关系**。
 
 ### 11.4 SC 2.2.1 Timing Adjustable（Level A）
 
@@ -359,7 +357,7 @@ Carbon Empty states 逐字：*"Empty states occur when there is no data to displ
 
 **四条首次体验专属裁决**：
 
-1. **空态要替换原本会出现的元素**：*"**Empty states should replace the element that would ordinarily show**. For example, an empty state for a table would replace the table and the column headers and footer should not be present. This practice avoids having a screen reader read the entire table before getting to the message that there is no content in the table."* ——这条把可访问性和首次体验绑在一起。
+1. **空态要替换原本会出现的元素**：空态必须替换表头与表尾，否则读屏会先读完整张表才听到「没有内容」（Carbon 原文见 `empty-states.md` §1）。
 2. **只给一个主行动**：*"**Don't cover multiple options in one empty state.** If there are multiple things a user can do, pick the most important and keep the focus on that action."* 与 Material 1 Quickstart 的 *"Rather than leaving users on a blank screen, your UI should encourage interaction."* / *"Don't leave users with nothing to do."* 一致。
 3. **别用用户还没学会的行话**：*"Don't use product-specific terms that the user may not yet understand."*；也 *"don't lead the user into a dead end. If there are useful next steps, include them."*
 4. **教学分量按主次分配**：*"save the more involved educational moments for primary features and more complex situations"*；*"a primary resource on a page could benefit from a more educational approach, while basic empty states may suffice for secondary resources."*

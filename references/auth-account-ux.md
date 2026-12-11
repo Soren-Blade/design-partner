@@ -74,7 +74,7 @@ web.dev 的注册指南把前置条件写得很直白：
 | 「验证码输入框的无障碍」 | 本资产 §7 + `accessibility.md` | 焦点与播报 |
 | 「结账要不要登录」 | `pricing-checkout.md` §7 + 本资产 §3.2 | 结账三型 |
 | 「共享资源谁能看、谁能改，降级后谁被踢出」 | `realtime-collaboration.md` §9 | 角色矩阵与继承陷阱不属单人身份层 |
-| 「个人中心 / 我的 页怎么排、注销放哪」 | 本资产 §1.3 | 身份与资产判型，不属设置页的偏好层 |
+| 「个人中心 / 我的 页怎么排、注销放哪、数据导出与删除」 | 本资产 §1.3 / §1.4 | 身份与资产判型，不属设置页的偏好层 |
 
 ### §1.3 个人中心 / 我的：判型与内容归属
 
@@ -101,21 +101,38 @@ web.dev 的注册指南把前置条件写得很直白：
 - **统计卡 ≥2 个或营销位 ≥1 个 → 这页是工作台**，改名并重排，别继续叫个人中心。
 - **顺序**：身份 → 资产 → 安全 → 服务。安全组可沉底，但不得沉到二级页之后（否则注销入口就变成「藏起来」）。
 
-**注销四条硬要求**（Apple HIG *Managing accounts*，2026-12-01 逐字）：
-
-- 必须是 delete，不是 deactivate："If you help people create an account within your app or game, you must also help them delete it, not just deactivate it."
-- 站内能发起；做不到就给直达链接，且 "Make the link easy to discover — for example, don't bury it in your Privacy Policy or Terms of Service pages."
-- 站内与站外一致："Provide a consistent account-deletion experience whether people perform it within your app or game or on the website."
-- 告知完成时间、完成时通知；若支持排期删除，必须同时给「立即删除」。
-- 订阅类追加一句：自动续订的计费继续到用户自行取消为止，删号不等于退订。原文只覆盖 App Store 内购，非内购订阅按同逻辑处理属**本资产推断（未验证）**。
+**注销入口四条硬要求**（Apple HIG *Managing accounts*，原文与展开见 §1.4）：delete 不是 deactivate；站内能发起，做不到就给直达链接、不埋进隐私政策/条款页；站内外一致；告知完成时间与通知，支持排期删除时必须同时给「立即删除」。
 
 **代价与边界**：
 
 - 拆两页的代价是用户要学两个地方，只有在「资产 > 设置项」的产品里才值得拆。工具型产品（无账号、无资产）没有个人中心，全部归设置页。
 - B 端控制台的「我的」多为个人工作台（我的任务、我的待办），按 dashboard 判，别套本节。
-- 反例：改手机号埋在「设置 › 隐私 › 账号安全 › 更多 › 修改」；注销写成「联系我们」；首屏 4 张数据卡 + 3 个 banner 仍叫个人中心。
+- 反例：改手机号埋在「设置 › 隐私 › 账号安全 › 更多 › 修改」；首屏 4 张数据卡 + 3 个 banner 仍叫个人中心。
 
-**5 条自检**：① 首屏第一屏能回答「我是谁」吗？② 有没有一项在两处都能改？③ 注销能在产品内发起、且不经过条款页吗？④ 订阅产品在注销流程里写了「计费不会停止」吗？⑤ 首屏混入统计卡或 banner 了吗？（有 → 改叫工作台）
+**自检**：① 首屏第一屏能回答「我是谁」吗？② 有没有一项在两处都能改？③ 首屏混入统计卡或 banner 了吗？（有 → 改叫工作台）。注销与导出另见 §1.4。
+
+### §1.4 数据导出与删除：两句承诺、三档删除、谁会一起被带走
+
+> 确认形式见 `feedback-states.md` §7；删后历史见 `version-history-recovery.md` §5。
+
+「能导出」证明带得走，「能删除」证明真的抹掉——合成一个「隐私设置」页，两句都落空。
+
+**导出**：导出物是内容与关系（仓库 / issue / PR 文本 / 资料元数据），不是截图或 CSV 摘要；GitHub 的 tar.gz 是**元数据**不是代码克隆，不能写「下载全部代码」。邮件发一次性链接，GitHub 默认 **7 天**过期、可 Delete 即刻作废，生成时点须声明 *"reflects the data stored at the time you started the data export"*；下载前重输密码 / 二次验证。
+
+**三档删除，确认框点名一档**：
+
+| 档 | 实际发生 | 必须写进确认框 |
+|---|---|---|
+| 停用 | 数据全留，登录被挡 | 「登录被停，数据与计费继续」 |
+| 排期删除 | 账号 blocked、倒计时 | 截止时间 + 期间能否撤回 |
+| 立即不可逆 | 级联删除 | 级联对象清单 + 「不可恢复」 |
+
+- GitHub：*"Once your personal account has been deleted, GitHub cannot restore your content."*；被 flag / suspend 时 Delete 不可用，Support 不代删。
+- 确认强度：两个字段（用户名或邮箱 + 短语）> 一次点击，短语只给最危险一档。GitLab 自删进 pending：期间 blocked、用户名与主邮箱锁定，一般 **1–2 小时**，带 comments / issues / MRs / notes / snippets 最长 **7 天**，删后用户名任何人可抢。
+
+**谁会一起被带走**：唯一 owner 的组织须先转移或删除；包与镜像随账号消失会打断下游构建（公开镜像 >5,000 下载时全名永久退役）；GitLab「Delete user」移给 ghost user、「Delete user and contributions」才删 issue / MR / snippet，但**提交里的作者信息都保留**；GitHub 用户名 **90 天**后可用，Marketplace action 或前一周 >100 clones / uses 的命名空间永久退役。
+
+判断依据：GitHub Docs《Deleting your personal account》、Exporting your personal data、Personal account reference 与 GitLab《Delete account》（2026-12-11）；GDPR 17 / 20 条未取到（EUR Lex 202 空响应），未验证。
 
 ---
 

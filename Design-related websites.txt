@@ -874,3 +874,9 @@
 - https://www.nngroup.com/articles/page-fold-manifesto/ | NN/g 折叠线：首屏上下对待差异平均 84%、false floor、signposts（2026-12-09 加入）
 - https://www.nngroup.com/articles/carousel-usability-guidelines/ | NN/g 轮播：用户常直接滚过、只看第一帧（2026-12-09 加入）
 - https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html | WCAG 1.4.3 对比度 4.5:1/3:1 与不四舍五入（2026-12-09 加入）
+- https://developer.apple.com/design/human-interface-guidelines/designing-for-tvos | tvOS 设计总览：8 英尺、遥控/手柄/语音、焦点系统（2026-12-13 加入）
+- https://developer.apple.com/design/human-interface-guidelines/focus-and-selection | 焦点五态与「不得无操作改焦点」的唯一例外；tvOS 全元素可达（2026-12-13 加入）
+- https://developer.apple.com/design/human-interface-guidelines/layout | tvOS 安全区 60/80pt、2–9 列宽表、40pt 水平间距、100pt 最小垂直间距（2026-12-13 加入）
+- https://developer.apple.com/design/human-interface-guidelines/typography | tvOS 默认 29pt / 最小 23pt 字号表（2026-12-13 加入）
+- https://bbc.github.io/tal/widgets/focus-management.html | BBC TAL 焦点管理：active child、焦点随活跃子项移动（概念参照，仓库已弃维护）（2026-12-13 加入）
+- 取源限制（v93）：developer.android.com 的 TV 设计页两次 fetch failed，Android TV 数值未验证、不引用。

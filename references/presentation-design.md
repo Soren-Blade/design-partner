@@ -498,15 +498,6 @@
 | 正文 | 24–28pt | **28–32pt** | 同上 |
 | 最小字号 | 24pt | **28pt** | 线上不低于 28pt |
 
-### 10.2 线上演示工具适配
-
-| 工具 | 共享方式 | 注意事项 |
-|---|---|---|
-| Zoom | 共享屏幕 → 全屏 | 关闭通知，用幻灯片放映模式 |
-| Teams | 共享 → PowerPoint Live | 支持实时协作，观众可自行翻页 |
-| Google Meet | 共享屏幕 → 标签页 | 共享标签页比共享屏幕流畅 |
-| Webex | 共享 → 文件 | 上传 PPT 到 Webex，不依赖本地 |
-
 ---
 
 ## 11. 中文演示场景
@@ -633,25 +624,6 @@
 - 代码生成：要 Markdown 单一源 → Slidev/Marp；要 Web 原生 → reveal.js；要 React 组件化 → spectacle。选型只看「谁维护内容、谁导出、是否需要离线」，star 数不作依据。
 - 检查：交付前至少跑一次无障碍检查器与对比度工具；光敏性内容用 PEAT 预检。具体工具清单与取源见 `SOURCES.md`。
 
-## 15. 12 场景速查
-
-| # | 场景 | 核心规则 | 参考章节 |
-|---|---|---|---|
-| 1 | **做封面** | 标题 44–60pt / 副标题 24–28pt / 留白 ≥50% / 一句话概括整场 | §3.1, §12.3 |
-| 2 | **做数据页** | 一页一图表 / 图表占 60–70% / 标注 ≥18pt / 数据为主文字为辅 | §8 |
-| 3 | **做对比页** | 左右或上下分栏 / 用表格或卡片 / 标题写结论不写"对比" | §12.1 |
-| 4 | **做引用页** | 引用文字 36–44pt 居中 / 背景纯色或全图 / 停下来让观众读 | §13.2 |
-| 5 | **做章节分隔** | 章节名 36–44pt / 大量留白 / 背景可换色但仍统一 | §5.1 |
-| 6 | **做图表动画** | 柱状图增长 / Morph 数据变化 / 不用华丽转场 | §6.5 |
-| 7 | **线上演示** | 字号 +4pt / 减少动画 / 高对比 / 关通知 | §10 |
-| 8 | **中文演示** | 黑体 26–28pt 最小 / 行距 1.4–1.6 / 中英加空格 | §11 |
-| 9 | **打印讲义** | 用 4:3 / 字号可降至 14pt / PDF 导出 / 深色背景改浅色 | §1.2, §3.2 |
-| 10 | **团队协作** | 母版定好 / 命名版式 / 统一字体嵌入 / Figma 协作 | §5 |
-| 11 | **无障碍验收** | Accessibility Checker 0 错误 / 对比度 4.5:1 / alt 文本 / 阅读顺序 | §9 |
-| 12 | **投影适配** | 16:9 / 安全区 5% / 对比度比目标高 50% / 字号 ≥24pt | §2, §7 |
-
----
-
 ## 16. 20 条反模式
 
 | # | 反模式 | 后果 | 正确做法 |
@@ -679,30 +651,6 @@
 
 ---
 
-## 17. 18 项自检
-
-| # | 检查项 | 阈值 / 要求 | ✅/❌ |
-|---|---|---|---|
-| 1 | 幻灯片比例 | 16:9（兼容用 4:3） | |
-| 2 | 安全区边距 | 四边 ≥5%（标题）/ ≥3%（内容） | |
-| 3 | 最小字号 | 现场 ≥24pt / 线上 ≥28pt / 讲义 ≥14pt | |
-| 4 | 字号一致性 | 同一层级全篇一致（母版设置） | |
-| 5 | 文字密度 | 5×5 或 1-6-6 规则（场景适配） | |
-| 6 | 一页一信息 | 可用一句话概括 | |
-| 7 | 母版占位符 | 用占位符不用手动文本框 | |
-| 8 | 版式数量 | ≤8 种，每种命名 | |
-| 9 | 转场统一 | 全篇 1 种（Fade 或 Cut） | |
-| 10 | 动画纪律 | 仅入场/逐条，禁华丽转场和声音 | |
-| 11 | 对比度 | 正文 ≥4.5:1 / 大字 ≥3:1 | |
-| 12 | 背景色一致 | 全篇统一 | |
-| 13 | 禁用红绿区分 | 用图标+颜色双重编码 | |
-| 14 | 图片 alt 文本 | 所有非装饰图片有 alt | |
-| 15 | 闪烁频率 | ≤3 次/秒 | |
-| 16 | logo 位置 | 全篇一致（除封面），高 0.5–1" | |
-| 17 | Accessibility Checker | 0 错误 | |
-| 18 | 字体嵌入 | 文件 → 保存 → 嵌入字体 | |
-
----
 
 ## 18. 可抄代码
 
@@ -759,46 +707,6 @@
   </script>
 </body>
 </html>
-```
-
-### 18.2 PowerPoint VBA 批量设置字号
-
-```vba
-' 在 PowerPoint 中按 Alt+F11 打开 VBA 编辑器
-' 批量检查所有幻灯片最小字号
-Sub CheckMinFontSize()
-    Dim minSize As Single
-    minSize = 24  ' 现场演示最小 24pt
-    
-    Dim slide As slide
-    Dim shp As Shape
-    Dim txtRange As TextRange
-    Dim i As Integer
-    Dim violations As String
-    
-    For Each slide In ActivePresentation.Slides
-        For Each shp In slide.Shapes
-            If shp.HasTextFrame Then
-                If shp.TextFrame.HasText Then
-                    Set txtRange = shp.TextFrame.TextRange
-                    For i = 1 To txtRange.Runs.Count
-                        If txtRange.Runs(i).Font.Size < minSize Then
-                            violations = violations & "Slide " & slide.SlideIndex & _
-                                " Shape " & shp.Name & _
-                                " FontSize " & txtRange.Runs(i).Font.Size & vbCrLf
-                        End If
-                    Next i
-                End If
-            End If
-        Next shp
-    Next slide
-    
-    If violations = "" Then
-        MsgBox "All fonts ≥ " & minSize & "pt ✅", vbInformation
-    Else
-        MsgBox "Violations:" & vbCrLf & violations, vbExclamation
-    End If
-End Sub
 ```
 
 ### 18.3 对比度检查（Python）
@@ -929,81 +837,6 @@ layout: fact
 # 谢谢
 
 联系方式
-```
-
-### 18.5 CSS 幻灯片安全区模拟（通用）
-
-```css
-/* 幻灯片安全区 CSS（用于 HTML 幻灯片或导出） */
-.slide {
-  width: 1920px;
-  height: 1080px;
-  position: relative;
-  overflow: hidden;
-  box-sizing: border-box;
-}
-
-/* 标题安全区：四边 5% */
-.slide-content {
-  position: absolute;
-  top: 5%;      /* 54px */
-  right: 5%;    /* 96px */
-  bottom: 5%;   /* 54px */
-  left: 5%;     /* 96px */
-}
-
-/* 标题区 */
-.slide-title {
-  font-size: 32pt;
-  font-weight: 700;
-  margin-bottom: 20px;
-  min-height: 80px;
-}
-
-/* 正文区 */
-.slide-body {
-  font-size: 24pt;
-  line-height: 1.5;
-  color: #333;
-}
-
-/* 页脚区 */
-.slide-footer {
-  position: absolute;
-  bottom: 2%;
-  left: 5%;
-  right: 5%;
-  font-size: 14pt;
-  color: #999;
-  display: flex;
-  justify-content: space-between;
-}
-
-/* 三分法辅助线（开发时用） */
-.slide.grid::before,
-.slide.grid::after {
-  content: '';
-  position: absolute;
-  background: rgba(255, 0, 0, 0.2);
-  z-index: 1000;
-  pointer-events: none;
-}
-.slide.grid::before {
-  top: 33.33%;
-  bottom: 33.33%;
-  left: 0;
-  right: 0;
-  border-top: 1px solid rgba(255,0,0,0.2);
-  border-bottom: 1px solid rgba(255,0,0,0.2);
-}
-.slide.grid::after {
-  left: 33.33%;
-  right: 33.33%;
-  top: 0;
-  bottom: 0;
-  border-left: 1px solid rgba(255,0,0,0.2);
-  border-right: 1px solid rgba(255,0,0,0.2);
-}
 ```
 
 ### 18.6 Python-pptx 生成幻灯片模板

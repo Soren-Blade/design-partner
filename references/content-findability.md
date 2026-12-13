@@ -20,8 +20,6 @@
 
 39 份参考里，「搜索体验 / 内容可发现性」没有独立资产。缺口用 `dp_search.py` 与全域词频统计判定为**结构性空白**，不是覆盖不足。
 
-**缺口实测**（本轮 `python scripts/dp_search.py "搜索体验 筛选器 自动补全 无结果"` / `"信息气味 链接标签 可扫读"` / `"Flesch 阅读等级 简明语言"` + `grep -ric` 全域统计）：命中最多的 `design-measurement-research.md`（14 次，但都是研究方法口径）、`navigation-ia.md`（6 次，集中在 §4 信息气味一句与 §10 搜索协同五条）、`visual-hierarchy-gestalt.md`（4 次，讲眼动不讲内容）、`knowledge-map.md`（4 次目录条目）、`feedback-states.md`（1 次，零结果空态一行）、`ux-writing.md`（1 次，§14.3 文案可读性）。**没有任何一份**覆盖：站内搜索完整链路（入口可见性 → 输入 → 联想 → 结果 → 零结果）、链接目的的 WCAG 契约族（2.4.4 / 2.4.9 / 2.4.6 / 3.2.4 / 3.3.2）、APG combobox 的 ARIA 与键盘契约、阅读等级（SC 3.1.5）与简明语言规范、可发现性的度量（tree testing / findability / directness）。
-
 上游文件都在**用**这些结论：`navigation-ia.md §4` 写「信息气味」却没给定义与可验收口径；`§10` 写「联想列表 `role="combobox"`+`listbox`」却没给 `aria-activedescendant` / DOM focus 契约；`feedback-states.md §6` 写了 GOV.UK 404 口径却没解释为什么「不给面包屑」与 SC 2.4.8 的张力如何裁决；`ux-writing.md §14.3` 谈可读性却没区分「合规门槛」与「英文公式」。缺了这一层，「文案简短点」「搜索放右上」就永远是没有理由的口诀。
 
 **与相邻支柱的对照**：`visual-hierarchy-gestalt.md` 回答「目光先看哪」，`typography-system.md` 回答「字怎么排」，本文件回答「**用户带着一个具体问题时，能不能靠线索一路走到答案，并在每一步都确信自己没走错**」。这是注意力链路的下游，也是 `navigation-ia.md` 结构链路的验收端。

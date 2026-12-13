@@ -3,7 +3,7 @@
 **把模糊的想法，变成有品味、可执行的设计决策。** 它不是一本规范手册，而是一条判断流程：
 先问清约束，再并置三个方向，然后带着代价选一个，最后用证据自检。
 
-`当前版本 v92` · 本页由 `scripts/build_readme.py` 生成于 2026-12-11 · 生成器与 `CHANGELOG.md` 同源
+`当前版本 v93` · 本页由 `scripts/build_readme.py` 生成于 2026-12-13 · 生成器与 `CHANGELOG.md` 同源
 
 ---
 
@@ -40,7 +40,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
     自检：5 秒内能否说出「这是监控」？缩小到 320px 后主按钮还在首屏？暗色下状态色对比度过 4.5:1？
 ```
 
-## 资产一览（72 份，按需读）
+## 资产一览（73 份，按需读）
 
 | 组 | 资产 | 行 | 节 |
 |---|---|---:|---:|
@@ -75,7 +75,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 界面与交互 | [`empty-states.md`](references/empty-states.md) · 空状态与零数据位（Empty States & Zero-Data） | 254 | 16 |
 | 界面与交互 | [`navigation-ia.md`](references/navigation-ia.md) · 导航与信息架构 · Navigation & Information Architecture | 279 | 15 |
 | 界面与交互 | [`overlays-modality.md`](references/overlays-modality.md) · 叠加层与模态性：判型、焦点契约、顶层栈与非模态消隐 | 914 | 25 |
-| 界面与交互 | [`content-findability.md`](references/content-findability.md) · 内容可发现性与可扫读性（Content Findability / Search UX / Scannability） | 905 | 27 |
+| 界面与交互 | [`content-findability.md`](references/content-findability.md) · 内容可发现性与可扫读性（Content Findability / Search UX / Scannability） | 903 | 27 |
 | 界面与交互 | [`direct-manipulation.md`](references/direct-manipulation.md) · 直接操纵与指针交互（Direct Manipulation / Pointer, Gesture & Drag-and-Drop） | 876 | 27 |
 | 界面与交互 | [`keyboard-shortcuts-command-palette.md`](references/keyboard-shortcuts-command-palette.md) · 键盘快捷键与命令面板（Keyboard Shortcuts & Command Palette）：把「记不住的按键」做成可发现、可关闭、可重 | 915 | 17 |
 | 界面与交互 | [`onboarding-first-run.md`](references/onboarding-first-run.md) · -*- coding: utf-8 -*- | 883 | 25 |
@@ -84,7 +84,7 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 界面与交互 | [`realtime-collaboration.md`](references/realtime-collaboration.md) · 实时协作与多人编辑（Real-time Collaboration & Presence） | 745 | 22 |
 | 界面与交互 | [`offline-sync-ux.md`](references/offline-sync-ux.md) · 离线与同步 UX：把「网络不可靠」变成可判断的承诺 | 216 | 11 |
 | 界面与交互 | [`video-player-captions.md`](references/video-player-captions.md) · 视频播放器与字幕（Video Player UX & Captions / Subtitles / WebVTT） | 586 | 14 |
-| 领域与商业 | [`presentation-design.md`](references/presentation-design.md) · 演示文稿与幻灯片版式（Presentation Design） | 1094 | 19 |
+| 领域与商业 | [`presentation-design.md`](references/presentation-design.md) · 演示文稿与幻灯片版式（Presentation Design） | 927 | 17 |
 | 领域与商业 | [`email-design.md`](references/email-design.md) · 邮件设计与 EDM 排版（HTML Email Design / EDM Layout） | 823 | 22 |
 | 领域与商业 | [`pricing-checkout.md`](references/pricing-checkout.md) · 定价页与结账流程（Pricing & Checkout） | 421 | 19 |
 | 领域与商业 | [`pricing-localization.md`](references/pricing-localization.md) · 定价本地化（Pricing Localization）：币种、含税口径、地区价差与法定原价 | 466 | 15 |
@@ -115,11 +115,12 @@ python scripts/memory.py stats                         # 记忆里到底有多�
 | 未归组（请补 GROUPS） | [`permissions-roles-ui.md`](references/permissions-roles-ui.md) · 权限与角色管理界面：模型选型、有效权限、危险变更 | 137 | 8 |
 | 未归组（请补 GROUPS） | [`print-export.md`](references/print-export.md) · 打印与导出（Print & PDF Export）：纸张、分页、去色可读、页眉页脚 | 195 | 10 |
 | 未归组（请补 GROUPS） | [`settings-preferences.md`](references/settings-preferences.md) · 设置与偏好 — Settings & Preferences | 89 | 8 |
+| 未归组（请补 GROUPS） | [`tv-tenfoot-ui.md`](references/tv-tenfoot-ui.md) · 电视大屏与 10 英尺界面（TV / 10-foot UI） | 103 | 8 |
 | 未归组（请补 GROUPS） | [`version-history-recovery.md`](references/version-history-recovery.md) · 版本历史与恢复：把「还能回来」做成可验收的承诺 | 76 | 10 |
 
 ## 记忆与成长
 
-- 反馈日志：`memory/journal.jsonl`，95 条记录，其中 7 条带真实用户反馈
+- 反馈日志：`memory/journal.jsonl`，96 条记录，其中 7 条带真实用户反馈
 - 用户画像：`memory/profile.md`（50 行）；规则只在同一偏好出现 ≥2 次后晋升
 - 历史：`CHANGELOG.md`（每轮一行摘要）；取源口径：`SOURCES.md`
 - 成长协议：一进一出（新增 N 字符必须删掉 N 字符）、`SKILL.md` ≤ 500 行、单份资产 ≤ 1,200 行、

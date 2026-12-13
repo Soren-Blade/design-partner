@@ -13,6 +13,8 @@
 
 **同轮修掉一处会自我制造改动的生成器缺陷**：`scripts/build_readme.py` 原用 `time.strftime('%Y-%m-%d')` 填 `{{DATE}}`，跨过零点后 `--check` 必然判过期，逼着重新生成一个只变日期的 README（还会被当成真实改动提交）。改为 `version_date()`——从 `CHANGELOG.md` 当前版条目取 `## vNN · YYYY-MM-DD` 的日期，README 日期与版本同源；每次发版改 CHANGELOG 的人写哪天，README 就显示哪天。
 
+**发布**：`scripts/publish_github.py` 走 Git Data API 推送两个提交——`02e29b4`（v93 正文）→ `102ba4c`（README 日期来源修正，parent `02e29b4`），远端 `main` 已指向 `102ba4c`（API 已核对 sha/parent/tree）。本地同树提交为 `c5a6fe5`（tree `07fb4dd` 与远端一致）；`git fetch` 因 `github.com:443` 连续 `SSL_read: Connection was reset` / 超时未成功，`origin/main` 本地引用仍停在 `02e29b4`，下次联网 `git fetch origin main` 后执行 `git reset --soft origin/main` 即对齐。
+
 **本轮被推翻的旧判断**：「安全区是标清过扫时代的遗留，1080p 电视不再需要」不成立——Apple tvOS 仍要求上/下 60pt、左右 80pt，理由是 `TV compatibility settings or overscan cropping`（不同机型仍会裁边）；把安全区当装饰直接缩到 24pt，会在部分机型上切掉标题。另一条：「聚焦放大只是视觉糖」也不成立——它反过来决定了布局：可聚焦元素之间必须有 padding、最小垂直间距 100pt，于是 1080p 一屏只放 3–4 行；把 100pt 压到 60pt，放大态就会重叠，这是布局约束不是审美偏好。
 
 ---

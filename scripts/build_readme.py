@@ -62,6 +62,18 @@ def version() -> str:
     return m.group(1) if m else "v0"
 
 
+def version_date() -> str:
+    """用当前版 CHANGELOG 条目的日期，不用 time.strftime('%Y-%m-%d')。
+
+    旧写法把「今天」写进 README，于是跨过零点后 `--check` 必然报过期，
+    逼着人重新生成一个只有日期变化的 README（还会被当成一次真实改动提交）。
+    版本日期与 CHANGELOG 同源：改文件的人写哪天，README 就显示哪天。
+    """
+    text = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    m = re.search(r"^## v\d+\s*·\s*(\d{4}-\d{2}-\d{2})", text, re.M)
+    return m.group(1) if m else time.strftime("%Y-%m-%d")
+
+
 def refs() -> list:
     out = []
     for p in sorted((ROOT / "references").glob("*.md")):
@@ -127,7 +139,7 @@ def render() -> str:
     tpl = TEMPLATE.read_text(encoding="utf-8")
     return (tpl
             .replace("{{VERSION}}", version())
-            .replace("{{DATE}}", time.strftime("%Y-%m-%d"))
+            .replace("{{DATE}}", version_date())
             .replace("{{REF_COUNT}}", str(len(items)))
             .replace("{{ASSET_TABLE}}", asset_table(items))
             .replace("{{JOURNAL_ROWS}}", str(stats["rows"]))

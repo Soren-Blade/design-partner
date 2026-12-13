@@ -11,6 +11,8 @@
 
 **一进一出**（按 UTF-8 字符实测）：新增 `tv-tenfoot-ui.md` +4,325；`SKILL.md` +271（版本行 v93 ＋ §4.4 路由行 ＋ description 触发词「电视/TV/遥控器焦点/10 英尺大屏」＋ 资产数 72→73）；删 `presentation-design.md` −4,177（§15 12 场景速查与 §17 18 项自检两张纯清单、§10.2 线上工具适配表——工具已归 §14 与 `SOURCES.md`——以及 §18.2 VBA 批量字号、§18.5 CSS 安全区模拟两段代码，其数值已由 §2/§3 的表格与本轮新资产覆盖，正文保留 reveal.js / Slidev / python-pptx 三套示例）；删 `content-findability.md` −571（§0「缺口实测」过期自查记录，所覆盖链路已入正文）。**正文档净 −152**，满足一进一出。README 派生重建；SOURCES 追加 v93 段（含失败来源）；websites.txt +5 条 + 1 条取源限制（取源台账，不入资产账）。
 
+**同轮修掉一处会自我制造改动的生成器缺陷**：`scripts/build_readme.py` 原用 `time.strftime('%Y-%m-%d')` 填 `{{DATE}}`，跨过零点后 `--check` 必然判过期，逼着重新生成一个只变日期的 README（还会被当成真实改动提交）。改为 `version_date()`——从 `CHANGELOG.md` 当前版条目取 `## vNN · YYYY-MM-DD` 的日期，README 日期与版本同源；每次发版改 CHANGELOG 的人写哪天，README 就显示哪天。
+
 **本轮被推翻的旧判断**：「安全区是标清过扫时代的遗留，1080p 电视不再需要」不成立——Apple tvOS 仍要求上/下 60pt、左右 80pt，理由是 `TV compatibility settings or overscan cropping`（不同机型仍会裁边）；把安全区当装饰直接缩到 24pt，会在部分机型上切掉标题。另一条：「聚焦放大只是视觉糖」也不成立——它反过来决定了布局：可聚焦元素之间必须有 padding、最小垂直间距 100pt，于是 1080p 一屏只放 3–4 行；把 100pt 压到 60pt，放大态就会重叠，这是布局约束不是审美偏好。
 
 ---

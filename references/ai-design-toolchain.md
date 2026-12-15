@@ -406,15 +406,9 @@ DESIGN.md 里的色值/字号/间距必须与 `design-tokens.md` 的三层架构
 
 ## 13. AI 设计工具链五层地图与选型（2026-11-06 快照）
 
-> star 数不进入判断（本库硬禁令）；只登记能决定能否上生产的三件事：**许可、是否活源（pushed_at）、输出能否验收**。许可取 `license.spdx_id`；`NOASSERTION` 不代表无许可，商用前必须自己读 LICENSE。拿不到原文的线索一律不写入。
+> 只登记能决定「能否上生产」的三件事：许可、活源、输出可验收；star 不进判断。`NOASSERTION` 不代表无许可，商用前自读 LICENSE。
 
-- **L2 生成**：ComfyUI（**GPL-3.0**，传染性，商业集成先评估）；stable-diffusion-webui（**AGPL-3.0**，推送已趋缓）。
-- **L3 编辑**：ControlNet（Apache-2.0，**已近 3 年未推送**，只当参考不当活源）；segment-anything（Apache-2.0，同样趋缓）；Real-ESRGAN（BSD-3-Clause，友好）；upscayl（**AGPL-3.0**，桌面超分）。
-- **L4 代码化**：screenshot-to-code（MIT，最活跃，产出必须过 §21.4 验收）；Figma-Context-MCP（MIT，与 `handoff-collaboration.md` §7.4 Code Connect 是不同层：这里给模型喂设计数据，Code Connect 给开发者看真实组件）；builder（MIT，可视化搭建）。
-- **画布/协作**：tldraw（**NOASSERTION**，许可需单独确认）。
-- **规范/风格**：awesome-design-md（MIT，54 个真实产品 DESIGN.md）；impeccable（Apache-2.0，§11 判据来源）。
-- **提示词**：awesome-chatgpt-prompts（**NOASSERTION**，别整段复制进商业代码）；openai-cookbook（MIT）；prompt-eng-interactive-tutorial（无 license 字段）；google-gemini/cookbook（Apache-2.0）。
-- **编辑器**：cursor（无 license 字段，仓库仅 issue 跟踪）；TypeScript（Apache-2.0，对照组）。
+- **不登记仓库名与许可清单**：工具/库的许可与活源按 §13.1 三问现场用 GitHub API 复核（`license.spdx_id`、`pushed_at`）；写进资产的清单半年就过期，star 也不作证据。
 
 **实测中 404 的线索（已剔除，不臆造）**：`soma-shah/Figma-Context-MCP`、`Motiff/motiff`。
 
@@ -546,7 +540,7 @@ DESIGN.md 里的色值/字号/间距必须与 `design-tokens.md` 的三层架构
 
 ---
 
-## 21. 6 段可抄代码
+## 21. 4 段可抄代码
 
 ### 21.1 标识合规 checklist（放进 CI，纯 Python 无依赖）
 
@@ -643,21 +637,9 @@ if __name__ == "__main__":
 </context>
 ```
 
-### 21.3 DESIGN.md 最小可用骨架（九章，第 9 章不可省）
+### 21.3 DESIGN.md 骨架
 
-```markdown
-# DESIGN.md
-## 1. Visual Theme & Atmosphere   <!-- 一句话气质 + 一句反气质 -->
-## 2. Color Palette & Roles       <!-- 语义名 → token 名，不写散落 hex -->
-## 3. Typography Rules            <!-- 字族/层级表/中文回退栈 -->
-## 4. Component Stylings          <!-- 按钮/卡片/输入 + 9 态 -->
-## 5. Layout Principles           <!-- spacing scale / grid / 留白 -->
-## 6. Depth & Elevation           <!-- 阴影层级，暗色靠提亮不靠阴影 -->
-## 7. Do's and Don'ts             <!-- 至少 5 条 DON'T -->
-## 8. Responsive Behavior         <!-- 断点 / 折叠 / 触摸目标 -->
-## 9. Agent Prompt Guide          <!-- 3–5 条生成指令 + 可直接用的 prompt -->
-> 生成前必读 references/design-md-format.md；数值一律取自 design-tokens.md。
-```
+九章骨架与填充规则只在 `design-md-format.md` 维护一份；这里不抄第二份（抄两份必漂移）。
 
 ### 21.4 AI 生成界面自动验收（HTML 静态扫描，零依赖）
 
@@ -718,30 +700,9 @@ if __name__ == "__main__":
     sys.exit(1 if lost else 0)
 ```
 
-### 21.6 AI 输出 eval 清单（YAML，换模型快照时全量跑）
+### 21.6 AI 输出 eval 清单（换模型快照时全量跑）
 
-```yaml
-# ai_eval.yaml —— 与 §15 的 SemVer 规则配套，进 CI
-model_snapshot: "pinned-model-2026-11-06"   # 官方要求固定快照
-prompt_version: "design-brief@3.0.0"        # 改默认措辞 = MAJOR
-fixtures:
-  - id: landing-b2b
-    context: references/design-md-format.md
-    expect_tokens: ["--color-primary", "--space-4"]
-    forbid: ["#000", "#fff", "紫蓝渐变", "Click here"]
-    must_cover_states: 9
-    must_have_alt: true
-    must_have_focus: true
-    must_keep_ai_label: true               # 第 4 条：导出件含显式标识
-checks:
-  - token_name_only          # 禁止散落 hex / px（§12.12）
-  - ai_slop_test             # §11.1 三人盲测人工判定
-  - label_survival           # §21.5
-  - ui_audit                 # §21.4
-  - a11y_contrast            # accessibility.md §2，4.5:1 / 3:1 不四舍五入
-  - nine_states              # handoff-collaboration.md §5
-  - i18n_expansion           # i18n-localization.md §2，microcopy 2–3× 弹性
-```
+固定模型快照与 prompt 版本（§15）；每类产物留 1–3 个 fixture，断言：只用 token 名、九态齐全、有 alt 与 focus、导出件保留显式标识。校验项固定这七条——token 名、Slop Test（§11.1）、标识存活（§21.5）、UI 审计（§21.4）、对比度不四舍五入、九态（`handoff-collaboration.md` §5）、i18n 膨胀 2–3×（`i18n-localization.md` §2）。
 
 ---
 
@@ -768,10 +729,10 @@ checks:
 - `awesome-design-md`（54 个 DESIGN.md、九章格式、项目类型→风格映射）→ https://github.com/VoltAgent/awesome-design-md （MIT）
 - Google Stitch DESIGN.md format：https://stitch.withgoogle.com/docs/design-md/format/ —— **本轮该页抓取失败，九章结构以 `references/design-md-format.md` 与本技能既有资产为准，未从该 URL 引入新数值**。
 
-**GitHub REST API 实测（2026-11-06）**：见 §13 表格，18 个仓库逐条 `GET /repos/{owner}/{repo}` 取 `stargazers_count` / `license.spdx_id` / `pushed_at` / `archived`；`soma-shah/Figma-Context-MCP`、`Motiff/motiff` 返回 404 已剔除。
+**GitHub REST API 实测（2026-11-06）**：18 个仓库逐条 `GET /repos/{owner}/{repo}` 取 `license.spdx_id` / `pushed_at` / `archived`；`soma-shah/Figma-Context-MCP`、`Motiff/motiff` 返回 404 已剔除。**仓库清单已于 v94 删除**（清单半年就过期，且 star 不作证据），只保留仍生效的判据：见本文件 §13.1 与相关资产内的「许可红灯 / 活源」结论。
 
 **取源纪律**：Adobe Firefly 商业安全页（本轮 404）与 Google Stitch format 页（本轮 fetch failed）**未取得原文，其具体承诺与数值一律不写入本资产**；GB 45438-2025 的显式标识时长/尺寸等具体数值同样未逐字取得，只保留网信办专家解读中可验证的"标准规定了显式标识的时长、尺寸与隐式标识要素"这一结论，落地以国标全文为准。
 
 ---
 
-> **本轮让哪类问题不再含糊**：①「AI 生成素材能不能商用、要不要打标」→ 中国 14 条逐条设计动作清单 + 中欧美三法域矩阵；②「提示词算不算作者」→ USCO 原文裁决 + 可举证创作链五步；③「打了标/C2PA 是不是就安全」→ 三概念分离表；④「AI 生成界面怎么验收」→ AI Slop Test + 12 类缺陷索引 + 20 项自检 + 4 段可运行脚本。**只多了几条链接不算升级，这四条都给了可判 PASS/FAIL 的口径。**
+> **本轮让哪类问题不再含糊**：①「AI 生成素材能不能商用、要不要打标」→ 中国 14 条逐条设计动作清单 + 中欧美三法域矩阵；②「提示词算不算作者」→ USCO 原文裁决 + 可举证创作链五步；③「打了标/C2PA 是不是就安全」→ 三概念分离表；④「AI 生成界面怎么验收」→ AI Slop Test + 12 类缺陷索引 + 20 项自检 + 3 段可运行脚本 + 1 段 prompt 模板。**只多了几条链接不算升级，这四条都给了可判 PASS/FAIL 的口径。**

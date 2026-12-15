@@ -342,7 +342,7 @@ Web 通知只有「允许/不允许」，**没有** iOS 的 interruptionLevel，
 
 ### 10.1 免打扰（DND / quiet hours）
 
-- **窗口必须支持跨午夜**：22:00–08:00 是最常见的默认，代码里若写成 `start <= h < end` 会算出空集（§21 的 `in_quiet` 有跨午夜分支）。
+- **窗口必须支持跨午夜**：22:00–08:00 是最常见的默认，代码里若写成 `start <= h < end` 会算出空集（跨午夜窗口要单独写 `start > end` 分支）。
 - **时区按用户本地**，不是服务器时区；旅行中改时区要跟着变（用 IANA 时区 ID 存，不要存固定偏移）。
 - **破窗规则**：只有紧急度 ≥3（Critical / 安全告警 / 本人正在等待）允许破窗；其余延迟到窗口结束后**第一条**批量投递，不逐条补发。
 - **补发上限**：窗口结束后一次最多投 1 条摘要，不是把夜里攒的 8 条依次弹出来。
@@ -525,7 +525,7 @@ created ──► queued ──► sent ──► delivered ──► opened ─
 
 ### 15.2 三条工程铁律
 
-1. **幂等**：每条通知带 `dedupe_key` + 服务端唯一索引；重试不会产生第二条（§21 的 `route_notification` 先去重再判层）。
+1. **幂等**：每条通知带 `dedupe_key` + 服务端唯一索引；重试不会产生第二条（先去重再判层）。
 2. **顺序用 `seq` 不用时间戳**：跨设备时钟不同，时间戳排序会翻转；服务端单调 `seq` 是唯一可靠顺序，客户端只上报「已读到最后 seq=N」。
 3. **已读是账户级写入**：任一设备标记已读 → 服务端落库 → 其他设备下次同步时拉 `seq > N` 的增量并清除本地未读。
 
@@ -565,18 +565,13 @@ created ──► queued ──► sent ──► delivered ──► opened ─
 
 ---
 
-## 17. GitHub 生态实测（2026-11-13）
+## 17. 生态选型判断（仓库快照已删，2026-12-16）
 
-**选型三问照旧**：① **许可**能不能商用（`NOASSERTION` = 无法确认，一律按红灯处理）；② `pushed_at` 是否还在维护；③ 能不能被**验收**（有测试/有文档/能自托管）。星数只作参考，不作依据。
+许可 / 维护 / 可验收三问与现场查法见 `ai-design-toolchain.md` §13.1：用 GitHub API 读 `license.spdx_id` 与 `pushed_at`，`NOASSERTION` 按红灯；不记星数、不登记仓库许可快照（随时变化）。
 
-**许可事实（2026-11-13；不记 star）**：`ntfy`（Apache-2.0）、`apprise`（BSD-2-Clause）许可干净、可自托管；`novu`、`gotify`、`web-push` 为 `NOASSERTION`，商用前查 LICENSE 原文；toast 三件套（radix / sonner / react-hot-toast）均 MIT；`w3c/push-api`、`whatwg/notifications` 是规范文本，作权威依据读、不作依赖。
-
-**曾用名（不核名称就引用等于写错）**：`magicbell-io/magicbell-js` → `magicbell/magicbell-js`；`knocklabs/knock` → `knocklabs/javascript`；`OneSignal-Web-SDK` → `OneSignal-Website-SDK`；`serviceworker-cookbook`（2022 归档）→ `mdn/…`；`web-push-codelab`（2023 归档）只作历史参照。
-
-**三条选型建议（工程约定）**：
-1. **in-app toast ≠ 通知系统**：sonner / react-hot-toast / Radix Toast 解决的是「页面内的瞬时反馈」，不要拿它当消息中心或推送（边界归 `feedback-states.md`）。
-2. **自托管优先看 ntfy / gotify**：前者许可干净、有 Web 端；后者轻但许可未声明。
-3. **Web Push 的最小实现 = Service Worker + `PushManager.subscribe` + VAPID 密钥 + `web-push` 发送**；四件缺一件就跑不通，且**必须 HTTPS**（localhost 例外）。
+1. **in-app toast ≠ 通知系统**：sonner / react-hot-toast / Radix Toast 是「页面内瞬时反馈」，不是消息中心或推送（边界归 `feedback-states.md`）。
+2. **自托管做通知先查许可再选型**：许可字段必须读 LICENSE 原文。
+3. **Web Push 最小实现 = Service Worker + `PushManager.subscribe` + VAPID 密钥 + 发送服务**；缺一不通，且必须 HTTPS（localhost 例外）。
 
 ## 18. 十二个场景（判型 → 动作）
 
@@ -632,10 +627,8 @@ created ──► queued ──► sent ──► delivered ──► opened ─
 
 ### 18.8 进行中的过程（配送、赛事、计时）
 
-- **通道**：实时活动 / 锁屏常驻，而不是连续 push。
-- **更新纪律**：只在新内容可用时更新；不要与 push 同时就同一更新双发（Apple HIG：*"don't use push notifications alongside Live Activities for the same updates"*）。
-- **结束**：结束后 15–30 分钟内收起；不要停留在「已送达」状态一整天。
-- **频率**：系统对每小时推送预算有限流，超了会被节流（无公开具体数字，§23）。
+- **该节已独立**：表面选择（小组件 / 实时活动 / 推送）、四种呈现、8 小时上限、锁屏敏感信息与结束后收起时长，见 `widgets-live-activities.md` §0–§3。
+- 通知通道侧只保留一条：**同一更新的 push 不与 Live Activity 双发**；系统对实时活动每小时推送有限流（无公开数字，§23 第 10 条）。
 
 ### 18.9 多设备与多端已读
 
@@ -710,184 +703,9 @@ created ──► queued ──► sent ──► delivered ──► opened ─
 19. 角标/未读对读屏有等价文本（不依赖图形）？
 20. 有打开率 / 关闭率 / 退订率 / 打扰投诉四项度量，且能按类别拆？
 
-## 21. 五段可抄代码（严格模式实跑 5/5 rc=0）
+## 21. 行为契约代码（已移除，2026-12-16）
 
-五段合成一个模块在 Python 3.11 下 `python -X utf8` 实跑通过（`assert` 全过、退出码 0）。它们不是示例伪码，是可以直接放进仓库的行为契约：**改任何一条规则，对应断言会红**。
-
-### 21.1 渠道与时机路由：先判层，再决定发不发 / 走哪条通道 / 什么时候发 ──
-
-**用法**：`event` 由业务侧构造，`prefs` 由偏好页（§11）落库生成；判层顺序**不可换**（去重 → 合规 → 紧急度 → 免打扰 → 渠道回退）。
-
-```python
-from datetime import datetime, timedelta, timezone
-
-
-def route_notification(
-    event,
-    prefs,
-    now,
-    tz_offset_hours=8,
-    quiet=(22, 8),
-    seen=None,
-    dedupe_window_hours=24,
-):
-    """返回 (verdict, channel, deliver_at, reason)。
-
-    event: {"key": str, "urgency": 0-3, "kind": "transactional|marketing|system"}
-    prefs: {"channels": {"push": bool, "email": bool, "inapp": bool},
-            "marketing_opt_in": bool,
-            "quiet_hours_enabled": bool}
-    判层顺序不可换：去重 → 合规 → 紧急度 → 免打扰 → 渠道回退。
-    """
-    seen = seen or {}
-    if event["kind"] == "marketing" and not prefs.get("marketing_opt_in"):
-        return ("drop", None, None, "marketing without opt-in")
-
-    key = event["key"]
-    last = seen.get(key)
-    if last is not None:
-        gap = now - last
-        if gap < timedelta(hours=dedupe_window_hours):
-            return ("drop", None, None, "duplicate within window")
-
-    ch = prefs["channels"]
-    if event["urgency"] >= 3:
-        if not (ch["push"] or ch["email"] or ch["inapp"]):
-            return ("drop", None, None, "all channels disabled")
-        return ("send", "push" if ch["push"] else "inapp", now, "critical bypasses quiet")
-
-    if prefs.get("quiet_hours_enabled") and in_quiet(now, quiet, tz_offset_hours):
-        if event["urgency"] >= 2:
-            return ("send", "inapp" if ch["inapp"] else "push", now, "time-sensitive breaks quiet")
-        return ("defer", "digest", next_allowed(now, quiet, tz_offset_hours), "quiet hours")
-
-    for channel in ("push", "inapp", "email"):
-        if ch.get(channel):
-            return ("send", channel, now, "first enabled channel")
-    return ("drop", None, None, "all channels disabled")
-
-
-def in_quiet(now, quiet, tz_offset_hours=8):
-    """免打扰窗口判定：支持跨午夜（22→8）与 24h 窗口（0→0 视为整天关闭）。"""
-    start, end = quiet
-    h = now.astimezone(timezone(timedelta(hours=tz_offset_hours))).hour
-    if start == end:
-        return True
-    if start < end:
-        return start <= h < end
-    return h >= start or h < end
-
-
-def next_allowed(now, quiet, tz_offset_hours=8):
-    """免打扰结束后的第一个可投递时刻（本地 end 点，返回 UTC）。"""
-    start, end = quiet
-    tz = timezone(timedelta(hours=tz_offset_hours))
-    local = now.astimezone(tz)
-    target = local.replace(hour=end, minute=0, second=0, microsecond=0)
-    if target <= local:
-        target += timedelta(days=1)
-    return target
-```
-
-### 21.2 角标状态机：nil ≠ 0，清零要同时清通知中心 ──
-
-**用法**：服务端保存 `count` 与 `cleared_seq`，客户端只上报「读到 seq=？」；`apply(None)` 保持现状，`apply(0)` 清角标并入队一次清空指令。
-
-```python
-class BadgeState:
-    """badge 三态语义（照 Apple `applicationIconBadgeNumber` 契约）。
-
-    set(0)   → 移除当前角标，并清空通知中心里本应用的通知
-    set(n>0) → 显示该数字
-    set(None)→ 保持现状（不是清除，写成 0 才是清除）
-    """
-
-    def __init__(self):
-        self.count = 0
-        self.cleared_seq = 0
-
-    def apply(self, value):
-        if value is None:
-            return self.count
-        if value < 0:
-            raise ValueError("badge count must be >= 0")
-        if value == 0:
-            self.count = 0
-            self.cleared_seq += 1
-            return 0
-        self.count = value
-        return self.count
-
-    def display(self, cap=99):
-        if self.count <= 0:
-            return None
-        return "99+" if self.count > cap else str(self.count)
-```
-
-### 21.3 通知偏好数据结构：营销默认关、交易默认开、粒度到「类型 × 渠道」 ──
-
-**用法**：写成偏好页的断言测试——营销类默认开会在 CI 直接失败；`ALWAYS_ON` 里的类别不允许被用户关掉。
-
-```python
-LEGAL_DEFAULT_OFF = {"marketing_email", "marketing_push", "product_news"}
-ALWAYS_ON = {"security_alert", "transactional_receipt", "account_notice"}
-
-
-def validate_pref_center(categories):
-    """每个类型必须有 channels 字典，且默认值符合合规底线。"""
-    errors = []
-    for cat in categories:
-        name = cat["name"]
-        ch = cat.get("channels") or {}
-        if not ch:
-            errors.append(f"{name}: missing channels")
-            continue
-        for channel, default in ch.items():
-            if name in LEGAL_DEFAULT_OFF and default is True and not cat.get("opt_in_evidence"):
-                errors.append(f"{name}.{channel}: marketing default must be off without opt-in")
-            if name in ALWAYS_ON and default is False:
-                errors.append(f"{name}.{channel}: cannot be disabled")
-    if not any(c["name"] in LEGAL_DEFAULT_OFF for c in categories):
-        errors.append("no marketing category declared")
-    return errors
-```
-
-### 21.4 退订链路：List-Unsubscribe 必须带 One-Click，POST 才算 ──
-
-**用法**：发信前跑一遍头检查；CI 里对模板做快照，缺 `List-Unsubscribe-Post` 直接红。
-
-```python
-def check_unsubscribe_headers(headers, body_text, postal_address_required=True):
-    h = {k.lower(): v for k, v in headers.items()}
-    problems = []
-    lu = h.get("list-unsubscribe", "")
-    if "http" not in lu and "mailto" not in lu:
-        problems.append("missing List-Unsubscribe URI")
-    if "list-unsubscribe-post" not in h:
-        problems.append("missing List-Unsubscribe-Post: List-Unsubscribe=One-Click")
-    elif "one-click" not in h["list-unsubscribe-post"].lower():
-        problems.append("List-Unsubscribe-Post is not one-click")
-    if "unsubscribe" not in body_text.lower() and "退订" not in body_text:
-        problems.append("no unsubscribe link in body")
-    if postal_address_required and not h.get("x-postal-address"):
-        problems.append("missing physical postal address (CAN-SPAM)")
-    return problems
-```
-
-### 21.5 投递预算：同一用户 24h 内的非关键通知上限 ──
-
-**用法**：发送前置校验，超预算就合并或降级到摘要（§10.2），不要「攒着明天一起发」。
-
-```python
-def within_budget(sent_times, now, cap=3, window_hours=24, urgency=1):
-    if urgency >= 3:
-        return True, 0
-    recent = [t for t in sent_times if now - t < timedelta(hours=window_hours)]
-    return len(recent) < cap, len(recent)
-
-
-# ── 严格模式自测 ──
-```
+五段样本代码只复述 §6 / §8 / §9 / §12 / §15 的规则，不是设计判断；v95 删除以腾出「一进一出」预算（记录见 CHANGELOG.md）。实现按正文各节写；改规则时用回归用例验收，不对照本文件抄代码。
 
 ## 22. 来源（本轮逐字核验，2026-11-13）
 
@@ -924,7 +742,7 @@ def within_budget(sent_times, now, cap=3, window_hours=24, urgency=1):
 - NN/g · Push Notifications（五错误与「later session」口径）：https://www.nngroup.com/articles/push-notification/
 - WCAG 2.2 Understanding：SC 1.1.1 / 1.4.1 / 1.4.3 / 2.5.8 / 4.1.3
 
-**GitHub（API 实测，见 §17）**：`novuhq/novu`、`binwiederhier/ntfy`、`caronc/apprise`、`gotify/server`、`radix-ui/primitives`、`emilkowalski/sonner`、`timolins/react-hot-toast`、`web-push-libs/web-push`、`w3c/push-api`、`whatwg/notifications`。
+**GitHub**：选型三问用 GitHub REST API 现场复核（`license.spdx_id` / `pushed_at`），不登记仓库快照（2026-12-16 删，见 §17）。
 
 ---
 

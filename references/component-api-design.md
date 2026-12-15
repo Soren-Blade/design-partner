@@ -876,16 +876,13 @@ export const Default: Story = {};
 | Controls / argTypes / docgen | [Storybook · Controls](https://storybook.js.org/docs/essentials/controls)、[ArgTypes API](https://storybook.js.org/docs/api/arg-types) |
 | 设计价值观与模块化 | [Ant Design · 介绍](https://ant.design/docs/spec/introduce-cn) |
 
-### 21.2 仓库事实快照（15 仓库，2026-11-07）
+### 21.2 仓库事实（只留判据，不记清单）
 
-> star 不登记（不作为质量证据）；只记许可与最近推送，用来判「能否商用、是否活源」。
+> star 不登记（不作为质量证据）；只记许可与活源，用来判「能否商用、是不是活上游」。
 
-- **MIT**：`facebook/react`、`shadcn-ui/ui`、`ant-design/ant-design`、`mui/material-ui`、`storybookjs/storybook`、`vuejs/core`、`chakra-ui/chakra-ui`、`tailwindlabs/headlessui`、`radix-ui/primitives`。
-- **Apache-2.0**：`adobe/react-spectrum`；**NOASSERTION**：`microsoft/fluentui`、`w3c/aria-practices`；**None**：`ariakit/ariakit`——三者商用前人工复核。
-- **CC-BY-4.0**：`reactjs/react.dev`；**BSD-3-Clause**：`salesforce/design-system-react`。
-- **活源**：`tailwindlabs/headlessui` 的 `pushed_at` 距本轮快照已逾 6 个月，可读规范但别当活跃上游；其余仓库在 2026-11 前后均有推送，`archived` 全为 false。
-
-**选型三问（沿用 `ai-design-toolchain.md` 的口径，比 star 更重要）**：① 许可——`NOASSERTION` / `None` 需人工复核后再用于商业项目；② 活源——`tailwindlabs/headlessui` 的 `pushed_at` 距本轮快照已逾 6 个月，**可读其规范但别当活跃上游**；③ 组合模型——§5 的 5 种换元素 API 不通用，选型时先看它用的是哪一种，别照抄别库的写法。
+- **许可红灯**：`NOASSERTION`（`microsoft/fluentui`、`w3c/aria-practices`）与 `None`（`ariakit/ariakit`）商用前人工复核 LICENSE；MIT / Apache-2.0 / CC-BY-4.0 / BSD-3-Clause 可进商业项目。
+- **活源**：`tailwindlabs/headlessui` 的 `pushed_at` 距本轮快照（2026-11-07）已逾 6 个月，**可读其规范但别当活跃上游**。
+- **选型三问**不在此重抄：口径归 `ai-design-toolchain.md` §13.1（许可 / 活源 / 组合模型），本文件只用它做判定。
 
 ---
 
@@ -898,7 +895,7 @@ export const Default: Story = {};
 5. **W3C APG keyboard 页含未完成占位**：*"... other considerations to be added ..."* / *"... to be continued ..."* / *"To be written."*。本文件**不把占位符扩写成规范**，具体按键表以各 Pattern 页为准，不在此重抄。
 6. **Vue props 页取回结果由 fallback summary 生成**：以页面正文为准摘取 `One-Way Data Flow` / `Prop Validation` / `Boolean Casting` / `Prop Name Casing` 等段落，工具提示本身不当作规范来源。
 7. **MUI / Ant Design / Vue 的组件级逐字 API 表未逐项取得全文**：§10 的完整字段表以 **Radix Switch** 官方 API 为范例，其余库只写已核验的机制（`component` / `slots` / `slotProps`、`modelValue` / `update:modelValue`），**不臆造默认值、类型签名或数值**。
-8. **GitHub 数据安全**：本轮用 `git credential fill` 从系统凭据管理器读取有效 PAT 完成 15 次 `GET /repos` 实测；secret 文件中的旧令牌已失效（401），**未改动或覆盖任何凭据文件**。star / pushed_at 是 2026-11-07 快照，会随时间变化，引用时标注快照日期。
+8. **GitHub 数据安全**：本轮用 `git credential fill` 从系统凭据管理器读取有效 PAT 完成 15 次 `GET /repos` 实测；秘密文件中的旧令牌已失效（401），**未改动或覆盖任何凭据文件**。许可 / `pushed_at` 为 2026-11-07 快照，会随时间变化。
 9. **不臆造数值原则**：本文件出现的数字只有三类——官方明确的默认值（`asChild` 默认 `false`、`value` 默认 `"on"`）、官方明确的阈值/禁令（布尔 props >5 是**本文件给出的建议判据**，非官方数值，已标注）、以及 GitHub API 实测值。凡未取得原文的数值一律不写。
 
 ---

@@ -880,3 +880,15 @@
 - https://developer.apple.com/design/human-interface-guidelines/typography | tvOS 默认 29pt / 最小 23pt 字号表（2026-12-13 加入）
 - https://bbc.github.io/tal/widgets/focus-management.html | BBC TAL 焦点管理：active child、焦点随活跃子项移动（概念参照，仓库已弃维护）（2026-12-13 加入）
 - 取源限制（v93）：developer.android.com 的 TV 设计页两次 fetch failed，Android TV 数值未验证、不引用。
+
+## 帮助中心与客服入口（v94 加入，2026-12-14）
+- https://support.zendesk.com/hc/en-us/articles/4408845739162 | Zendesk 帮助中心文章写作：标题用问句或简单主动短语（「如何重置密码？」/「重置密码」）、一篇一题、多步流程不合并（Edited Sep 06, 2025；页面 JS 渲染，2026-12-14 取自检索摘要原文）→ references/help-support-ux.md §1
+- https://support.atlassian.com/statuspage/docs/create-an-incident/ | Atlassian Statuspage 四态逐字定义：Investigating / Identified / Monitoring / Resolved（2026-12-14 检索摘要原文）→ §3
+- https://www.atlassian.com/incident-management/tutorials/incident-communication | Atlassian 故障沟通教程（措辞与 Statuspage 页略异，本库取 Statuspage 定义）→ §3
+- https://kayako.com/blog/knowledge-base-design-examples/ | Kayako 第三方抽查 Top 100 电商：仅 53% 有位置得当的搜索框，头部零售电商 38%（只作反证「用户会找到搜索」，不作质量证据；其引用 NN/g 50–79% 阈值未复核、不写入）→ §2
+- 取源限制（v94）：Apple HIG「offering-help」页只回标题、其 JSON 端点返回 SPA 外壳；W3C WAI users/inaccessible 返回 404；Zendesk 帮助中心页为 JS 渲染，只取检索摘要原文，未取得原文处不写数值。
+
+## 小组件与实时活动（v95 加入，2026-12-16）
+- https://developer.apple.com/design/human-interface-guidelines/widgets | Apple HIG Widgets：周期刷新、不支持连续实时更新、单目的与尺寸加层、16/11pt 边距、≥11pt 文字、2s 动画、tinted/clear 渲染、visionOS 75–125% 缩放（.md 端点取全文；2026-12-16 加入）→ references/widgets-live-activities.md §1
+- https://developer.apple.com/design/human-interface-guidelines/live-activities | Apple HIG Live Activities：起止明确且 ≤8 小时、不得做广告、四种呈现、28pt 限宽圆、14pt 锁屏边距、2s 动画、4h 停留、15–30min 收起（.md 端点取全文；2026-12-16 加入）→ §2
+- 取源限制（v95）：Android 小组件/持续通知、Windows Widgets 未取源、未验证；Apple 未给更新频率上限具体数字。

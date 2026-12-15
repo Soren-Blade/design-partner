@@ -663,16 +663,9 @@ export function renderGenerated(part: GenPart): React.ReactNode {
 
 ---
 
-## 21. 仓库事实快照（2026-11-11 经 GitHub API）
+## 21. 仓库事实（只留判据）
 
-> star 不登记（不作为质量证据）；只记许可、最近推送与用途，`NOASSERTION` 表示 GitHub 未检出明确 SPDX，不代表「无许可」。
-
-- **协议层**：`ag-ui-protocol/ag-ui`（MIT，协议级事件流）。
-- **React 聊天零件**：`assistant-ui/assistant-ui`（MIT）；`ant-design/x`（未检出许可，中文生态友好，商用前核对）。
-- **全栈**：`CopilotKit/CopilotKit`（MIT，agent 与生成式 UI）。
-- **底层模型流**：`vercel/ai`（NOASSERTION）；**流式 Markdown**：`vercel/streamdown`（NOASSERTION）。
-- **成品界面参考**：`open-webui/open-webui`（NOASSERTION）。
-- 以上仓库在 2026-11 前后均有推送；`NOASSERTION` 的库进商业项目前必须自行核对 LICENSE 文件。
+> star 不登记（不作为质量证据）。协议层只留 `ag-ui-protocol/ag-ui`（MIT，事件流语义）作参考；`NOASSERTION` 一律按红灯处理，商用前自行核对 LICENSE。其余库按 `ai-design-toolchain.md` §13.1 三问现场复核——清单写进资产半年就过期。
 
 ---
 

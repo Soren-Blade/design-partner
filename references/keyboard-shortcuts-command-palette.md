@@ -592,17 +592,9 @@ kbd {
 
 ---
 
-## §10 六个库的实测与选型（GitHub API 2026-11-14）
+## §10 六个库的选型（许可与活源现场复核）
 
-### §10.1 实测表（数字全部来自 `GET /repos/{owner}/{repo}` 实时返回）
-
-**仓库事实（2026-11-14 用 GitHub API 取，仅记许可与最后 push，star/forks 不列——不作证据）**：
-
-- `dip/cmdk`（原 `pacocoursey/cmdk`，仓库已改名）MIT，最后 push 2025-10-29
-- `timc1/kbar` MIT，2026-08-10；`jamiebuilds/tinykeys` MIT，2026-09-25；`JohannesKlauss/react-hotkeys-hook` MIT，2026-11-12
-- `ccampbell/mousetrap` Apache-2.0，2023-03-15 起停更；`greena13/react-hotkeys` ISC，2023-01-04 起停更；`ssleptsov/ninja-keys` MIT，2024-07-14 后仅零星提交
-
-**读表结论**：
+- 许可 / 活源按 `ai-design-toolchain.md` §13.1 用 GitHub API 现场复核，不记快照；`dip/cmdk` 由 `pacocoursey/cmdk` 改名而来；star 不作证据。
 
 - 命令面板首选 **cmdk**（体量最大、无样式、无障碍实测过）；需要虚拟化或更强结构时用 **kbar**。
 - 通用热键层：**tinykeys**（~650 B，语法最现代）或 **react-hotkeys-hook**（React 生态默认值最完整）。
@@ -911,4 +903,3 @@ if __name__ == "__main__":
 13. **mousetrap 的 `stopCallback` 默认实现不在 README**：在官方 docs `https://craig.is/killing/mice`；README 只有 `bind` 示例。
 14. **cmdk 的 Tab 行为未实现**：README 未提，源码 keydown switch 无 Tab；本章按「不支持」写，未推测。
 15. **`johnlindquist/ninja-keys` 为 404**：npm 包对应 `ssleptsov/ninja-keys`，本章数据取自后者；未沿用任何旧 star 数。
-16. **GitHub API 数字为 2026-11-14 22:03–22:10 (+08:00) 单次实测**：star/fork/push 均会变化，引用时须注明日期。

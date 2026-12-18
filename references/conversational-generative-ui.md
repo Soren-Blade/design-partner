@@ -713,7 +713,7 @@ export function renderGenerated(part: GenPart): React.ReactNode {
 - Vercel AI SDK RSC Streaming React Components — https://sdk.vercel.ai/docs/ai-sdk-rsc/streaming-react-components
 - Vercel AI SDK UI Chatbot / `useChat` — https://ai-sdk.dev/docs/ai-sdk-ui/chatbot
 - AG-UI Events / 协议文档 — https://docs.ag-ui.com/concepts/events · https://ag-ui.com
-- GitHub API 实测仓库：`vercel/ai`、`ant-design/x`、`assistant-ui/assistant-ui`、`CopilotKit/CopilotKit`、`open-webui/open-webui`、`ag-ui-protocol/ag-ui`、`vercel/streamdown`
+- GitHub 仓库许可 / 活源：不登记清单；`NOASSERTION` 按红灯，按 `ai-design-toolchain.md` §13.1 现场复核
 
 ---
 

@@ -560,7 +560,6 @@ const limited = segments.slice(0, max).map(s => s.segment).join("");
 ## 24 · 取源与限制（公开记录）
 
 - **已逐条联网核验（官方原文）**：WCAG 2.2 Understanding SC 1.4.12（四项数值、例外、Note 1/2）；MDN `font-size`（px 不可访问、em compounding 25.6/40.96px、rem 修复）、`font-display`（五档与三阶段）、`unicode-range`（命中一个字符即整片下载）、`font-variant-numeric`（8 值 ↔ tag）、`font-feature-settings`（4 字符 ASCII tag、高层优先）；M3 `applying-type`（1.2×/1.5× 行高、tabular figures、3:1/4.5:1）；W3C clreq（§1.2 方块 1:1、§2.1.3 空白 ≤1/4 字、§4.1 存储 ASCII、§4.2.1 字素丛、§6.1.1–§6.1.3 禁则/不可拆/悬挂）；SIL OFL 1.1 全文。
-- **GitHub REST API 实测（2026-11-07，未认证读取 200）**：§19 表格九个仓库的 star / `license.spdx_id` / `pushed_at` / `archived` 均为当次实测；`NOASSERTION` 按「API 未自动识别」如实记录，未推断具体许可。`modernfontstacks/modern-font-stacks` 返回 404，已剔除，不写入。
 - **未取得、因此不臆造**：
   - **M3 15 档精确 `size / line-height / weight / tracking` 表**——官方页为动态渲染，`material-web` 的 `_md-sys-typescale.scss` 无可直接引用的字面表。只写「五角色×三尺寸」「30 = 15 baseline + 15 emphasized」「行高比率」「token 命名」，**不伪造数值**；上线前回官方页或源码。
   - clreq 的「标点挤压」「避头尾」已于 2026-11-22 补核（§6.1.1–§6.1.3，见 §16 与 `chinese-design.md` §1.5），原「未证实」记录作废；「着重号替代 italic/bold」仍未核。

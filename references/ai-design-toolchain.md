@@ -706,7 +706,7 @@ if __name__ == "__main__":
 
 ---
 
-## 22. 数据来源（全部官方原文 / 上游源码 / API 实测）
+## 22. 数据来源（官方原文 / 上游源码）
 
 **法规与官方解读**
 - 国家互联网信息办公室等四部门《人工智能生成合成内容标识办法》（国信办通字〔2025〕2 号，2025-09-01 施行）：https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm
@@ -728,8 +728,6 @@ if __name__ == "__main__":
 - `impeccable`（AI Slop Test、DO/DON'T 8 维、Design Context 纪律）→ 仓库：https://github.com/pbakaus/impeccable （Apache-2.0）
 - `awesome-design-md`（54 个 DESIGN.md、九章格式、项目类型→风格映射）→ https://github.com/VoltAgent/awesome-design-md （MIT）
 - Google Stitch DESIGN.md format：https://stitch.withgoogle.com/docs/design-md/format/ —— **本轮该页抓取失败，九章结构以 `references/design-md-format.md` 与本技能既有资产为准，未从该 URL 引入新数值**。
-
-**GitHub REST API 实测（2026-11-06）**：18 个仓库逐条 `GET /repos/{owner}/{repo}` 取 `license.spdx_id` / `pushed_at` / `archived`；`soma-shah/Figma-Context-MCP`、`Motiff/motiff` 返回 404 已剔除。**仓库清单已于 v94 删除**（清单半年就过期，且 star 不作证据），只保留仍生效的判据：见本文件 §13.1 与相关资产内的「许可红灯 / 活源」结论。
 
 **取源纪律**：Adobe Firefly 商业安全页（本轮 404）与 Google Stitch format 页（本轮 fetch failed）**未取得原文，其具体承诺与数值一律不写入本资产**；GB 45438-2025 的显式标识时长/尺寸等具体数值同样未逐字取得，只保留网信办专家解读中可验证的"标准规定了显式标识的时长、尺寸与隐式标识要素"这一结论，落地以国标全文为准。
 

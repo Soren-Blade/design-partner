@@ -51,15 +51,13 @@
 | **B 自建控件层**（HTML/CSS + 少量 JS，如 media-chrome 的 web components） | 完全可控的构型、命中区、字幕菜单、章节、品牌化 | 需要自己做状态机、键盘、ARIA、缓冲态与移动端手势 | **大多数产品界面**：需要品牌一致、需要字幕/画质/倍速菜单 |
 | **C 完整播放器框架**（video.js / shaka-player） | 插件生态、广告、DRM、HLS/DASH 适配、成熟键盘与 ARIA | 样式侵入强、升级成本高、体积大 | 有 DRM 或广告需求、需要 DASH/HLS 多协议、团队没有媒体工程能力 |
 
-GitHub API 实测（`api.github.com/repos/*`，2026-11-17 取，全部 `archived: false`）：
+**仓库取用**（许可 / 维护状态采用前按 `ai-design-toolchain.md` §13.1 现场复核）：
 
-| 仓库 | star | forks | license | pushed_at | 关键事实 |
-|---|---|---|---|---|---|
-| `videojs/video.js` | 40,211 | 7,503 | `NOASSERTION`（API name "Other"） | 2026-11-17 | v10 起明确面向 HTML + React，生态最全，**license 需人工核对**（不是标准 SPDX 标识） |
-| `sampotts/plyr` | 29,985 | 3,097 | MIT | 2026-10-21 | 官方 description 逐字含 *"Deprecated in favour of Video.js 10; security updates only."* → **新项目不要选**，老项目只做安全升级 |
-| `muxinc/media-chrome` | 2,772 | 130 | MIT | 2026-11-12 | web components 控件层，最贴「设计可控」这条路；不管流协议 |
-| `shaka-project/shaka-player` | 8,283 | 1,626 | Apache-2.0 | 2026-11-17 | DRM / DASH 强项，许可最干净 |
-| `video-dev/hls.js` | 17,058 | 2,782 | `NOASSERTION`（API name "Other"） | 2026-11-17 | HLS 在 MSE 浏览器上的事实标准；只管流不管 UI |
+- `videojs/video.js`：v10 起明确面向 HTML + React，生态最全；license 为 API `NOASSERTION`（"Other"），**需人工核对 LICENSE**。
+- `sampotts/plyr`：官方 description 逐字含 *"Deprecated in favour of Video.js 10; security updates only."* → **新项目不要选**，老项目只做安全升级。
+- `muxinc/media-chrome`：web components 控件层，最贴「设计可控」这条路；不管流协议。
+- `shaka-project/shaka-player`：DRM / DASH 强项，许可最干净。
+- `video-dev/hls.js`：HLS 在 MSE 浏览器上的事实标准；只管流不管 UI；license 为 API `NOASSERTION`，需核对。
 
 **选型结论（可直接抄）**：
 

@@ -1,4 +1,4 @@
-﻿# 设计系统文档写作：组件文档页 / 信息架构 / 版本化 / 治理
+# 设计系统文档写作：组件文档页 / 信息架构 / 版本化 / 治理
 
 > 快照 2026-11-05 · 每日升级 #17（v20 → v21）
 > 取源全部为官方原文、上游仓库源码或 GitHub REST API 实测：GOV.UK Design System 组件页源文件 `alphagov/govuk-design-system/src/components/button/index.md` 与 Contribution criteria、USWDS `uswds-site/_data/lifecycle-phases.yml` + `lifecycle-status.yml`、Carbon `docs/guides/versioning.md`、Diátaxis 四象限原文、Docusaurus 3.10.2 Versioning、Keep a Changelog 1.1.0、SemVer 2.0.0 全 11 条、Storybook Autodocs / MDX / Doc Blocks 官方文档、DTCG Design Tokens Format Module 2025.10（含 drafts 与 published 两条路径辨析）、Google developer documentation style guide（About / Highlights）、Figma Code Connect 帮助中心、NN/g Design Systems 101（2026-08-27 复审）。
@@ -926,7 +926,4 @@ for p in docs:
 - Storybook · MDX（`Meta of` full set of exports / 空行规则 / Canvas / Story / Markdown）：https://storybook.js.org/docs/writing-docs/mdx
 - Figma · Code Connect（UI vs CLI / template files / MCP / 计划与 active library 限制）：https://help.figma.com/hc/en-us/articles/23992898986135-code-connect 、https://www.figma.com/developers/code-connect
 
-**GitHub REST API 实测（2026-11-05）**：只登记许可与归档状态，star 不登记（本库硬禁令：star 不能当质量证据）。
-
-- **活跃活源**：storybookjs/storybook MIT、facebook/docusaurus MIT、mdx-js/mdx MIT、vuejs/vitepress MIT、carbon-design-system/carbon Apache-2.0、uswds/uswds NOASSERTION、olivierlacan/keep-a-changelog MIT、amzn/style-dictionary Apache-2.0、histoire-dev/histoire MIT、tajo/ladle MIT（推送趋缓）、design-tokens/community-group NOASSERTION、storybookjs/addon-designs MIT、alphagov/govuk-design-system MIT。
-- **已归档**：`Shopify/polaris`（最后推送 2026-09-11）与 `adobe/spectrum-css`（2026-10-13）均 `archived=true`。
+**仓库许可 / 归档**：不登记仓库清单（star 不作质量证据）；采用前按 `ai-design-toolchain.md` §13.1 用 `GET /repos/{owner}/{repo}` 现场复核 `license.spdx_id` 与 `archived`。

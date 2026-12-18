@@ -1027,18 +1027,7 @@ document.documentElement.dataset.reducedMotion = String(mq.matches);
 - [MDN · `prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion) — `no-preference`=false / `reduce`=true、等价简写、各系统开关
 - [W3C WAI · Understanding SC 2.3.3 Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) — AAA 原文、`essential` 例外、`motion animation` 定义、与 2.2.2 分工、C39/SCR40/Gx
 
-### 20.2 仓库实测（GitHub API，2026-11-05；只记许可与定位，★ 不当质量证据）
-
-| 仓库 | 许可 | 定位 |
-|---|---|---|
-| [sveltejs/svelte](https://github.com/sveltejs/svelte) | MIT | `transition:` / `animate:flip` 内置 |
-| [juliangarnier/anime](https://github.com/juliangarnier/anime) | MIT | 轻量 JS 动画引擎、stagger/timeline |
-| [vuejs/core](https://github.com/vuejs/core) | MIT | `<TransitionGroup>` / `.list-move` FLIP |
-| [statelyai/xstate](https://github.com/statelyai/xstate) | MIT | 状态机 / statechart / actor |
-| [hotwired/turbo](https://github.com/hotwired/turbo) | MIT | MPA 导航加速，可与跨文档转场配合 |
-| [swup/swup](https://github.com/swup/swup) | MIT | 服务端渲染站点的页面转场库 |
-
-> motion / GSAP / react-spring 的许可与定位见 `motion-system.md §12`；react-transition-group 是 NOASSERTION、维护趋缓，只当四态模型参考，不推荐生产依赖。`barba/barba` 与 `motionone/motion` 本轮 API 返回 **404**，不臆造数字；`motionone` 已并入 `motiondivision/motion`。
+> 许可 / 活源不记快照：按 `ai-design-toolchain.md` §13.1 用 GitHub API 现场复核 `license.spdx_id` / `pushed_at`；库的定位见 `motion-system.md` §12。`react-transition-group` 是 NOASSERTION、维护趋缓，只当四态模型参考，不推荐生产依赖。
 
 ---
 

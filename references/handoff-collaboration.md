@@ -1,4 +1,4 @@
-﻿# 设计交付与协作 / Design Handoff & Collaboration
+# 设计交付与协作 / Design Handoff & Collaboration
 
 > 快照 2026-11-01 · 取源：Carbon Component Checklist（definition of done 全表）、Carbon 2x Grid 与 Spacing（13 档 token 精确值）、Figma Dev Mode / Variants / Naming 官方文档、W3C DTCG Design Tokens Format 2025.10、Style Dictionary 文档、Semantic Versioning 2.0.0 全 11 条、Cucumber Gherkin 参考、NN/g Design Critiques、优设《设计走查流程》；工具 star/许可经 GitHub API 实测（2026-11-01）。
 
@@ -588,9 +588,9 @@ Carbon 的测试要求可以直接当行业基线：
 | **无障碍 AVT** | 默认态必测；**所有复杂态**（open/closed/highlighted/expanded/focused/hovered/clicked）必测 | IBM Equal Access 或 axe |
 | **读屏实测** | 人工验证播报正确 | **JAWS + VoiceOver + NVDA 三件套** |
 
-### 14.1 工具实测（2026-11-01 · GitHub API）
+### 14.1 工具选型（许可按 GitHub API 现场复核）
 
-事实（2026-11-01 GitHub API；只留许可与维护状态）：Storybook MIT、Playwright Apache-2.0、BackstopJS MIT、reg-suit MIT、addon-designs MIT（Storybook 内嵌 Figma）、chromatic-cli MIT（商业服务客户端）、DTCG community-group NOASSERTION（规范仓库），均在活跃维护；**lost-pixel 已于 2026-04-22 归档，勿新采用**。
+Storybook、Playwright、BackstopJS、reg-suit 等工具的许可 / 维护状态按 `ai-design-toolchain.md` §13.1 现场复核，不记快照；`NOASSERTION` 商用前读 LICENSE 原文；star 不作证据。
 
 **选型建议**：
 
@@ -839,4 +839,3 @@ Figma Dev Mode 自带两种 diff，走查前先用它们自查：
 - [Cucumber · Gherkin Reference](https://cucumber.io/docs/gherkin/reference/) — Given/When/Then 语义、3–5 步、可观测结果、Background 上限
 - [NN/g · Design Critiques](https://www.nngroup.com/articles/design-critiques/) — 两种评审、round robin 与 quotas（2 正 1 改）、facilitator 轮换、每周 30 分钟、五坑
 - [优设 · 从 4 个方面学会设计走查流程](https://www.uisdc.com/design-inspection) — 三遍法、走查文档 9 字段、P0–P3、提测后介入、约 1/4 项目时间
-- 工具 star/许可：[Storybook](https://github.com/storybookjs/storybook) · [Playwright](https://github.com/microsoft/playwright) · [BackstopJS](https://github.com/garris/BackstopJS) · [reg-suit](https://github.com/reg-viz/reg-suit) · [addon-designs](https://github.com/storybookjs/addon-designs) · [chromatic-cli](https://github.com/chromaui/chromatic-cli) · [lost-pixel（已归档）](https://github.com/lost-pixel/lost-pixel) · [DTCG community-group](https://github.com/design-tokens/community-group) — 均于 2026-11-01 经 GitHub API 实测

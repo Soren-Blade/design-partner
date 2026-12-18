@@ -750,17 +750,7 @@ gates:
 - Inclusive Design Principles 七原则（Henny Swan / Ian Pouncey / Heydon Pickering / Léonie Watson）：`https://inclusivedesignprinciples.info/`
 - Microsoft Inclusive Design（三原则 / Persona Spectrum / Solve for one, extend to many）：`https://www.microsoft.com/design/inclusive/`
 
-**仓库事实快照（2026-11-06，逐条 `GET /repos/{owner}/{repo}`）**
-
-> star 不登记；只记许可、最近推送与用途，用来判「能不能当生产依赖」。
-
-- **可读实现**：`guardian/consent-management-platform`（Apache-2.0，2026-11-01 推送，真实生产 CMP，极活跃）；`68publishers/consent-management-platform`（NOASSERTION，许可红灯）。
-- **标准与清单**：`w3c/coga`（NOASSERTION，2026-01 推送，COGA 交付物，活跃）；`Heydon/inclusive-design-checklist`（无 license，2020-06 停更，只当清单参考）。
-- **设计系统**：`swisspost/design-system`（Apache-2.0，当日活跃，明确以 inclusive UX 为目标）。
-- **AI / 流程**：`Owl-Listener/inclusive-design-skills`（MIT）、`Owl-Listener/designpowers`（MIT）、`ericwbailey/empathy-prompts`（MIT）。
-- **学术存档**：`aruneshmathur/dark-patterns`（GPL-3.0，2019 数据，非活源）；`yamanalab/why-darkpattern`（Apache-2.0，2024 检测研究）。
-
-> **选型立场**：本主题**不存在「装一个库就合规」的方案**。CMP 只能解决「记录同意」，解决不了「路径是否对称」。`guardian/consent-management-platform`（Apache-2.0 / 活跃）适合读实现，`w3c/coga` 适合读标准；`NOASSERTION` 两项不作生产依赖；`aruneshmathur/dark-patterns` 是 2019 年学术存档，**不可当活源**（沿用 `ai-design-toolchain.md` §13 选型三问：许可 / pushed_at / 可验收）。
+**仓库取用**：本主题**不存在「装一个库就合规」的方案**——CMP 只解决「记录同意」，不解决「路径是否对称」。可读实现选 `guardian/consent-management-platform`（Apache-2.0，活跃），标准读 `w3c/coga`；`NOASSERTION`/停更存档（如 `aruneshmathur/dark-patterns`，2019 数据）不作生产依赖。其余按 `ai-design-toolchain.md` §13.1 现场复核许可 / pushed_at / 可验收；star 不作质量证据。
 
 **取源纪律 —— 未取得原文的一律不写入**
 
@@ -773,7 +763,6 @@ gates:
 | ICO Children's Code Standard 12 `nudge techniques` | 旧 URL 404 | 精确条文**不写入** |
 | 市场监管总局《互联网广告管理办法》官方原文页 | 猜测 URL 404 | 第 10 条据央广网逐字引用核验，**不臆造令号** |
 | CAC《必要个人信息范围规定》 | URL 404 | 不采用 |
-| `deceptive-design/deceptive.design`、`microsoft/inclusive-design`、`EFForg/https-everywhere` 等 | API 404 / archived | 404 线索剔除；archived 仓库不列活源 |
 | Princeton 论文 `11,286 / 1,818 / 15 types` 等精确数字 | 仅见搜索结果，未在 README / 原文复核 | **不写入**；只保留 README 可核验的「11K Shopping Websites」与 arXiv 1907.07032 |
 
 > **本轮最值得保留的方法论**：法规会修订（§9）、分类会更新（§2）、官方页面会 403（§13）。所以知识资产必须**同时记录「写的是什么」和「凭什么这么写」**，并把未取得原文的洞明确列出来——**空白比编造更有价值**。
@@ -791,4 +780,3 @@ gates:
 7. **「我们没恶意」能不能当辩护理由** → 不能。CPPA §7004(c) 原文：意图非决定性，知情不修、刻意不知情同样不利；EDPB 亦把设计师列为跨学科责任主体（§1 / §4.6）。
 
 > **只加链接不算升级。** 本轮给出：18 类现行分类、6 类机制、5 条对称原则、3 处法域的逐条红线、22 项自检、20 条反模式、4 段可抄代码（3 段已实跑、双用例验证），以及 **2 条明确的反陈旧裁决**（旧分类 / 前五日）。
-

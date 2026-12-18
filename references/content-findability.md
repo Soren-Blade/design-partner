@@ -472,6 +472,7 @@ NN/g《Tree Testing: Evaluate Menu Labels and Categories》（Page Laubheimer, 2
 | A/B 显著性、样本量公式、SUS/UMUX | `design-measurement-research.md` | 统计方法 |
 | 组件 API、受控/非受控、ARIA 键盘通用契约 | `component-api-design.md §12` | 组件工程 |
 | 筛选器/复选框/表格组件形态 | `form-table.md` | 表单与表格 |
+| 评分/星级/评论区、AI 评论摘要、FTC 评论合规 | `ratings-reviews.md §0–§2 §5` | 用户生成内容与合规，不是检索问题 |
 | **找不到内容、搜不到、链接认不出、读不下去、零结果/404 出路、阅读等级、简明语言、tree testing** | **本文件** | — |
 
 ---
@@ -889,7 +890,7 @@ export function scanCn(text, baseline = { maxSentence: 40, maxParagraph: 160, mi
 
 取源限制（未核验即不写入）：
 
-- `fusejs/Fuse` 404，正确名 `krisk/Fuse`；`mdn/yari`（2026-10-13）与 `gsa/plainlanguage.gov`（2025-09-23）已 archived。
+- `fusejs/Fuse` 路径已失效，正确仓库为 `krisk/Fuse`；仓库许可 / 归档按 `ai-design-toolchain.md` §13.1 现场复核，不记快照（`mdn/yari`、`gsa/plainlanguage.gov` 的归档状态以现场 `archived` 为准）。
 - Apple HIG `search-fields` 只返回 JS 骨架 → 本文无 Apple 数值。
 - Baymard autocomplete / 零结果只取到二手转述 → 不写任何百分比。
 - NN/g `empty-state-no-results/` 是自有 404 页 → 不作规范引用。

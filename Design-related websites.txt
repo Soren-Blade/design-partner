@@ -892,3 +892,14 @@
 - https://developer.apple.com/design/human-interface-guidelines/widgets | Apple HIG Widgets：周期刷新、不支持连续实时更新、单目的与尺寸加层、16/11pt 边距、≥11pt 文字、2s 动画、tinted/clear 渲染、visionOS 75–125% 缩放（.md 端点取全文；2026-12-16 加入）→ references/widgets-live-activities.md §1
 - https://developer.apple.com/design/human-interface-guidelines/live-activities | Apple HIG Live Activities：起止明确且 ≤8 小时、不得做广告、四种呈现、28pt 限宽圆、14pt 锁屏边距、2s 动画、4h 停留、15–30min 收起（.md 端点取全文；2026-12-16 加入）→ §2
 - 取源限制（v95）：Android 小组件/持续通知、Windows Widgets 未取源、未验证；Apple 未给更新频率上限具体数字。
+
+## 评分与评论（v96 加入，2026-12-18）
+- https://www.govinfo.gov/content/pkg/CFR-2026-title16-vol1/xhtml/CFR-2026-title16-vol1-part465.html | FTC 16 CFR Part 465（2026-01-01 版，89 FR 68077）：§465.2 假评论、§465.4 双向激励、§465.5 内部人披露、§465.6 受控评论站、§465.7 压制与同等过滤、§465.1(c)(4) 披露不可需悬停/点击（2026-12-18 取全文）→ references/ratings-reviews.md §5
+- https://developer.apple.com/design/human-interface-guidelines/ratings-and-reviews | Apple HIG Ratings and reviews：任务后请求、避开首启/onboarding、间隔一周到两周、系统 365 天最多 3 次、重置 summary rating 代价（.md 端点取全文；2026-12-18 加入）→ §6
+- https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio-rating/ | W3C APG Rating Radio Group：≤7 档 radiogroup、roving tabindex、Space/方向键、aria-label/checked、2px 焦点环（2025-08-12 版，2026-12-18 取全文）→ §4
+- https://www.w3.org/WAI/ARIA/apg/patterns/slider/examples/slider-rating/ | W3C APG Rating Slider：>7 档 slider、valuemin/max/now、valuetext、键盘（2025-08-12 版，2026-12-18 取全文）→ §4
+- https://baymard.com/research-articles/user-perception-of-product-ratings | Baymard《Always Show the Number of User Ratings in List Items》：均值单独出现不可比（仅检索摘要，未取全文）→ §1
+- https://baymard.com/research-articles/sort-by-customer-ratings | Baymard《Sort with Both Ratings Average and Number of Ratings》：只按均值排序的风险（仅检索摘要，未取全文）→ §3
+- https://baymard.com/research-articles/user-ratings-distribution-summary | Baymard《5 Requirements for the 'Ratings Distribution Summary'》：分布须图形化、可当星级筛选器、互斥（仅检索摘要，未取全文）→ §1
+- https://www.nngroup.com/articles/ai-reviews/ | NN/g《AI Summaries of Reviews》：Labels / Disclaimer / Expose Negatives / Cite Sources（仅检索摘要、未取全文；2026-12-18 加入）→ §2
+- 取源限制（v96）：Google Search Central review snippet 三次 Connect Timeout，未取原文、不引用；Baymard/NN/g 仅检索摘要，5%/39% 不引用；FTC 仅美国联邦，EU/中国/英国未取源。

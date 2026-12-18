@@ -1,4 +1,4 @@
-﻿# 首次体验与用户引导：从启动到 Aha Moment 的判型、时机与可访问性契约
+# 首次体验与用户引导：从启动到 Aha Moment 的判型、时机与可访问性契约
 
 > 快照 2026-11-12 · 每日升级 #34（v37→v38）· 主题：Onboarding / First-Run Experience / Activation / Progressive Disclosure
 > 取源：`Design-related websites.txt` 第二十三分区（本轮新增）+ Apple HIG 4 页 / NN/g 3 篇 / Material Design 1 onboarding / Ant Design Tour·Empty / Carbon Empty states / WCAG 2.2 Understanding 5 条 SC + GitHub API 实测 12 库。凡规范条文与数值均引官方原文，凡工程建议均标注「工程约定」；取源 URL 本轮全部 HTTP 200 复核（含定稿前补取的 NN/g 第 4 篇，该篇触发 §4 用词勘误）。
@@ -401,18 +401,13 @@ Ant Design `Empty` 组件提供 `description` / `image` / `imageStyle` / `childr
 
 ---
 
-## 16. 组件库生态实测（GitHub REST API，2026-11-12 快照）
+## 16. 组件库生态（选型判据）
 
-事实只留能决定能否上生产的三件事——许可、是否活源、用途；star 数不登记（本库硬禁令：star 不能当质量证据）。
+库只解决「怎么画高亮与步骤」，不解决「该不该引导」——先过 §3 六问再选库；`mask` / `disabledInteraction` / `keyboard` / `closeIcon` / 焦点归位是**冻结的验收面**（改动按 `component-api-design.md` 的 SemVer 判级）。
 
-- **tour / 引导类**：`kamranahmedse/driver.js` MIT（轻量高亮遮罩）、`usablica/intro.js` NOASSERTION（步骤式导览，商用前读 LICENSE）、`shipshapecode/shepherd` NOASSERTION（基于 floating-ui）、`gilbarbara/react-joyride` MIT、`elrumordelaluz/reactour` MIT（两个 React tour 自 2026-05/07 后未推送，先看 issue 响应）；`focus-trap/focus-trap` MIT（焦点约束，配合 `overlays-modality.md`）。
-- **组件基线**：`ant-design/ant-design` MIT（`Tour` / `Empty`，§12/§13）、`mui/material-ui` MIT、`radix-ui/primitives` MIT（无样式可访问原语，2026-10-14 推送）、`carbon-design-system/carbon` Apache-2.0（Empty states pattern，§13）。
-- **不推荐**：`coryhouse/react-slingshot` MIT 但 2023-09 后停推，只作对照。
-- 定位首启流失可用 `openreplay/openreplay`（NOASSERTION，先核许可），它不是引导组件。
-
-**选型裁决**：库只解决「怎么画高亮与步骤」，不解决「该不该引导」。先过 §3 六问再选库；`mask` / `disabledInteraction` / `keyboard` / `closeIcon` / 焦点归位是**冻结的验收面**（改动按 `component-api-design.md` 的 SemVer 判级）。
-
-**本轮 404 记录**：`tether/shepherd`（旧组织名，正确 `shipshapecode/shepherd`）、`reactour/reactour`（正确 `elrumordelaluz/reactour`）、`apple/swiftui-tipkit`（无此仓库，TipKit 走 Apple Developer Documentation）。
+- 许可 / 活源 / 用途按 `ai-design-toolchain.md` §13.1 用 GitHub API 现场复核，不记快照；`NOASSERTION` 商用前读 LICENSE 原文；star 不作证据。
+- `focus-trap/focus-trap`（MIT）做焦点约束，配合 `overlays-modality.md`；`openreplay/openreplay` 用于定位首启流失（NOASSERTION，先核许可），它不是引导组件。
+- 仓库名会迁移：`tether/shepherd` → `shipshapecode/shepherd`，`reactour/reactour` → `elrumordelaluz/reactour`；`apple/swiftui-tipkit` 无公开仓库，TipKit 查 Apple 文档。
 
 ---
 
@@ -833,7 +828,6 @@ if __name__ == "__main__":
 | 13 | W3C WCAG 2.2 Understanding 1.4.13 / 2.4.11 | 仅登记与 coach mark 的合取关系，条文归 `overlays-modality.md` | 规范级 / 交叉引用 |
 | 14 | Ant Design · Tour / Empty 组件文档 | `mask`/`disabledInteraction`/`keyboard`/`gap`/`zIndex` 默认值与版本、token 精确值、非模态用法 | 官方文档 / 原文核对 |
 | 15 | IBM Carbon · Empty states pattern | 定义、anatomy 五件套、替换元素、单主行动、tertiary 降级、左对齐与例外、教学分量按主次 | 官方文档 / 原文核对 |
-| 16 | GitHub REST API `/repos/{owner}/{repo}` | 12 库 star / SPDX / pushed_at / archived（2026-11-12 实测） | 实测快照，会过期 |
 | 17 | NN/g · *Onboarding Tutorials vs. Contextual Help*（P. Laubheimer, 2023-02-12） | `push revelation` / `pull revelation` 两条逐字定义、三个章节标题、Implementing Pull Revelations 五条 | **一手分析 / 定稿前补取并触发 §4 勘误** |
 
 **引用纪律**：逐字英文只在本文件出现一次，SKILL.md / README 的转述不得升格为条文；NN/g 的结论必须连同「4 个简单 iOS App / deck-of-cards 教程」限定一起给；Material 1 数值必须连同「归档版、非现行 M3」一起给；Apple pre-alert 规则必须连同「仅限受保护资源的系统权限弹窗之前」一起给。
@@ -848,7 +842,6 @@ if __name__ == "__main__":
 4. **本轮勘误：`push / pull revelation` 确实是 NN/g 官方术语**（初版误判为「非官方术语」，已作废）。定稿前补取 Page Laubheimer《Onboarding Tutorials vs. Contextual Help》（2023-02-12），页面含 `Why Tutorials (and Push Revelations) Don't Work` / `What Works: Pull Revelations` / `Guidelines for Implementing Pull Revelations` 三个章节并给出两条逐字定义。故 §4 改为「两套口径并存且不等价」：Laubheimer 的 revelation 二分按触发信号划分，本文件 §4 的 push/pull 是六类形态矩阵的工程简称。保留初版误判于此以便审计；其余三篇 NN/g 文章（front-loading / contextual help / popup tip）的口径不变，勿跨篇混用。
 5. **starter content / in-line documentation 无逐字数值**：Carbon 只把它们列为 first-use 补充路径，未给条数、时长或字数阈值；§13 相关建议一律标「工程约定」。
 6. **Ant Design Tour 的 props 默认值来自当前文档版本**（含 6.x 字段如 `keyboard` 6.2.0 / `classNames` 6.0.0），升级后须重读；`zIndex` 等是实现默认值，不是设计规范刻度。
-7. **GitHub star / pushed_at / archived 是 2026-11-12 快照**，不可当长期事实；`NOASSERTION` 不等于无许可，须读仓库 LICENSE。
 8. **三个 404 仓库**（`tether/shepherd`、`reactour/reactour`、`apple/swiftui-tipkit`）本轮已改走正确路径或 Apple 文档，仅登记为取源限制，不推断「库不存在 / 已废弃」。
 9. **§14 的 activation / TTV / aha 口径是本知识库的工程约定**，不是 NN/g 或 W3C 给出的标准定义；「与留存相关的首个核心动作」需要各产品自己用 cohort 数据识别，本文件不给跨产品基准值。
 10. **§20 五个脚本是工程裁决编码**，把逐字条文简化为布尔条件，不能替代真机 / 读屏器 / 跨浏览器走查；尤其 §20.2 的被动句检测是字符串启发式，不是语法分析器。

@@ -446,7 +446,7 @@ M3 `components/dialogs/overview` 与 `components/bottom-sheets/overview` 本轮�
 
 ### 16.4 库选型
 
-候选见上游库清单（`radix-ui/primitives` MIT、`adobe/react-spectrum` Apache-2.0、`tailwindlabs/headlessui`、`ariakit/ariakit`、`KittyGiraudel/a11y-dialog`、`focus-trap/focus-trap`、`floating-ui/floating-ui` 定位、`reactjs/react-modal`）。选型看：是否原生 `dialog`/popover 语义、焦点陷阱是否可组合、是否 archived、LICENSE 原文；`NOASSERTION`/未检出 SPDX ≠ 无许可，采用前逐字核验。pushed_at 与 star 是快照，不作长期事实与质量证据。
+候选：`radix-ui/primitives`、`adobe/react-spectrum`、`tailwindlabs/headlessui`、`ariakit/ariakit`、`KittyGiraudel/a11y-dialog`、`focus-trap/focus-trap`、`floating-ui/floating-ui`（定位）、`reactjs/react-modal`。选型看：是否原生 `dialog`/popover 语义、焦点陷阱是否可组合、是否 archived、LICENSE 原文；`NOASSERTION`/未检出 SPDX ≠ 无许可，采用前逐字核验。许可与 pushed_at 按 `ai-design-toolchain.md` §13.1 现场复核；star 不作质量证据。
 
 ---
 
@@ -869,7 +869,6 @@ class OverlayStack {
 | 11 | Apple HIG Modality | 定义 + 8 条 Best practices 逐字 + 平台差异 + Change log 2023 两条 | 厂商指南 / 原文核对 |
 | 12 | Radix Primitives Dialog | modal 默认 true、focus trap、Esc 回 Trigger、Overlay 描述、Description 的 `aria-describedby={undefined}`、键盘表 | 官方文档 / 原文核对 |
 | 13 | WHATWG HTML popover / Open UI | 规范指向与提案沿革 | 仅登记，条文一律以 MDN/W3C 为准 |
-| 14 | GitHub REST API `/repos/{owner}/{repo}` | 10 库 star / license / pushed_at / archived（2026-11-11 实测） | 实测快照，会过期 |
 
 **引用纪律**：逐字英文只在本文件出现一次，SKILL.md / README 的转述不得升格为条文；`popover` 术语的「上位概念 vs 具体 API」差异（§6.1）在转述时必须保留，否则会把「always non-modal」误读成「所有浮层都非模态」。
 
@@ -883,7 +882,6 @@ class OverlayStack {
 4. **SC 2.4.11 的「not entirely hidden」没有独立术语定义**：Understanding 的 Key Terms 只定义了 `user interface component`；`at least partially visible` / `always partially visible in the user's viewport` 属 In Brief / Intent 的解释性表述，不是术语定义。本文件按解释性表述引用。
 5. **SC 2.1.2 未定义 standard exit method**：原文明确 *"This specification does not define what constitutes a 'standard exit method'"*，故 `Alt+F10` 一类按键是否标准须按平台判断，不能写成全局常量。
 6. **`NOASSERTION` / 未检出 SPDX 不等于无许可**：`ariakit/ariakit`、`openui/open-ui`、`w3c/aria-practices` 的许可字段未给出具体 SPDX，具体条款须读仓库 LICENSE，本表只记录 API 返回，不做推断。
-7. **GitHub star / pushed_at 是 2026-11-11 快照**，不可当长期事实；`archived=False` 同理。
 8. **§13 归位表的「背景滚动锁」「aria 状态复位」「监听器清理」为工程约定**，规范原文未逐字要求；`scroll-padding-block-end: 96px` 是示意值，不是官方数值（官方只给 C43 技术方向）。
 9. **§20.1–§20.3 三个校验器是本知识库的工程裁决编码**，不是 W3C 提供的判定程序；它们把逐字条文简化成布尔条件，**不能替代真机 / 读屏 / 键盘走查**。
 10. **§20.5 的 TypeScript 骨架是伪实现级别**，未覆盖 portal SSR、`inert` polyfill、嵌套 dialog 栈、读屏播报；引用时必须连同这段限制一起给。

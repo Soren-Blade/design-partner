@@ -740,7 +740,6 @@ if __name__ == "__main__":
 10. **Vibration API 的「非 Baseline」状态**来自 MDN 顶栏标注；Firefox 桌面版对该 API 的支持行为未逐版本核对。
 11. **`prefers-reduced-sound` 不存在**是负向结论：依据 MDN 无此页面（404）与 `@media` 特性索引未收录，**不等于**所有浏览器未来都不会加。
 12. **国内平台（微信/支付宝/抖音）的震动与提示音规范**未取得官方文档，故未纳入；不得用二手博客数值替代。
-13. **GitHub star / license / pushed_at 为 2026-11-14 抓取快照**，会随时间变化；`WebKit/WebKit` 与 `w3c/vibration` 的 license 字段为 `null`（API 未声明），不等于无许可。
 14. **iOS 的 Core Haptics 参数（CHHapticEngine/ AHAP）**本轮未逐项核原文，故本文只写「transient / continuous + sharpness / intensity」这一层，不给具体 AHAP 字段值。
 
 15. **Composition 原语的毫秒时长未取到官方原文**（`VibrationEffect.Event` / 预设时长页未能稳定取得），本文因此**不给任何原语毫秒值**，只给常量名、API level、强度与间隔规则；不要拿二手博客的「CLICK = 12 ms」当官方值。

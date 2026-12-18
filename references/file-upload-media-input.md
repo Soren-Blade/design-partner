@@ -412,7 +412,7 @@ SC 2.5.8（AA）逐字：*"The size of the target for pointer inputs is at least
 - 开箱即用的漂亮上传 + 图片编辑 → **filepond**（MIT）；只做裁剪 → **cropperjs**（MIT）
 - 大文件续传 → **tus-js-client**（MIT，只管协议，配 tus 服务端；不要自己发明 offset 协议）
 - 图片压缩与多尺寸派生 → 服务端 **sharp**（Apache-2.0）；浏览器内编解码思路看 **squoosh**（Apache-2.0）
-- 两件前置事：① `dropzone/dropzone` 的 GitHub API 许可返回 "Other"（NOASSERTION），商用前读 LICENSE 原文；② 打包体积与许可一起看——开箱 UI 的库往往是体积大头。
+- 两件前置事：① 许可 / 活源按 `ai-design-toolchain.md` §13.1 现场复核，`NOASSERTION` 商用前读 LICENSE 原文；② 打包体积与许可一起看——开箱 UI 的库往往是体积大头。
 
 **Ant Design `Upload` 的精确 props****Ant Design `Upload` 的精确 props**（文档原文，写契约前必须知道）：
 

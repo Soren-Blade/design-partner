@@ -586,7 +586,7 @@ UTF-8 下 1 个汉字 = 3 字节：
 
 ## §12 工程选型：MJML / React Email / Maizzle / Foundation
 
-事实只留许可、维护状态与用途；star 不登记（硬禁令：star 不能当质量证据）。许可为 2026-11-17 读仓库 LICENSE 的结果，未读到标「未核」。
+事实只留许可、维护状态与用途；star 不登记（硬禁令：star 不能当质量证据）。许可采用前按 `ai-design-toolchain.md` §13.1 现场复核，未核标「未核」。
 
 - **仍活跃**：`mjmlio/mjml`（MIT，标记语言→编译 table 布局 HTML；输出冗余，自定义组件要学 `mj-*`）、`resend/react-email`（MIT，React 组件写邮件 + 本地预览，需构建链）、`maizzle/maizzle`（MIT，Tailwind 风格 + PostHTML 后处理，类名须内联化）、`zurb/foundation-emails`（MIT，SCSS + Inky，输出较重、活跃度低于 MJML）、`premailer/premailer`（BSD，只做 CSS 内联）、`unlayer/react-email-editor`（未核，拖拽编辑器组件，产物需再校验兼容性）、`axllent/mailpit`（MIT，本地 SMTP + Web 预览 + API）、`maildev/maildev`（MIT，同类）、`hteumeuleu/caniemail`（未核，特性支持度事实库，必装知识源而非运行时依赖）。
 - **已停更**：`SparkPost/heml`（2020-02 后停更）、`seanpowell/Email-Boilerplate`（2021-04 后停更）——邮件客户端行为每年变，停更库的「已验证」是历史快照，不推荐新项目。
@@ -785,7 +785,6 @@ ALL CHECKS PASSED
 4. **国内客户端（QQ 邮箱 / 163 / 企业微信）实测样本少**：caniemail 未覆盖，本文对它们的结论标「抽测」而非「实测」，发布前必须真机验证。
 5. **无 Litmus 截图**：本文所有「Outlook 里长这样」的判断来自 caniemail 数据 + Word 引擎已知行为，不是逐模板截图。
 6. **法律条款是设计接口，不是法律意见**：具体合规请法务确认，本文只回答「画在哪里、什么时候有效」。
-7. **star 数与推送时间是 2026-11-17 的快照**，选型时请自行复查 `pushedAt`（停更项目尤其）。
 
 ---
 

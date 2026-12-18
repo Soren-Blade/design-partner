@@ -310,15 +310,13 @@ WCAG 依据：**2.3.3 Animation from Interactions（AAA）**——交互触发�
 - [MDN · CSS scroll-driven animations](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations) — `scroll()` / `view()` / `animation-range`
 - [Shopify · Don't hide LCP images behind animations](https://shopify.dev/docs/storefronts/themes/best-practices/performance/dont-hide-lcp-image-behind-animations) — `opacity:0` 不进 LCP 候选、`display:none` 更糟（§8.2）
 
-**库与工具（选型只看许可与定位；★ 数不作质量证据）**
+**库与工具（选型看定位；许可 / 活源按 `ai-design-toolchain.md` §13.1 现场复核；★ 数不作质量证据）**
 
-| 库 | 许可 | 定位 |
-|---|---|---|
-| [motiondivision/motion](https://github.com/motiondivision/motion)（Framer Motion） | MIT | React/Vanilla 声明式动效，弹簧与手势最完整 |
-| [airbnb/lottie-web](https://github.com/airbnb/lottie-web) | MIT | AE 导出矢量动效播放 |
-| [greensock/GSAP](https://github.com/greensock/GSAP) | 自定义（核心免费） | 时间轴编排、滚动触发，商业项目注意条款 |
-| [pmndrs/react-spring](https://github.com/pmndrs/react-spring) | MIT | 物理弹簧，React 生态 |
-| [darkroomengineering/lenis](https://github.com/darkroomengineering/lenis) | MIT | 平滑滚动（谨慎使用，见 §11） |
-| [rive-app/rive-wasm](https://github.com/rive-app/rive-wasm) | MIT | 可交互矢量动效（状态机驱动，替代 Lottie 的新选择） |
+- [motiondivision/motion](https://github.com/motiondivision/motion)（Framer Motion）：React/Vanilla 声明式动效，弹簧与手势最完整
+- [airbnb/lottie-web](https://github.com/airbnb/lottie-web)：AE 导出矢量动效播放
+- [greensock/GSAP](https://github.com/greensock/GSAP)：时间轴编排、滚动触发，核心免费、商业项目注意条款
+- [pmndrs/react-spring](https://github.com/pmndrs/react-spring)：物理弹簧（React）
+- [darkroomengineering/lenis](https://github.com/darkroomengineering/lenis)：平滑滚动（谨慎使用，见 §11）
+- [rive-app/rive-wasm](https://github.com/rive-app/rive-wasm)：状态机驱动的可交互矢量动效
 
 **灵感与校准**：[IBM Motion Generator](https://ibm.github.io/motion/)（按距离/尺寸算时长）；动效实录与曲线可视化工具见 `knowledge-map.md` 支线 M，不重复列。

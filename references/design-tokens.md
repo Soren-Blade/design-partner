@@ -134,7 +134,6 @@ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
 - Vue 后台 → Element Plus（MIT）；React 后台 → Ant Design（MIT，唯一有完整官方设计规范原文可读，这也是它排第一的真实原因）；移动端 → Vant（MIT）或 Ant Design Mobile。
 - 要「不像传统后台」→ Semi Design（许可须读 LICENSE 原文）/ Arco Design（MIT）。
 - 小程序 + Web + 多框架统一 → TDesign（MIT）。
-- 新项目先查 `pushed_at`：2026-10 快照里 NutUI 推送明显落后，押它有停更风险。
 
 ---
 

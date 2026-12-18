@@ -547,8 +547,7 @@ Material 参考实现（`scheme.ts`）里亮/暗主题的角色取值，是**现
 | 摄影 | 肖像权 + 物权（建筑/艺术品）+ 授权地域与期限 |
 | 3D / 插画 | 是否允许修改、是否允许用于商标 |
 
-**开源图标库的实测许可（2026-11-01 GitHub API）**：
-simple-icons `CC0-1.0`｜gilbarbara/logos `CC0-1.0`｜SuperTinyIcons `NOASSERTION`（需逐个看）｜material-design-icons `Apache-2.0`｜tabler-icons `MIT`｜lucide `NOASSERTION`（GitHub 标为 "Other"，须读 LICENSE 原文）｜heroicons `MIT`｜octicons `MIT`｜fluentui-system-icons `MIT`｜remixicon `NOASSERTION`｜lobe-icons `MIT`｜dashboard-icons `Apache-2.0`。
+**开源图标库许可**：不登记快照；按 `ai-design-toolchain.md` §13.1 现场复核 `license.spdx_id`。
 
 > `NOASSERTION` 不代表不能商用，只代表 GitHub 无法自动识别为标准 SPDX 许可——**必须点进 LICENSE 原文读**。
 
@@ -686,9 +685,6 @@ simple-icons `CC0-1.0`｜gilbarbara/logos `CC0-1.0`｜SuperTinyIcons `NOASSERTIO
 - [NN/g · The Four Dimensions of Tone of Voice](https://www.nngroup.com/articles/tone-of-voice-dimensions/)（四维光谱、少量语气词、反语气词、人格一致语气可变）
 - [Royal Irish Academy · Brand Guidelines](https://www.ria.ie/brand-guidelines/)（数字 40px / 印刷 10mm、小尺寸版 40–80px 与 9–18mm、清space = 符号圆直径一半、联合品牌间距 50%–100%）
 - [CNIPA 中国商标网](https://www.cnipa.gov.cn/)（尼斯分类 1–45 类、注册与审查流程口径以当期公告为准）
-
-**GitHub 实测（2026-11-01，star / 许可 / 最后推送）**
-simple-icons CC0-1.0｜google/material-design-icons Apache-2.0｜tabler-icons MIT｜lucide NOASSERTION（图标集需逐个核对归属）｜heroicons MIT｜SuperTinyIcons NOASSERTION｜fluentui-system-icons MIT｜dashboard-icons 8981 Apache-2.0｜octicons 8774 MIT｜remixicon 8442 NOASSERTION｜gilbarbara/logos 6847 CC0-1.0｜svg-path-editor 5340 Apache-2.0｜lobe-icons 2662 MIT｜material-color-utilities 2300 Apache-2.0｜adobe/leonardo 2162 Apache-2.0｜radix-ui/colors 1728 MIT｜svgo 22782 MIT｜primer/brand 147 MIT
 
 **关联文件**
 `design-tokens.md`（token 三层与 Ant 数值）｜`editorial-layout.md`（网格、社媒与印刷尺寸）｜`accessibility.md`（对比度四档、目标尺寸三档）｜`dataviz.md`（图表分类色板）｜`feedback-states.md`（错误文案结构）｜`design-md-format.md`（DESIGN.md 九章骨架）

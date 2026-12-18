@@ -5,6 +5,16 @@
 
 ---
 
+## v96 · 2026-12-18（评分与评论：均值必须带数量，AI 摘要必须暴露负面，压制差评须同等过滤）
+
+**一句话**：新增 `references/ratings-reviews.md`（6,462 字符）：§0 判层（列表摘要 / 详情评论区 / 评分输入 / AI 摘要）+代价；§1 显示（均值与数量成对、零评价不显示空星/全亮星、5→1 分布可点击筛选且互斥）；§2 AI 摘要（醒目标记 + 免责声明不可藏悬停/点击后、暴露负面、可溯源原评论）；§3 排序（均值必须带数量或说明加权口径、2 条 5.0 vs 18 条 4.6）；§4 评分控件（≤7 radio group / >7 slider 的键盘与读屏契约）；§5 FTC 16 CFR Part 465（虚假评论、激励双禁、内部人披露、受控评论站、压制评论与三类同等过滤、披露不可需悬停/点击）；§6 Apple HIG 采集时机（任务后、避开首启、间隔 1–2 周、系统 365 天最多 3 次）；§7 十条 PASS/FAIL 验收；§8 取源限制（Baymard/NN/g 仅检索摘要、Google 超时、仅美国联邦）。
+
+**一进一出**（UTF-8 字符，仅 SKILL.md + references/ 实测）：+6,734 / −6,826 ＝ **净 −92**。新增＝`ratings-reviews.md` 6,462 ＋ SKILL 145（版本行、§4.4 路由、description 触发词、资产数 75→76）＋ content-findability §22 边界矩阵入链 127。删除＝各资产过期的仓库许可 / star / pushed_at 快照与二手清单（onboarding §16 组件库生态、keyboard §10.1 六库表、brand-identity 图标库许可、design-system-docs §22、motion-orchestration §20.2、design-ethics-inclusion 取源表、overlays §16.4/§22、video-player-captions、motion-system、responsive-layout、email-design、component-api-design §21、auth、file-upload、sound-haptics、design-measurement 的同类快照；许可/活源改为指向 `ai-design-toolchain.md` §13.1 现场复核，star 不作质量证据）。
+
+**本轮被推翻的旧判断**：此前把「GitHub API 实测的许可 / star / pushed_at 快照」当作选型依据写进多份资产（onboarding §16、keyboard §10.1、brand-identity 图标库、overlays 候选）。本轮推翻：许可与维护状态会变，快照写进库反而被当结论照抄；star 从来不是质量证据。改为只留 §13.1 的「许可 / 维护 / 可验收」三问与现场查法，具体项目现查。另：「只按平均分排序/显示」隐含「分数可单独比较」也不成立——均值必须与数量成对，或显式说明加权口径。
+
+**门禁 / 记忆 / 归档**：`mindmap.py` 重建 78 文件 / 2,581 章节；`build_readme.py` 11,258 字符 / 159 行，`--check` 新鲜；`dp_search.py "评分 评论"` 首条命中 `ratings-reviews.md` §0（85.8）；`audit.py` PASS 38 / WARN 0 / FAIL 0（SKILL 295 行 / 15,067 字符）；`trim_audit.py` 新资产路由 ✓、入度 1（content-findability §22 入链），候选 5 份为既存零入度资产；`memory.py validate` 通过（99 行），`journal.jsonl` 第 99 行 `signal_type=none`；真实信号仍 7 条（explicit_preference 3 / correction 3 / accept 1）。本轮被推翻判断见上。
+
 ## v95 · 2026-12-16（小组件与实时活动：3 秒会变的状态放小组件，有起止的进行中过程才放实时活动）
 
 **一句话**：新增 `references/widgets-live-activities.md`（5,882 字符）：§0 四层判层（Widget 周期一眼信息 / Live Activity 有起止的进行中过程 ≤8h / 推送一次性事件 / App 入口）＋代价；§1 小组件（单目的、按尺寸加层不放大填满、刷新受限→显示最后更新时间、深链到对应内容、锁屏/StandBy/CarPlay/visionOS 适配、16/11pt 边距与 ≥11pt 文字）；§2 实时活动（起止明确且 ≤8h、禁广告、四种呈现与 28pt 限宽圆、锁屏 14pt、2s 动画、Always-On 不播动画、结束后立即结束与 4h 停留/15–30min 收起、敏感信息打码/关闭、单活动轮换）；§3 反例 14 条；§4 验收 10 条；§5 取源限制（Android/Windows 未取源，更新频率无公开数字）。
@@ -19,7 +29,7 @@
 
 **五类门禁 / 记忆 / 归档**：`mindmap.py` 重建 77 文件 / 2,574 章节；`build_readme.py` 11,066 字符 / 158 行，`--check` 新鲜；`dp_search.py "小组件 实时活动 灵动岛"` 首条命中新资产 §2；`audit.py` PASS 38 / WARN 0 / FAIL 0（A1：`SKILL.md` 294 行 / 14,922 字符）；`trim_audit.py` 新资产有路由、入度 1，候选 5 份为既存零入度资产（本轮不删）；`memory.py validate` 通过（98 行），`journal.jsonl` 第 98 行 signal_type=none；本轮被推翻判断见上。
 
-**发布**：门禁全绿后先同步两处安装副本，再 git commit + 上传 GitHub；GitHub 上传沿用上次状态（旧 PAT 失效待用户提供新 PAT），失败即停。
+**发布**：先同步两处安装副本（`~/.agents/skills/design-partner`、`~/.workbuddy-ai/skills/design-partner`；`SKILL.md`、`CHANGELOG.md`、`references/widgets-live-activities.md`、`references/notifications-messaging.md` 哈希一致），再本地 commit `7cbd652`；`scripts/publish_github.py` 走 Git Data API 上传成功 → 远端 `main` **`49c760bc35`**。本条补记以紧随的补记提交同步（本地领先 1 个补记提交，下次发布补齐）。
 
 ---
 
